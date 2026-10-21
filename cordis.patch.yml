@@ -1,0 +1,4 @@
+# A new, uniquely named row; the existing appearance plugin is not edited.
+- insert:
+    - id: local-onedark-pro-darker
+      name: '@local/dsh-onedark-pro-darker'

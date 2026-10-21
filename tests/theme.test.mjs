@@ -1,0 +1,229 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+import { PACKAGE_ID, PALETTE, SOURCE, NATIVE_TOKENS, TOKEN_PAIRS } from '../src/palette.mjs';
+import { THEME_CSS } from '../src/styles.mjs';
+import { installColorLayer, installStyles } from '../src/runtime.mjs';
+import { build } from '../tools/build.mjs';
+const text = name => readFile(new URL('../' + name, import.meta.url), 'utf8');
+
+function harness(scheme = 'dark') {
+  const listeners = new Set();
+  const layers = new Map();
+  let generation = 0, calls = 0;
+  const snapshot = () => ({ active: { colorScheme: scheme, tokens: Object.assign({}, ...layers.values()) } });
+  const publish = () => { if (++calls > 100) throw new Error('recursive theme/change'); const current = snapshot(); for (const fn of [...listeners]) fn(current); };
+  return {
+    layers, listeners, get calls() { return calls; },
+    theme: {
+      getTheme: snapshot,
+      overrideTokens(source, pairs) {
+        const token = ++generation;
+        const values = Object.fromEntries(Object.entries(pairs).map(([key, value]) => [key, value[scheme]]));
+        const layer = Object.assign(values, {});
+        Object.defineProperty(layer, '__generation', { value: token });
+        layers.delete(source); layers.set(source, layer); publish();
+        return () => { if (layers.get(source) !== layer) return; layers.delete(source); publish(); };
+      },
+    },
+    on(event, fn) { assert.equal(event, 'theme/change'); listeners.add(fn); return () => listeners.delete(fn); },
+    setScheme(value) { scheme = value; publish(); },
+    snapshot,
+  };
+}
+
+test('Codex reference fields and palette match exact source values', async () => {
+  const reference = JSON.parse((await text('reference/OneDark-Pro-Darker.codex-theme-v1')).trim().slice('codex-theme-v1:'.length));
+  assert.equal(reference.variant, SOURCE.variant);
+  assert.equal(reference.codeThemeId, SOURCE.codeThemeId);
+  for (const key of ['contrast', 'opaqueWindows', 'fonts']) assert.deepEqual(reference.theme[key], SOURCE[key]);
+  for (const key of ['surface', 'accent', 'ink']) assert.equal(PALETTE[key], reference.theme[key]);
+  for (const [key, color] of Object.entries(reference.theme.semanticColors)) assert.equal(PALETTE[key], color);
+});
+
+test('every color literal is present in the design references; no invented palette', async () => {
+  const sources = await text('reference/OneDark-Pro-Darker.codex-theme-v1') + await text('reference/theme.js') + await text('reference/one-dark-pro-darker-surfaces.json');
+  const colors = new Set(sources.match(/#[\da-f]{6}(?:[\da-f]{2})?\b/gi).map(c => c.toLowerCase()));
+  for (const [key, value] of Object.entries(PALETTE)) assert.ok(colors.has(value), key + ' lacks source provenance');
+  for (const value of Object.values(NATIVE_TOKENS)) {
+    for (const color of value.match(/#[\da-f]{6}(?:[\da-f]{2})?\b/gi) ?? []) assert.ok(colors.has(color.toLowerCase()), value + ' lacks provenance');
+  }
+});
+
+test('all source Markdown and syntax colors are preserved by role', () => {
+  const expected = { selection:'#67769660', selectedThread:'#2c313a', selectedThreadText:'#d7dae0', heading:'#e06c75', quote:'#5c6370', strong:'#d19a66', emphasis:'#c678dd', inlineCode:'#98c379', codeBackground:'#2c313c', codeBorder:'#3e4452', codeForeground:'#abb2bf', comment:'#7f848e', keyword:'#c678dd', string:'#98c379', number:'#d19a66', literal:'#d19a66', function:'#61afef', builtIn:'#56b6c2', class:'#e5c07b', type:'#e5c07b', property:'#e06c75', attribute:'#d19a66', languageVariable:'#e5c07b', variable:'#e06c75', mention:'#61afef', link:'#c678dd', marker:'#e5c07b' };
+  for (const [key, value] of Object.entries(expected)) assert.equal(PALETTE[key], value, key);
+});
+
+test('surface hierarchy follows upstream workbench roles without flattening content into chrome', async () => {
+  const { colors } = JSON.parse(await text('reference/one-dark-pro-darker-surfaces.json'));
+  assert.equal(PALETTE.surface, colors['editor.background']);
+  assert.equal(PALETTE.chrome, colors['sideBar.background']);
+  assert.equal(PALETTE.chrome, colors['editorGroupHeader.tabsBackground']);
+  assert.equal(PALETTE.input, colors['input.background']);
+  assert.equal(PALETTE.input, colors['agentsChatInput.background']);
+  assert.equal(PALETTE.bubble, colors['chat.requestBackground']);
+  for (const name of ['--dsw-alias-bg-base', '--dsw-alias-bg-document-preview']) assert.equal(NATIVE_TOKENS[name], PALETTE.surface);
+  for (const name of ['--dsw-specific-sidebar-fill', '--dsw-alias-bg-layer-1', '--dsw-specific-menu', '--dsw-menu-surface-fill', '--dsw-alias-menu-group-header-fill', '--dsw-alias-tooltip-bg']) assert.equal(NATIVE_TOKENS[name], PALETTE.chrome, name);
+  assert.equal(NATIVE_TOKENS['--dsw-specific-input-major'], PALETTE.input);
+  assert.equal(NATIVE_TOKENS['--dsw-specific-bubble'], PALETTE.bubble);
+  assert.notEqual(PALETTE.surface, PALETTE.chrome);
+  assert.notEqual(PALETTE.input, PALETTE.chrome);
+  assert.notEqual(PALETTE.input, PALETTE.bubble);
+  assert.equal(NATIVE_TOKENS['--dsw-alias-bg-layer-2'], PALETTE.selectedThread);
+  assert.equal(NATIVE_TOKENS['--dsw-alias-bg-layer-3'], PALETTE.selectedThread);
+});
+
+test('region backgrounds use verified hooks, scoped to dark mode without hashed classes', () => {
+  assert.ok(THEME_CSS.includes('body[data-ds-dark-theme] header:has(> [data-conversation-header-leading]) { background-color: var(--odpd-chrome); }'));
+  assert.ok(THEME_CSS.includes('body[data-ds-dark-theme] [data-sidebar-right-panel] { --dsw-alias-bg-base: var(--odpd-chrome); background-color: var(--odpd-chrome); }'));
+  assert.ok(THEME_CSS.includes('body[data-ds-dark-theme] [data-rightbar-col] { background-color: var(--odpd-chrome); }'));
+  assert.ok(!/BynINW|Dc7zOa|RlGAzG/.test(THEME_CSS), 'must not depend on build hashes');
+  assert.ok(!/body\[data-ds-dark-theme\] header \{/.test(THEME_CSS), 'must not recolor arbitrary tool/Markdown headers');
+});
+
+test('generator-only diff variables use exact source addition/removal semantics', () => {
+  assert.equal(TOKEN_PAIRS['--shiki-token-inserted'].dark, PALETTE.diffAdded);
+  assert.equal(TOKEN_PAIRS['--shiki-token-deleted'].dark, PALETTE.diffRemoved);
+  assert.equal(TOKEN_PAIRS['--shiki-token-changed'], undefined, 'source did not specify changed semantics');
+  assert.equal(NATIVE_TOKENS['--shiki-token-inserted'], undefined, 'must not misclassify renderer extensions as declared host defaults');
+});
+
+test('native token payload uses required pairs and never changes typography', () => {
+  for (const [name, pair] of Object.entries(TOKEN_PAIRS)) {
+    assert.equal(typeof pair.light, 'string'); assert.equal(pair.light, pair.dark);
+    assert.ok(!/font|radius|spacing/.test(name), name);
+  }
+  assert.equal(NATIVE_TOKENS['--dsw-specific-sidebar-fill'], '#1e2227');
+  assert.equal(NATIVE_TOKENS['--shiki-background'], '#2c313c');
+  assert.equal(NATIVE_TOKENS['--shiki-token-comment'], '#7f848e');
+});
+
+test('styles target DSH dark marker and verified semantic hooks, not Codex-only roots', () => {
+  assert.ok(THEME_CSS.includes('body[data-ds-dark-theme]'));
+  assert.ok(THEME_CSS.includes('[data-row-key^="session:"][aria-selected="true"]'));
+  assert.ok(THEME_CSS.includes('.md-code-block'));
+  assert.ok(THEME_CSS.includes('[data-code-block-banner]'));
+  assert.ok(THEME_CSS.includes('[data-ref-chip="skill"]'));
+  assert.ok(!THEME_CSS.includes('[data-markdown-text-style]'));
+  assert.ok(!THEME_CSS.includes('[data-app-action-sidebar-thread-selected'));
+  assert.ok(!THEME_CSS.includes(':root[data-theme='));
+  assert.ok(!/#[\da-f]{6}/i.test(THEME_CSS), 'CSS must consume source tokens');
+  for (const line of THEME_CSS.split('\n').filter(line => line.includes('{'))) assert.ok(line.startsWith('body[data-ds-dark-theme]'));
+});
+
+test('fine-grained source roles remain preserved without fake Highlight.js selectors', () => {
+  assert.equal(PALETTE.builtIn, '#56b6c2');
+  assert.equal(PALETTE.type, '#e5c07b');
+  assert.equal(PALETTE.property, '#e06c75');
+  assert.equal(PALETTE.attribute, '#d19a66');
+  assert.ok(!THEME_CSS.includes('.hljs-'));
+  assert.ok(!THEME_CSS.includes('CodeContent'));
+});
+
+test('dark layer mounts once despite synchronous reentrant theme/change', () => {
+  const ctx = harness(); const stop = installColorLayer(ctx, PACKAGE_ID, TOKEN_PAIRS);
+  assert.equal(ctx.layers.size, 1); assert.equal(ctx.calls, 1); assert.equal(ctx.listeners.size, 1);
+  stop(); stop(); assert.equal(ctx.layers.size, 0); assert.equal(ctx.listeners.size, 0);
+});
+
+test('light mode is untouched and dark/light transitions leave no layer behind', async () => {
+  const ctx = harness('light'); const stop = installColorLayer(ctx, PACKAGE_ID, TOKEN_PAIRS);
+  assert.equal(ctx.layers.size, 0);
+  for (let i = 0; i < 10; i++) {
+    ctx.setScheme('dark'); await Promise.resolve(); await Promise.resolve(); assert.equal(ctx.layers.size, 1);
+    ctx.setScheme('light'); await Promise.resolve(); await Promise.resolve(); assert.equal(ctx.layers.size, 0);
+  }
+  stop(); assert.equal(ctx.listeners.size, 0);
+});
+
+test('presenters before and after the plugin both receive the final latest snapshot', async () => {
+  for (const order of ['before', 'after']) {
+    const ctx = harness('light'); let presented;
+    const present = snapshot => { presented = snapshot; };
+    if (order === 'before') ctx.on('theme/change', present);
+    const stop = installColorLayer(ctx, PACKAGE_ID, TOKEN_PAIRS);
+    if (order === 'after') ctx.on('theme/change', present);
+    ctx.setScheme('dark'); await Promise.resolve(); await Promise.resolve();
+    assert.equal(presented.active.tokens['--dsw-alias-bg-base'], '#23272e', order + ': dark layer not presented');
+    ctx.setScheme('light'); await Promise.resolve(); await Promise.resolve();
+    assert.equal(presented.active.tokens['--dsw-alias-bg-base'], undefined, order + ': dark layer leaked into light');
+    stop();
+  }
+});
+
+test('coalesced rapid mode changes adopt the latest scheme, not stale event arguments', async () => {
+  const ctx = harness('light'); const stop = installColorLayer(ctx, PACKAGE_ID, TOKEN_PAIRS);
+  ctx.setScheme('dark'); ctx.setScheme('light'); ctx.setScheme('dark');
+  await Promise.resolve(); await Promise.resolve(); assert.equal(ctx.layers.size, 1);
+  ctx.setScheme('light'); ctx.setScheme('dark'); ctx.setScheme('light');
+  await Promise.resolve(); await Promise.resolve(); assert.equal(ctx.layers.size, 0);
+  stop();
+});
+
+test('disposal cancels an already queued mode change', async () => {
+  const ctx = harness('light'); const stop = installColorLayer(ctx, PACKAGE_ID, TOKEN_PAIRS);
+  ctx.setScheme('dark'); stop(); await Promise.resolve(); await Promise.resolve();
+  assert.equal(ctx.layers.size, 0); assert.equal(ctx.listeners.size, 0);
+});
+
+test('unloading restores underlying layer and preserves later owners', () => {
+  const ctx = harness();
+  ctx.theme.overrideTokens('before', { '--dsw-alias-bg-base': { light: '#111111', dark: '#111111' } });
+  const stop = installColorLayer(ctx, PACKAGE_ID, TOKEN_PAIRS);
+  ctx.theme.overrideTokens('after', { '--dsw-alias-link': { light: '#123456', dark: '#123456' } });
+  assert.equal(ctx.snapshot().active.tokens['--dsw-alias-bg-base'], '#23272e');
+  stop();
+  assert.equal(ctx.snapshot().active.tokens['--dsw-alias-bg-base'], '#111111');
+  assert.equal(ctx.snapshot().active.tokens['--dsw-alias-link'], '#123456');
+});
+
+test('an unrelated theme event never restacks the plugin above a later owner', () => {
+  const ctx = harness(); const stop = installColorLayer(ctx, PACKAGE_ID, TOKEN_PAIRS);
+  ctx.theme.overrideTokens('later', { '--dsw-alias-link': { light:'#123456', dark:'#123456' } });
+  assert.equal(ctx.snapshot().active.tokens['--dsw-alias-link'], '#123456');
+  assert.deepEqual([...ctx.layers.keys()], [PACKAGE_ID, 'later']); stop();
+});
+
+test('stale disposer cannot remove a replacement from the same source', () => {
+  const ctx = harness(); const stop = installColorLayer(ctx, PACKAGE_ID, TOKEN_PAIRS);
+  ctx.theme.overrideTokens(PACKAGE_ID, { '--test': { light:'x', dark:'y' } });
+  stop(); assert.equal(ctx.layers.get(PACKAGE_ID)['--test'], 'y');
+});
+
+test('stylesheet ownership touches only its own style resource', () => {
+  let appended;
+  const node = { setAttribute(k,v) { this[k] = v; }, remove() { this.removed = true; } };
+  const document = { createElement(tag) { assert.equal(tag,'style'); return node; }, head: { appendChild(value) { appended = value; } } };
+  const stop = installStyles(document, PACKAGE_ID, THEME_CSS);
+  assert.equal(appended, node); assert.equal(node['data-dsh-theme'], PACKAGE_ID); assert.equal(node.textContent, THEME_CSS);
+  stop(); assert.equal(node.removed,true);
+});
+
+test('factory registration has no eagerly applied browser side effects', async () => {
+  let loaded;
+  const context = vm.createContext({ window: { __ModuleLoader__: { load(value) { loaded = value; } } } });
+  vm.runInContext(await text('client.js'), context);
+  assert.equal(loaded.id, PACKAGE_ID);
+  const plugin = loaded.factory();
+  assert.deepEqual(Array.from(plugin.inject), ['theme']); assert.equal(typeof plugin.apply, 'function');
+});
+
+test('Host imports with no npm dependencies and does not persist preferences', async () => {
+  const host = await import('../index.js');
+  assert.equal(host.name, PACKAGE_ID); assert.equal(typeof host.apply, 'function'); host.apply({});
+  const sources = await text('src/runtime.mjs') + await text('index.js');
+  assert.ok(!/setTheme\(|setFontFamily\(|setFontSize\(|localStorage|fetch\(/.test(sources));
+});
+
+test('generated artifacts match their sources', async () => { await build({ check: true }); });
+
+test('manifest and icon exports carry complete localized display resources', async () => {
+  const pkg = JSON.parse(await text('package.json'));
+  assert.equal(pkg.name, PACKAGE_ID); assert.equal(pkg.private, true);
+  assert.equal(pkg.exports['./client'], './client.js'); assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml');
+  assert.equal(pkg.scripts.postinstall, undefined); assert.equal(pkg.dependencies, undefined);
+  for (const locale of ['en','zh']) { const json = JSON.parse(await text('locale/' + locale + '.json')); assert.ok(json.meta.title); assert.ok(json.meta.description); }
+  const svg = await text('icon.svg'); assert.ok(svg.startsWith('<svg')); assert.ok(Buffer.byteLength(svg) < 256 * 1024);
+});

@@ -1,0 +1,3550 @@
+[original L1] window.__ModuleLoader__.load({
+[original L2] 	id: "@deepseek-ai/dsh-client-ui-theme",
+[original L3] 	factory: (require) => {
+[original L4] 		var module = {
+[original L4]  exports: {
+[original L4] }
+[original L4]  }
+[original L4] ;
+[original L5] 		var exports = module.exports;
+[original L6] 		Object.defineProperty(exports, Symbol.toStringTag, {
+[original L6]  value: "Module" }
+[original L6] );
+[original L7] 		let react_jsx_runtime = require("react/jsx-runtime");
+[original L8] 		let _deepseek_ai_dsh_client_ui_primitives = require("@deepseek-ai/dsh-client-ui-primitives");
+[original L9] 		let react = require("react");
+[original L10] 		let _deepseek_ai_dsh_client_store = require("@deepseek-ai/dsh-client-store");
+[original L11] 		//#region ../../../node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs
+[original L12] 		function r(e) {
+[original L13] 			var t, f, n = "";
+[original L14] 			if ("string" == typeof e || "number" == typeof e) n += e;
+[original L15] 			else if ("object" == typeof e) if (Array.isArray(e)) {
+[original L16] 				var o = e.length;
+[original L17] 				for (t = 0;
+[original L17]  t < o;
+[original L17]  t++) e[t] && (f = r(e[t])) && (n && (n += " "), n += f);
+[original L18] 			}
+[original L18]  else for (f in e) e[f] && (n && (n += " "), n += f);
+[original L19] 			return n;
+[original L20] 		}
+[original L21] 		function clsx() {
+[original L22] 			for (var e, t, f = 0, n = "", o = arguments.length;
+[original L22]  f < o;
+[original L22]  f++) (e = arguments[f]) && (t = r(e)) && (n && (n += " "), n += t);
+[original L23] 			return n;
+[original L24] 		}
+[original L25] 		//#endregion
+[original L26] 		//#region \0dsh-css:D:\develop\dsh-harness-windows-x64\packages\client\ui-theme\src\client\AppearanceRow.module.css.mjs
+[original L27] 		const css$3 = ".v01cdW_group{
+[original L27] border-bottom:.5px solid var(--dsw-alias-border-l2);
+[original L27] flex-direction:column;
+[original L27] gap:8px;
+[original L27] padding:16px 0;
+[original L27] display:flex}
+[original L27] .v01cdW_title{
+[original L27] color:var(--dsw-alias-label-primary);
+[original L27] font-size:14px;
+[original L27] font-weight:400;
+[original L27] line-height:22px}
+[original L27] .v01cdW_cubeRow{
+[original L27] flex-wrap:wrap;
+[original L27] align-items:stretch;
+[original L27] gap:8px;
+[original L27] display:flex}
+[original L27] .v01cdW_themeCube{
+[original L27] box-sizing:border-box;
+[original L27] border:.5px solid var(--dsw-alias-border-l4);
+[original L27] border-radius:var(--dsw-radius-xl);
+[original L27] font:inherit;
+[original L27] color:var(--dsw-alias-label-primary);
+[original L27] cursor:pointer;
+[original L27] background:0 0;
+[original L27] flex-direction:column;
+[original L27] flex:180px;
+[original L27] justify-content:center;
+[original L27] align-items:center;
+[original L27] gap:4px;
+[original L27] padding:20px 32px;
+[original L27] font-size:14px;
+[original L27] line-height:22px;
+[original L27] display:flex}
+[original L27] .v01cdW_themeCube:hover:not(.v01cdW_selected){
+[original L27] background:var(--dsw-alias-interactive-bg-hover)}
+[original L27] .v01cdW_selected{
+[original L27] background:var(--dsw-alias-bg-module-platform);
+[original L27] border-color:var(--dsw-static-neutral-bluish-400)}
+[original L27] ";
+[original L28] 		const tagId$3 = "@deepseek-ai/dsh-client-ui-theme/AppearanceRow.module.css";
+[original L29] 		if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$3) + "]") === null) {
+[original L30] 			const tag = document.createElement("style");
+[original L31] 			tag.dataset.plugin = "@deepseek-ai/dsh-client-ui-theme";
+[original L32] 			tag.dataset.pluginCss = tagId$3;
+[original L33] 			tag.textContent = css$3;
+[original L34] 			document.head.appendChild(tag);
+[original L35] 		}
+[original L36] 		var AppearanceRow_module_css_default = {
+[original L37] 			"cubeRow": "v01cdW_cubeRow",
+[original L38] 			"group": "v01cdW_group",
+[original L39] 			"selected": "v01cdW_selected",
+[original L40] 			"themeCube": "v01cdW_themeCube",
+[original L41] 			"title": "v01cdW_title"
+[original L42] 		}
+[original L42] ;
+[original L43] 		//#endregion
+[original L44] 		//#region lib/types/client/AppearanceRow.js
+[original L45] 		/**
+[original L46] 		* Appearance preference row registered into the General section item slot
+[original L47] 		* (figma 501:30012 'Frame 2117131228'): title + three preference cubes.
+[original L48] 		* Registered by this package — the theme feature owns its own settings
+[original L49] 		* surface. Selection follows the persisted preference, never the resolved
+[original L50] 		* active theme.
+[original L51] 		*/
+[original L52] 		/** Cube order and icons (figma 501:30015-30017: Light, Dark, System). */
+[original L53] 		const CUBES = [
+[original L54] 			{
+[original L55] 				id: "light",
+[original L56] 				labelKey: "appearance.light",
+[original L57] 				Icon: _deepseek_ai_dsh_client_ui_primitives.IconLightOutlineMedium
+[original L58] 			}
+[original L58] ,
+[original L59] 			{
+[original L60] 				id: "dark",
+[original L61] 				labelKey: "appearance.dark",
+[original L62] 				Icon: _deepseek_ai_dsh_client_ui_primitives.IconDarkOutlineMedium
+[original L63] 			}
+[original L63] ,
+[original L64] 			{
+[original L65] 				id: "system",
+[original L66] 				labelKey: "appearance.system",
+[original L67] 				Icon: _deepseek_ai_dsh_client_ui_primitives.IconFollowsystemOutlineMedium
+[original L68] 			}
+[original L69] 		];
+[original L70] 		/**
+[original L71] 		* Render the Appearance row.
+[original L72] 		* @param props - composed slot props.
+[original L73] 		* @returns the row element tree.
+[original L74] 		*/
+[original L75] 		function AppearanceRow({
+[original L75]  t, setTheme, useStore }
+[original L75] ) {
+[original L76] 			const preference = useStore((s) => s.preference);
+[original L77] 			return (0, react_jsx_runtime.jsxs)("div", {
+[original L78] 				className: AppearanceRow_module_css_default.group,
+[original L79] 				children: [(0, react_jsx_runtime.jsx)("div", {
+[original L80] 					className: AppearanceRow_module_css_default.title,
+[original L81] 					children: t("appearance.title")
+[original L82] 				}
+[original L82] ), (0, react_jsx_runtime.jsx)("div", {
+[original L83] 					className: AppearanceRow_module_css_default.cubeRow,
+[original L84] 					children: CUBES.map(({
+[original L84]  id, labelKey, Icon }
+[original L84] ) => (0, react_jsx_runtime.jsxs)("button", {
+[original L85] 						type: "button",
+[original L86] 						className: clsx(AppearanceRow_module_css_default.themeCube, preference === id && AppearanceRow_module_css_default.selected),
+[original L87] 						"aria-pressed": preference === id,
+[original L88] 						onClick: () => {
+[original L89] 							setTheme(id);
+[original L90] 						}
+[original L90] ,
+[original L91] 						children: [(0, react_jsx_runtime.jsx)(Icon, {
+[original L91] }
+[original L91] ), t(labelKey)]
+[original L92] 					}
+[original L92] , id))
+[original L93] 				}
+[original L93] )]
+[original L94] 			}
+[original L94] );
+[original L95] 		}
+[original L96] 		//#endregion
+[original L97] 		//#region ../../../vendor/cosmokit/lib/index.js
+[original L98] 		/** Return true when a value is `null` or `undefined`. */
+[original L99] 		function isNullable(value) {
+[original L100] 			return value === null || value === void 0;
+[original L101] 		}
+[original L102] 		/** Return true for non-array object values. */
+[original L103] 		function isPlainObject(data) {
+[original L104] 			return data && typeof data === "object" && !Array.isArray(data);
+[original L105] 		}
+[original L106] 		/** Filter object entries and return a new object. */
+[original L107] 		function filterKeys(object, filter) {
+[original L108] 			return Object.fromEntries(Object.entries(object).filter(([key, value]) => filter(key, value)));
+[original L109] 		}
+[original L110] 		/** Map object values while preserving the original key set. */
+[original L111] 		function mapValues(object, transform) {
+[original L112] 			return Object.fromEntries(Object.entries(object).map(([key, value]) => [key, transform(value, key)]));
+[original L113] 		}
+[original L114] 		/** Pick selected keys from an object, optionally including `undefined` values. */
+[original L115] 		function pick(source, keys, forced) {
+[original L116] 			if (!keys) return {
+[original L116]  ...source }
+[original L116] ;
+[original L117] 			const result = {
+[original L117] }
+[original L117] ;
+[original L118] 			for (const key of keys) if (forced || source[key] !== void 0) result[key] = source[key];
+[original L119] 			return result;
+[original L120] 		}
+[original L121] 		/** Shared config references used by schema validators and plugin runtimes. */
+[original L122] 		const write = Symbol.for("cosmokit.volatile.write");
+[original L123] 		function snapshot(value, ancestors = /* @__PURE__ */ new Set()) {
+[original L124] 			if (typeof value === "function") throw new TypeError("volatile config cannot contain functions");
+[original L125] 			if (value === null || typeof value !== "object") return value;
+[original L126] 			if (ancestors.has(value)) throw new TypeError("volatile config cannot contain cycles");
+[original L127] 			ancestors.add(value);
+[original L128] 			try {
+[original L129] 				if (Array.isArray(value)) return Object.freeze(value.map((item) => snapshot(item, ancestors)));
+[original L130] 				if (Object.getPrototypeOf(value) !== Object.prototype && Object.getPrototypeOf(value) !== null) throw new TypeError("volatile config objects must be plain objects or arrays");
+[original L131] 				return Object.freeze(Object.fromEntries(Object.entries(value).map(([key, item]) => [key, snapshot(item, ancestors)])));
+[original L132] 			}
+[original L132]  finally {
+[original L133] 				ancestors.delete(value);
+[original L134] 			}
+[original L135] 		}
+[original L136] 		/**
+[original L137] 		* Create a detached reference containing an immutable copy of the supplied data.
+[original L138] 		* @param value - validated config data;
+[original L138]  class instances and functions are unsupported.
+[original L139] 		* @returns a reference whose value is updated only by its owning runtime.
+[original L140] 		*/
+[original L141] 		function createVolatile(value) {
+[original L142] 			let current = snapshot(value);
+[original L143] 			return Object.freeze({
+[original L144] 				get: () => current,
+[original L145] 				[write]: (value) => {
+[original L146] 					current = value;
+[original L147] 				}
+[original L148] 			}
+[original L148] );
+[original L149] 		}
+[original L150] 		/**
+[original L151] 		* Identify references across ESM/CJS copies of the shared library.
+[original L152] 		* @param value - a parsed config value.
+[original L153] 		* @returns whether the value implements the shared reference protocol.
+[original L154] 		*/
+[original L155] 		function isVolatile(value) {
+[original L156] 			return typeof value === "object" && value !== null && write in value;
+[original L157] 		}
+[original L158] 		/** Test values using `instanceof` with a `toStringTag` fallback. */
+[original L159] 		function is(type, value) {
+[original L160] 			if (arguments.length === 1) return (value) => is(type, value);
+[original L161] 			return type in globalThis && value instanceof globalThis[type] || Object.prototype.toString.call(value).slice(8, -1) === type;
+[original L162] 		}
+[original L163] 		function isArrayBufferLike(value) {
+[original L164] 			return is("ArrayBuffer", value) || is("SharedArrayBuffer", value);
+[original L165] 		}
+[original L166] 		function isArrayBufferSource(value) {
+[original L167] 			return isArrayBufferLike(value) || ArrayBuffer.isView(value);
+[original L168] 		}
+[original L169] 		/** Binary source detection and base64/hex conversion helpers. */
+[original L170] 		var Binary;
+[original L171] 		(function(Binary) {
+[original L172] 			Binary.is = isArrayBufferLike;
+[original L173] 			Binary.isSource = isArrayBufferSource;
+[original L174] 			function fromSource(source) {
+[original L175] 				if (ArrayBuffer.isView(source)) return source.buffer.slice(source.byteOffset, source.byteOffset + source.byteLength);
+[original L176] 				else return source;
+[original L177] 			}
+[original L178] 			Binary.fromSource = fromSource;
+[original L179] 			function toBase64(source) {
+[original L180] 				source = fromSource(source);
+[original L181] 				if (typeof Buffer !== "undefined") return Buffer.from(source).toString("base64");
+[original L182] 				let binary = "";
+[original L183] 				const bytes = new Uint8Array(source);
+[original L184] 				for (let i = 0;
+[original L184]  i < bytes.byteLength;
+[original L184]  i++) binary += String.fromCharCode(bytes[i]);
+[original L185] 				return btoa(binary);
+[original L186] 			}
+[original L187] 			Binary.toBase64 = toBase64;
+[original L188] 			function fromBase64(source) {
+[original L189] 				if (typeof Buffer !== "undefined") return fromSource(Buffer.from(source, "base64"));
+[original L190] 				return Uint8Array.from(atob(source), (c) => c.charCodeAt(0));
+[original L191] 			}
+[original L192] 			Binary.fromBase64 = fromBase64;
+[original L193] 			function toHex(source) {
+[original L194] 				source = fromSource(source);
+[original L195] 				if (typeof Buffer !== "undefined") return Buffer.from(source).toString("hex");
+[original L196] 				return Array.from(new Uint8Array(source), (byte) => byte.toString(16).padStart(2, "0")).join("");
+[original L197] 			}
+[original L198] 			Binary.toHex = toHex;
+[original L199] 			function fromHex(source) {
+[original L200] 				if (typeof Buffer !== "undefined") return fromSource(Buffer.from(source, "hex"));
+[original L201] 				const hex = source.length % 2 === 0 ? source : source.slice(0, source.length - 1);
+[original L202] 				const buffer = [];
+[original L203] 				for (let i = 0;
+[original L203]  i < hex.length;
+[original L203]  i += 2) buffer.push(parseInt(`${
+[original L203] hex[i]}
+[original L203] ${
+[original L203] hex[i + 1]}
+[original L203] `, 16));
+[original L204] 				return Uint8Array.from(buffer).buffer;
+[original L205] 			}
+[original L206] 			Binary.fromHex = fromHex;
+[original L207] 		}
+[original L207] )(Binary || (Binary = {
+[original L207] }
+[original L207] ));
+[original L208] 		Binary.fromBase64;
+[original L209] 		Binary.toBase64;
+[original L210] 		Binary.fromHex;
+[original L211] 		Binary.toHex;
+[original L212] 		/** Deep-clone common JavaScript values while preserving prototypes and cycles. */
+[original L213] 		function clone(source, refs = /* @__PURE__ */ new Map()) {
+[original L214] 			if (!source || typeof source !== "object") return source;
+[original L215] 			if (is("Date", source)) return new Date(source.valueOf());
+[original L216] 			if (is("RegExp", source)) return new RegExp(source.source, source.flags);
+[original L217] 			if (isArrayBufferLike(source)) return source.slice(0);
+[original L218] 			if (ArrayBuffer.isView(source)) return source.buffer.slice(source.byteOffset, source.byteOffset + source.byteLength);
+[original L219] 			const cached = refs.get(source);
+[original L220] 			if (cached) return cached;
+[original L221] 			if (Array.isArray(source)) {
+[original L222] 				const result = [];
+[original L223] 				refs.set(source, result);
+[original L224] 				source.forEach((value, index) => {
+[original L225] 					result[index] = Reflect.apply(clone, null, [value, refs]);
+[original L226] 				}
+[original L226] );
+[original L227] 				return result;
+[original L228] 			}
+[original L229] 			const result = Object.create(Object.getPrototypeOf(source));
+[original L230] 			refs.set(source, result);
+[original L231] 			for (const key of Reflect.ownKeys(source)) {
+[original L232] 				const descriptor = {
+[original L232]  ...Reflect.getOwnPropertyDescriptor(source, key) }
+[original L232] ;
+[original L233] 				if ("value" in descriptor) descriptor.value = Reflect.apply(clone, null, [descriptor.value, refs]);
+[original L234] 				Reflect.defineProperty(result, key, descriptor);
+[original L235] 			}
+[original L236] 			return result;
+[original L237] 		}
+[original L238] 		/**
+[original L239] 		* Compare values recursively, treating two volatile references as equal regardless of value.
+[original L240] 		* Strict comparison distinguishes null/undefined, treats opaque objects by identity,
+[original L241] 		* compares URLs by normalized href, treats array holes as undefined, and considers distinct cyclic structures unequal.
+[original L242] 		* @param a - first value.
+[original L243] 		* @param b - second value.
+[original L244] 		* @param strict - whether to require strict data equality outside volatile references.
+[original L245] 		* @returns whether the values compare equal.
+[original L246] 		*/
+[original L247] 		function deepEqual(a, b, strict) {
+[original L248] 			const ancestors = /* @__PURE__ */ new Set();
+[original L249] 			function compare(a, b) {
+[original L250] 				if (a === b) return true;
+[original L251] 				if (isVolatile(a) || isVolatile(b)) return isVolatile(a) && isVolatile(b);
+[original L252] 				if (!strict && isNullable(a) && isNullable(b)) return true;
+[original L253] 				if (typeof a !== typeof b || typeof a !== "object" || !a || !b) return false;
+[original L254] 				if (ancestors.has(a)) return false;
+[original L255] 				function check(test, then) {
+[original L256] 					return test(a) ? test(b) ? then(a, b) : false : test(b) ? false : void 0;
+[original L257] 				}
+[original L258] 				ancestors.add(a);
+[original L259] 				try {
+[original L260] 					return check(Array.isArray, (a, b) => {
+[original L261] 						if (a.length !== b.length) return false;
+[original L262] 						for (let index = 0;
+[original L262]  index < a.length;
+[original L262]  index++) if (!compare(a[index], b[index])) return false;
+[original L263] 						return true;
+[original L264] 					}
+[original L264] ) ?? check(is("Date"), (a, b) => a.valueOf() === b.valueOf()) ?? check(is("URL"), (a, b) => a.href === b.href) ?? check(is("RegExp"), (a, b) => a.source === b.source && a.flags === b.flags) ?? check(isArrayBufferLike, (a, b) => {
+[original L265] 						if (a.byteLength !== b.byteLength) return false;
+[original L266] 						const viewA = new Uint8Array(a);
+[original L267] 						const viewB = new Uint8Array(b);
+[original L268] 						for (let i = 0;
+[original L268]  i < viewA.length;
+[original L268]  i++) if (viewA[i] !== viewB[i]) return false;
+[original L269] 						return true;
+[original L270] 					}
+[original L270] ) ?? ((!strict || [a, b].every((value) => Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null)) && Object.keys({
+[original L271] 						...a,
+[original L272] 						...b
+[original L273] 					}
+[original L273] ).every((key) => compare(a[key], b[key])));
+[original L274] 				}
+[original L274]  finally {
+[original L275] 					ancestors.delete(a);
+[original L276] 				}
+[original L277] 			}
+[original L278] 			return compare(a, b);
+[original L279] 		}
+[original L280] 		/** Time constants plus parsing and formatting helpers. */
+[original L281] 		var Time;
+[original L282] 		(function(Time) {
+[original L283] 			Time.millisecond = 1;
+[original L284] 			Time.second = 1e3;
+[original L285] 			Time.minute = Time.second * 60;
+[original L286] 			Time.hour = Time.minute * 60;
+[original L287] 			Time.day = Time.hour * 24;
+[original L288] 			Time.week = Time.day * 7;
+[original L289] 			let timezoneOffset = (/* @__PURE__ */ new Date()).getTimezoneOffset();
+[original L290] 			function setTimezoneOffset(offset) {
+[original L291] 				timezoneOffset = offset;
+[original L292] 			}
+[original L293] 			Time.setTimezoneOffset = setTimezoneOffset;
+[original L294] 			function getTimezoneOffset() {
+[original L295] 				return timezoneOffset;
+[original L296] 			}
+[original L297] 			Time.getTimezoneOffset = getTimezoneOffset;
+[original L298] 			function getDateNumber(date = /* @__PURE__ */ new Date(), offset) {
+[original L299] 				if (typeof date === "number") date = new Date(date);
+[original L300] 				if (offset === void 0) offset = timezoneOffset;
+[original L301] 				return Math.floor((date.valueOf() / Time.minute - offset) / 1440);
+[original L302] 			}
+[original L303] 			Time.getDateNumber = getDateNumber;
+[original L304] 			function fromDateNumber(value, offset) {
+[original L305] 				const date = new Date(value * Time.day);
+[original L306] 				if (offset === void 0) offset = timezoneOffset;
+[original L307] 				return new Date(+date + offset * Time.minute);
+[original L308] 			}
+[original L309] 			Time.fromDateNumber = fromDateNumber;
+[original L310] 			const numeric = /\d+(?:\.\d+)?/.source;
+[original L311] 			const timeRegExp = new RegExp(`^${
+[original L311] [
+[original L312] 				"w(?:eek(?:s)?)?",
+[original L313] 				"d(?:ay(?:s)?)?",
+[original L314] 				"h(?:our(?:s)?)?",
+[original L315] 				"m(?:in(?:ute)?(?:s)?)?",
+[original L316] 				"s(?:ec(?:ond)?(?:s)?)?"
+[original L317] 			].map((unit) => `(${
+[original L317] numeric}
+[original L317] ${
+[original L317] unit}
+[original L317] )?`).join("")}
+[original L317] $`);
+[original L318] 			function parseTime(source) {
+[original L319] 				const capture = timeRegExp.exec(source);
+[original L320] 				if (!capture) return 0;
+[original L321] 				return (parseFloat(capture[1]) * Time.week || 0) + (parseFloat(capture[2]) * Time.day || 0) + (parseFloat(capture[3]) * Time.hour || 0) + (parseFloat(capture[4]) * Time.minute || 0) + (parseFloat(capture[5]) * Time.second || 0);
+[original L322] 			}
+[original L323] 			Time.parseTime = parseTime;
+[original L324] 			function parseDate(date) {
+[original L325] 				const parsed = parseTime(date);
+[original L326] 				if (parsed) date = Date.now() + parsed;
+[original L327] 				else if (/^\d{
+[original L327] 1,2}
+[original L327] (:\d{
+[original L327] 1,2}
+[original L327] ){
+[original L327] 1,2}
+[original L327] $/.test(date)) date = `${
+[original L327] (/* @__PURE__ */ new Date()).toLocaleDateString()}
+[original L327] -${
+[original L327] date}
+[original L327] `;
+[original L328] 				else if (/^\d{
+[original L328] 1,2}
+[original L328] -\d{
+[original L328] 1,2}
+[original L328] -\d{
+[original L328] 1,2}
+[original L328] (:\d{
+[original L328] 1,2}
+[original L328] ){
+[original L328] 1,2}
+[original L328] $/.test(date)) date = `${
+[original L328] (/* @__PURE__ */ new Date()).getFullYear()}
+[original L328] -${
+[original L328] date}
+[original L328] `;
+[original L329] 				return date ? new Date(date) : /* @__PURE__ */ new Date();
+[original L330] 			}
+[original L331] 			Time.parseDate = parseDate;
+[original L332] 			function format(ms) {
+[original L333] 				const abs = Math.abs(ms);
+[original L334] 				if (abs >= Time.day - Time.hour / 2) return Math.round(ms / Time.day) + "d";
+[original L335] 				else if (abs >= Time.hour - Time.minute / 2) return Math.round(ms / Time.hour) + "h";
+[original L336] 				else if (abs >= Time.minute - Time.second / 2) return Math.round(ms / Time.minute) + "m";
+[original L337] 				else if (abs >= Time.second) return Math.round(ms / Time.second) + "s";
+[original L338] 				return ms + "ms";
+[original L339] 			}
+[original L340] 			Time.format = format;
+[original L341] 			function toDigits(source, length = 2) {
+[original L342] 				return source.toString().padStart(length, "0");
+[original L343] 			}
+[original L344] 			Time.toDigits = toDigits;
+[original L345] 			function template(template, time = /* @__PURE__ */ new Date()) {
+[original L346] 				return template.replace("yyyy", time.getFullYear().toString()).replace("yy", time.getFullYear().toString().slice(2)).replace("MM", toDigits(time.getMonth() + 1)).replace("dd", toDigits(time.getDate())).replace("hh", toDigits(time.getHours())).replace("mm", toDigits(time.getMinutes())).replace("ss", toDigits(time.getSeconds())).replace("SSS", toDigits(time.getMilliseconds(), 3));
+[original L347] 			}
+[original L348] 			Time.template = template;
+[original L349] 		}
+[original L349] )(Time || (Time = {
+[original L349] }
+[original L349] ));
+[original L350] 		//#endregion
+[original L351] 		//#region ../../../vendor/schemastery/lib/index.mjs
+[original L352] 		const kSchema = Symbol.for("schemastery");
+[original L353] 		const kValidationError = Symbol.for("ValidationError");
+[original L354] 		globalThis.__schemastery_index__ ??= 0;
+[original L355] 		globalThis.__schemastery_refs__ = void 0;
+[original L356] 		var ValidationError = class extends TypeError {
+[original L357] 			options;
+[original L358] 			name = "ValidationError";
+[original L359] 			constructor(message, options) {
+[original L360] 				let prefix = "$";
+[original L361] 				for (const segment of options.path || []) if (typeof segment === "string") prefix += "." + segment;
+[original L362] 				else if (typeof segment === "number") prefix += "[" + segment + "]";
+[original L363] 				else if (typeof segment === "symbol") prefix += `[Symbol(${
+[original L363] segment.toString()}
+[original L363] )]`;
+[original L364] 				if (prefix.startsWith(".")) prefix = prefix.slice(1);
+[original L365] 				super((prefix === "$" ? "" : `${
+[original L365] prefix}
+[original L365]  `) + message);
+[original L366] 				this.options = options;
+[original L367] 			}
+[original L368] 			static is(error) {
+[original L369] 				return !!error?.[kValidationError];
+[original L370] 			}
+[original L371] 		}
+[original L371] ;
+[original L372] 		Object.defineProperty(ValidationError.prototype, kValidationError, {
+[original L372]  value: true }
+[original L372] );
+[original L373] 		const Schema = function(options) {
+[original L374] 			const schema = function(data, options = {
+[original L374] }
+[original L374] ) {
+[original L375] 				return Schema.resolve(data, schema, options)[0];
+[original L376] 			}
+[original L376] ;
+[original L377] 			if (options.refs) {
+[original L378] 				const refs = mapValues(options.refs, (options) => new Schema(options));
+[original L379] 				const getRef = (uid) => refs[uid];
+[original L380] 				for (const key in refs) {
+[original L381] 					const options = refs[key];
+[original L382] 					options.sKey = getRef(options.sKey);
+[original L383] 					options.inner = getRef(options.inner);
+[original L384] 					options.list = options.list && options.list.map(getRef);
+[original L385] 					options.dict = options.dict && mapValues(options.dict, getRef);
+[original L386] 				}
+[original L387] 				return refs[options.uid];
+[original L388] 			}
+[original L389] 			Object.assign(schema, options);
+[original L390] 			if (typeof schema.callback === "string") try {
+[original L391] 				schema.callback = new Function("return " + schema.callback)();
+[original L392] 			}
+[original L392]  catch {
+[original L392] }
+[original L393] 			Object.defineProperty(schema, "uid", {
+[original L393]  value: globalThis.__schemastery_index__++ }
+[original L393] );
+[original L394] 			Object.setPrototypeOf(schema, Schema.prototype);
+[original L395] 			schema.meta ||= {
+[original L395] }
+[original L395] ;
+[original L396] 			schema.toString = schema.toString.bind(schema);
+[original L397] 			return schema;
+[original L398] 		}
+[original L398] ;
+[original L399] 		Schema.prototype = Object.create(Function.prototype);
+[original L400] 		Schema.prototype[kSchema] = true;
+[original L401] 		Object.defineProperty(Schema.prototype, "~standard", {
+[original L401]  get() {
+[original L402] 			return {
+[original L403] 				version: 1,
+[original L404] 				vendor: "schemastery",
+[original L405] 				validate: (value) => {
+[original L406] 					try {
+[original L407] 						return {
+[original L407]  value: Schema.resolve(value, this, {
+[original L407] }
+[original L407] )[0] }
+[original L407] ;
+[original L408] 					}
+[original L408]  catch (error) {
+[original L409] 						if (ValidationError.is(error)) return {
+[original L409]  issues: [{
+[original L410] 							message: error.message,
+[original L411] 							path: error.options.path
+[original L412] 						}
+[original L412] ] }
+[original L412] ;
+[original L413] 						throw error;
+[original L414] 					}
+[original L415] 				}
+[original L416] 			}
+[original L416] ;
+[original L417] 		}
+[original L417]  }
+[original L417] );
+[original L418] 		Schema.ValidationError = ValidationError;
+[original L419] 		Schema.prototype.toJSON = function toJSON() {
+[original L420] 			if (globalThis.__schemastery_refs__) {
+[original L421] 				globalThis.__schemastery_refs__[this.uid] ??= JSON.parse(JSON.stringify({
+[original L421]  ...this }
+[original L421] ));
+[original L422] 				return this.uid;
+[original L423] 			}
+[original L424] 			globalThis.__schemastery_refs__ = {
+[original L424]  [this.uid]: {
+[original L424]  ...this }
+[original L424]  }
+[original L424] ;
+[original L425] 			globalThis.__schemastery_refs__[this.uid] = JSON.parse(JSON.stringify({
+[original L425]  ...this }
+[original L425] ));
+[original L426] 			const result = {
+[original L427] 				uid: this.uid,
+[original L428] 				refs: globalThis.__schemastery_refs__
+[original L429] 			}
+[original L429] ;
+[original L430] 			globalThis.__schemastery_refs__ = void 0;
+[original L431] 			return result;
+[original L432] 		}
+[original L432] ;
+[original L433] 		Schema.prototype.set = function set(key, value) {
+[original L434] 			this.dict[key] = value;
+[original L435] 			return this;
+[original L436] 		}
+[original L436] ;
+[original L437] 		Schema.prototype.push = function push(value) {
+[original L438] 			this.list.push(value);
+[original L439] 			return this;
+[original L440] 		}
+[original L440] ;
+[original L441] 		function mergeDesc(original, messages) {
+[original L442] 			const result = typeof original === "string" ? {
+[original L442]  "": original }
+[original L442]  : {
+[original L442]  ...original }
+[original L442] ;
+[original L443] 			for (const locale in messages) {
+[original L444] 				const value = messages[locale];
+[original L445] 				if (value?.$description || value?.$desc) result[locale] = value.$description || value.$desc;
+[original L446] 				else if (typeof value === "string") result[locale] = value;
+[original L447] 			}
+[original L448] 			return result;
+[original L449] 		}
+[original L450] 		function getInner(value) {
+[original L451] 			return value?.$value ?? value?.$inner;
+[original L452] 		}
+[original L453] 		function extractKeys(data) {
+[original L454] 			return filterKeys(data ?? {
+[original L454] }
+[original L454] , (key) => !key.startsWith("$"));
+[original L455] 		}
+[original L456] 		Schema.prototype.i18n = function i18n(messages) {
+[original L457] 			const schema = Schema(this);
+[original L458] 			const desc = mergeDesc(schema.meta.description, messages);
+[original L459] 			if (Object.keys(desc).length) schema.meta.description = desc;
+[original L460] 			if (schema.dict) schema.dict = mapValues(schema.dict, (inner, key) => {
+[original L461] 				return inner.i18n(mapValues(messages, (data) => getInner(data)?.[key] ?? data?.[key]));
+[original L462] 			}
+[original L462] );
+[original L463] 			if (schema.list) schema.list = schema.list.map((inner, index) => {
+[original L464] 				return inner.i18n(mapValues(messages, (data = {
+[original L464] }
+[original L464] ) => {
+[original L465] 					if (Array.isArray(getInner(data))) return getInner(data)[index];
+[original L466] 					if (Array.isArray(data)) return data[index];
+[original L467] 					return extractKeys(data);
+[original L468] 				}
+[original L468] ));
+[original L469] 			}
+[original L469] );
+[original L470] 			if (schema.inner) schema.inner = schema.inner.i18n(mapValues(messages, (data) => {
+[original L471] 				if (getInner(data)) return getInner(data);
+[original L472] 				return extractKeys(data);
+[original L473] 			}
+[original L473] ));
+[original L474] 			if (schema.sKey) schema.sKey = schema.sKey.i18n(mapValues(messages, (data) => data?.$key));
+[original L475] 			return schema;
+[original L476] 		}
+[original L476] ;
+[original L477] 		Schema.prototype.extra = function extra(key, value) {
+[original L478] 			const schema = Schema(this);
+[original L479] 			schema.meta = {
+[original L480] 				...schema.meta,
+[original L481] 				[key]: value
+[original L482] 			}
+[original L482] ;
+[original L483] 			return schema;
+[original L484] 		}
+[original L484] ;
+[original L485] 		for (const key of [
+[original L486] 			"required",
+[original L487] 			"disabled",
+[original L488] 			"collapse",
+[original L489] 			"hidden",
+[original L490] 			"loose"
+[original L491] 		]) Object.assign(Schema.prototype, {
+[original L491]  [key](value = true) {
+[original L492] 			const schema = Schema(this);
+[original L493] 			schema.meta = {
+[original L494] 				...schema.meta,
+[original L495] 				[key]: value
+[original L496] 			}
+[original L496] ;
+[original L497] 			return schema;
+[original L498] 		}
+[original L498]  }
+[original L498] );
+[original L499] 		Schema.prototype.deprecated = function deprecated() {
+[original L500] 			const schema = Schema(this);
+[original L501] 			schema.meta.badges ||= [];
+[original L502] 			schema.meta.badges.push({
+[original L503] 				text: "deprecated",
+[original L504] 				type: "danger"
+[original L505] 			}
+[original L505] );
+[original L506] 			return schema;
+[original L507] 		}
+[original L507] ;
+[original L508] 		Schema.prototype.experimental = function experimental() {
+[original L509] 			const schema = Schema(this);
+[original L510] 			schema.meta.badges ||= [];
+[original L511] 			schema.meta.badges.push({
+[original L512] 				text: "experimental",
+[original L513] 				type: "warning"
+[original L514] 			}
+[original L514] );
+[original L515] 			return schema;
+[original L516] 		}
+[original L516] ;
+[original L517] 		Schema.prototype.pattern = function pattern(regexp) {
+[original L518] 			const schema = Schema(this);
+[original L519] 			const pattern = pick(regexp, ["source", "flags"]);
+[original L520] 			schema.meta = {
+[original L521] 				...schema.meta,
+[original L522] 				pattern
+[original L523] 			}
+[original L523] ;
+[original L524] 			return schema;
+[original L525] 		}
+[original L525] ;
+[original L526] 		Schema.prototype.simplify = function simplify(value) {
+[original L527] 			if (isVolatile(value)) value = value.get();
+[original L528] 			if (deepEqual(value, this.meta.default, this.type === "dict")) return null;
+[original L529] 			if (isNullable(value)) return value;
+[original L530] 			if (this.type === "object" || this.type === "dict") {
+[original L531] 				const result = {
+[original L531] }
+[original L531] ;
+[original L532] 				for (const key in value) {
+[original L533] 					const item = (this.type === "object" ? this.dict[key] : this.inner)?.simplify(value[key]);
+[original L534] 					if (this.type === "dict" || !isNullable(item)) result[key] = item;
+[original L535] 				}
+[original L536] 				if (deepEqual(result, this.meta.default, this.type === "dict")) return null;
+[original L537] 				return result;
+[original L538] 			}
+[original L538]  else if (this.type === "array" || this.type === "tuple") {
+[original L539] 				const result = [];
+[original L540] 				value.forEach((value, index) => {
+[original L541] 					const schema = this.type === "array" ? this.inner : this.list[index];
+[original L542] 					const item = schema ? schema.simplify(value) : value;
+[original L543] 					result.push(item);
+[original L544] 				}
+[original L544] );
+[original L545] 				return result;
+[original L546] 			}
+[original L546]  else if (this.type === "intersect") {
+[original L547] 				const result = {
+[original L547] }
+[original L547] ;
+[original L548] 				for (const item of this.list) Object.assign(result, item.simplify(value));
+[original L549] 				return result;
+[original L550] 			}
+[original L550]  else if (this.type === "union") for (const schema of this.list) try {
+[original L551] 				Schema.resolve(value, schema, {
+[original L551] }
+[original L551] );
+[original L552] 				return schema.simplify(value);
+[original L553] 			}
+[original L553]  catch {
+[original L553] }
+[original L554] 			return value;
+[original L555] 		}
+[original L555] ;
+[original L556] 		Schema.prototype.toString = function toString(inline) {
+[original L557] 			return formatters[this.type]?.(this, inline) ?? `Schema<${
+[original L557] this.type}
+[original L557] >`;
+[original L558] 		}
+[original L558] ;
+[original L559] 		Schema.prototype.role = function role(role, extra) {
+[original L560] 			const schema = Schema(this);
+[original L561] 			schema.meta = {
+[original L562] 				...schema.meta,
+[original L563] 				role,
+[original L564] 				extra
+[original L565] 			}
+[original L565] ;
+[original L566] 			return schema;
+[original L567] 		}
+[original L567] ;
+[original L568] 		for (const key of [
+[original L569] 			"default",
+[original L570] 			"link",
+[original L571] 			"comment",
+[original L572] 			"description",
+[original L573] 			"max",
+[original L574] 			"min",
+[original L575] 			"step"
+[original L576] 		]) Object.assign(Schema.prototype, {
+[original L576]  [key](value) {
+[original L577] 			const schema = Schema(this);
+[original L578] 			schema.meta = {
+[original L579] 				...schema.meta,
+[original L580] 				[key]: value
+[original L581] 			}
+[original L581] ;
+[original L582] 			return schema;
+[original L583] 		}
+[original L583]  }
+[original L583] );
+[original L584] 		Schema.prototype.volatile = function volatile() {
+[original L585] 			if (this.meta.volatile) throw new TypeError("volatile schema is already wrapped");
+[original L586] 			return this.extra("volatile", true);
+[original L587] 		}
+[original L587] ;
+[original L588] 		const resolvers = {
+[original L588] }
+[original L588] ;
+[original L589] 		const checkedVolatile = Symbol("checked-volatile-schema");
+[original L590] 		function validateVolatileSchema(schema, path = [], blocked = false, seen = /* @__PURE__ */ new Map()) {
+[original L591] 			const states = seen.get(schema) ?? /* @__PURE__ */ new Set();
+[original L592] 			if (states.has(blocked)) return;
+[original L593] 			states.add(blocked);
+[original L594] 			seen.set(schema, states);
+[original L595] 			if (schema.meta?.volatile && blocked) throw new ValidationError("volatile fields require a fixed object path without an enclosing volatile field", {
+[original L595]  path }
+[original L595] );
+[original L596] 			const nested = blocked || !!schema.meta?.volatile;
+[original L597] 			if (schema.dict) for (const [key, child] of Object.entries(schema.dict)) validateVolatileSchema(child, [...path, key], nested, seen);
+[original L598] 			if (schema.sKey) validateVolatileSchema(schema.sKey, [...path, "<key>"], true, seen);
+[original L599] 			if (schema.inner && (schema.type !== "lazy" || schema.inner[kSchema])) validateVolatileSchema(schema.inner, [...path, "*"], true, seen);
+[original L600] 			if (schema.list) for (let index = 0;
+[original L600]  index < schema.list.length;
+[original L600]  index++) validateVolatileSchema(schema.list[index], [...path, String(index)], true, seen);
+[original L601] 		}
+[original L602] 		Schema.extend = function extend(type, resolve) {
+[original L603] 			resolvers[type] = resolve;
+[original L604] 		}
+[original L604] ;
+[original L605] 		Schema.resolve = function resolve(data, schema, options = {
+[original L605] }
+[original L605] , strict = false) {
+[original L606] 			if (!schema) return [data];
+[original L607] 			if (!options[checkedVolatile]) {
+[original L608] 				validateVolatileSchema(schema, options.path);
+[original L609] 				options = {
+[original L610] 					...options,
+[original L611] 					[checkedVolatile]: true
+[original L612] 				}
+[original L612] ;
+[original L613] 			}
+[original L614] 			if (schema.meta?.volatile) {
+[original L615] 				const inner = Schema(schema);
+[original L616] 				inner.meta = {
+[original L617] 					...schema.meta,
+[original L618] 					volatile: false
+[original L619] 				}
+[original L619] ;
+[original L620] 				const [value, adapted] = Schema.resolve(data, inner, options, strict);
+[original L621] 				try {
+[original L622] 					return [createVolatile(value), adapted];
+[original L623] 				}
+[original L623]  catch (error) {
+[original L624] 					throw new ValidationError(error instanceof Error ? error.message : String(error), options);
+[original L625] 				}
+[original L626] 			}
+[original L627] 			if (options.ignore?.(data, schema)) return [data];
+[original L628] 			if (isNullable(data) && schema.type !== "lazy") {
+[original L629] 				if (schema.meta.required) throw new ValidationError(`missing required value`, options);
+[original L630] 				let current = schema;
+[original L631] 				let fallback = schema.meta.default;
+[original L632] 				while (current?.type === "intersect" && isNullable(fallback)) {
+[original L633] 					current = current.list[0];
+[original L634] 					fallback = current?.meta.default;
+[original L635] 				}
+[original L636] 				if (isNullable(fallback)) return [data];
+[original L637] 				data = clone(fallback);
+[original L638] 			}
+[original L639] 			const callback = resolvers[schema.type];
+[original L640] 			if (!callback) throw new ValidationError(`unsupported type "${
+[original L640] schema.type}
+[original L640] "`, options);
+[original L641] 			try {
+[original L642] 				return callback(data, schema, options, strict);
+[original L643] 			}
+[original L643]  catch (error) {
+[original L644] 				if (!schema.meta.loose) throw error;
+[original L645] 				return [schema.meta.default];
+[original L646] 			}
+[original L647] 		}
+[original L647] ;
+[original L648] 		Schema.from = function from(source) {
+[original L649] 			if (isNullable(source)) return Schema.any();
+[original L650] 			else if ([
+[original L651] 				"string",
+[original L652] 				"number",
+[original L653] 				"boolean"
+[original L654] 			].includes(typeof source)) return Schema.const(source).required();
+[original L655] 			else if (source[kSchema]) return source;
+[original L656] 			else if (typeof source === "function") switch (source) {
+[original L657] 				case String: return Schema.string().required();
+[original L658] 				case Number: return Schema.number().required();
+[original L659] 				case Boolean: return Schema.boolean().required();
+[original L660] 				case Function: return Schema.function().required();
+[original L661] 				default: return Schema.is(source).required();
+[original L662] 			}
+[original L663] 			else throw new TypeError(`cannot infer schema from ${
+[original L663] source}
+[original L663] `);
+[original L664] 		}
+[original L664] ;
+[original L665] 		Schema.lazy = function lazy(builder) {
+[original L666] 			const toJSON = () => {
+[original L667] 				if (!schema.inner[kSchema]) {
+[original L668] 					schema.inner = schema.builder();
+[original L669] 					schema.inner.meta = {
+[original L670] 						...schema.meta,
+[original L671] 						...schema.inner.meta
+[original L672] 					}
+[original L672] ;
+[original L673] 				}
+[original L674] 				return schema.inner.toJSON();
+[original L675] 			}
+[original L675] ;
+[original L676] 			const schema = new Schema({
+[original L677] 				type: "lazy",
+[original L678] 				builder,
+[original L679] 				inner: {
+[original L679]  toJSON }
+[original L680] 			}
+[original L680] );
+[original L681] 			return schema;
+[original L682] 		}
+[original L682] ;
+[original L683] 		Schema.natural = function natural() {
+[original L684] 			return Schema.number().step(1).min(0);
+[original L685] 		}
+[original L685] ;
+[original L686] 		Schema.percent = function percent() {
+[original L687] 			return Schema.number().step(.01).min(0).max(1).role("slider");
+[original L688] 		}
+[original L688] ;
+[original L689] 		Schema.date = function date() {
+[original L690] 			return Schema.union([Schema.is(Date), Schema.transform(Schema.string().role("datetime"), (value, options) => {
+[original L691] 				const date = new Date(value);
+[original L692] 				if (isNaN(+date)) throw new ValidationError(`invalid date "${
+[original L692] value}
+[original L692] "`, options);
+[original L693] 				return date;
+[original L694] 			}
+[original L694] , true)]);
+[original L695] 		}
+[original L695] ;
+[original L696] 		Schema.regExp = function regExp(flag = "") {
+[original L697] 			return Schema.union([Schema.is(RegExp), Schema.transform(Schema.string().role("regexp", {
+[original L697]  flag }
+[original L697] ), (value, options) => {
+[original L698] 				try {
+[original L699] 					return new RegExp(value, flag);
+[original L700] 				}
+[original L700]  catch (e) {
+[original L701] 					throw new ValidationError(e.message, options);
+[original L702] 				}
+[original L703] 			}
+[original L703] , true)]);
+[original L704] 		}
+[original L704] ;
+[original L705] 		Schema.arrayBuffer = function arrayBuffer(encoding) {
+[original L706] 			return Schema.union([
+[original L707] 				Schema.is(ArrayBuffer),
+[original L708] 				Schema.is(SharedArrayBuffer),
+[original L709] 				Schema.transform(Schema.any(), (value, options) => {
+[original L710] 					if (Binary.isSource(value)) return Binary.fromSource(value);
+[original L711] 					throw new ValidationError(`expected ArrayBufferSource but got ${
+[original L711] value}
+[original L711] `, options);
+[original L712] 				}
+[original L712] , true),
+[original L713] 				...encoding ? [Schema.transform(Schema.string(), (value, options) => {
+[original L714] 					try {
+[original L715] 						return encoding === "base64" ? Binary.fromBase64(value) : Binary.fromHex(value);
+[original L716] 					}
+[original L716]  catch (e) {
+[original L717] 						throw new ValidationError(e.message, options);
+[original L718] 					}
+[original L719] 				}
+[original L719] , true)] : []
+[original L720] 			]);
+[original L721] 		}
+[original L721] ;
+[original L722] 		Schema.extend("lazy", (data, schema, options, strict) => {
+[original L723] 			if (!schema.inner[kSchema]) {
+[original L724] 				schema.inner = schema.builder();
+[original L725] 				schema.inner.meta = {
+[original L726] 					...schema.meta,
+[original L727] 					...schema.inner.meta
+[original L728] 				}
+[original L728] ;
+[original L729] 				validateVolatileSchema(schema.inner, options.path, true);
+[original L730] 			}
+[original L731] 			return Schema.resolve(data, schema.inner, options, strict);
+[original L732] 		}
+[original L732] );
+[original L733] 		Schema.extend("any", (data) => {
+[original L734] 			return [data];
+[original L735] 		}
+[original L735] );
+[original L736] 		Schema.extend("never", (data, _, options) => {
+[original L737] 			throw new ValidationError(`expected nullable but got ${
+[original L737] data}
+[original L737] `, options);
+[original L738] 		}
+[original L738] );
+[original L739] 		Schema.extend("const", (data, {
+[original L739]  value }
+[original L739] , options) => {
+[original L740] 			if (deepEqual(data, value)) return [value];
+[original L741] 			throw new ValidationError(`expected ${
+[original L741] value}
+[original L741]  but got ${
+[original L741] data}
+[original L741] `, options);
+[original L742] 		}
+[original L742] );
+[original L743] 		function checkWithinRange(data, meta, description, options, skipMin = false) {
+[original L744] 			const {
+[original L744]  max = Infinity, min = -Infinity }
+[original L744]  = meta;
+[original L745] 			if (data > max) throw new ValidationError(`expected ${
+[original L745] description}
+[original L745]  <= ${
+[original L745] max}
+[original L745]  but got ${
+[original L745] data}
+[original L745] `, options);
+[original L746] 			if (data < min && !skipMin) throw new ValidationError(`expected ${
+[original L746] description}
+[original L746]  >= ${
+[original L746] min}
+[original L746]  but got ${
+[original L746] data}
+[original L746] `, options);
+[original L747] 		}
+[original L748] 		Schema.extend("string", (data, {
+[original L748]  meta }
+[original L748] , options) => {
+[original L749] 			if (typeof data !== "string") throw new ValidationError(`expected string but got ${
+[original L749] data}
+[original L749] `, options);
+[original L750] 			if (meta.pattern) {
+[original L751] 				const regexp = new RegExp(meta.pattern.source, meta.pattern.flags);
+[original L752] 				if (!regexp.test(data)) throw new ValidationError(`expect string to match regexp ${
+[original L752] regexp}
+[original L752] `, options);
+[original L753] 			}
+[original L754] 			checkWithinRange(data.length, meta, "string length", options);
+[original L755] 			return [data];
+[original L756] 		}
+[original L756] );
+[original L757] 		function decimalShift(data, digits) {
+[original L758] 			const str = data.toString();
+[original L759] 			if (str.includes("e")) return data * Math.pow(10, digits);
+[original L760] 			const index = str.indexOf(".");
+[original L761] 			if (index === -1) return data * Math.pow(10, digits);
+[original L762] 			const frac = str.slice(index + 1);
+[original L763] 			const integer = str.slice(0, index);
+[original L764] 			if (frac.length <= digits) return +(integer + frac.padEnd(digits, "0"));
+[original L765] 			return +(integer + frac.slice(0, digits) + "." + frac.slice(digits));
+[original L766] 		}
+[original L767] 		function isMultipleOf(data, min, step) {
+[original L768] 			step = Math.abs(step);
+[original L769] 			if (!/^\d+\.\d+$/.test(step.toString())) return (data - min) % step === 0;
+[original L770] 			const index = step.toString().indexOf(".");
+[original L771] 			const digits = step.toString().slice(index + 1).length;
+[original L772] 			return Math.abs(decimalShift(data, digits) - decimalShift(min, digits)) % decimalShift(step, digits) === 0;
+[original L773] 		}
+[original L774] 		Schema.extend("number", (data, {
+[original L774]  meta }
+[original L774] , options) => {
+[original L775] 			if (typeof data !== "number") throw new ValidationError(`expected number but got ${
+[original L775] data}
+[original L775] `, options);
+[original L776] 			checkWithinRange(data, meta, "number", options);
+[original L777] 			const {
+[original L777]  step }
+[original L777]  = meta;
+[original L778] 			if (step && !isMultipleOf(data, meta.min ?? 0, step)) throw new ValidationError(`expected number multiple of ${
+[original L778] step}
+[original L778]  but got ${
+[original L778] data}
+[original L778] `, options);
+[original L779] 			return [data];
+[original L780] 		}
+[original L780] );
+[original L781] 		Schema.extend("boolean", (data, _, options) => {
+[original L782] 			if (typeof data === "boolean") return [data];
+[original L783] 			throw new ValidationError(`expected boolean but got ${
+[original L783] data}
+[original L783] `, options);
+[original L784] 		}
+[original L784] );
+[original L785] 		Schema.extend("bitset", (data, {
+[original L785]  bits, meta }
+[original L785] , options) => {
+[original L786] 			let value = 0, keys = [];
+[original L787] 			if (typeof data === "number") {
+[original L788] 				value = data;
+[original L789] 				for (const key in bits) if (data & bits[key]) keys.push(key);
+[original L790] 			}
+[original L790]  else if (Array.isArray(data)) {
+[original L791] 				keys = data;
+[original L792] 				for (const key of keys) {
+[original L793] 					if (typeof key !== "string") throw new ValidationError(`expected string but got ${
+[original L793] key}
+[original L793] `, options);
+[original L794] 					if (key in bits) value |= bits[key];
+[original L795] 				}
+[original L796] 			}
+[original L796]  else throw new ValidationError(`expected number or array but got ${
+[original L796] data}
+[original L796] `, options);
+[original L797] 			if (value === meta.default) return [value];
+[original L798] 			return [value, keys];
+[original L799] 		}
+[original L799] );
+[original L800] 		Schema.extend("function", (data, _, options) => {
+[original L801] 			if (typeof data === "function") return [data];
+[original L802] 			throw new ValidationError(`expected function but got ${
+[original L802] data}
+[original L802] `, options);
+[original L803] 		}
+[original L803] );
+[original L804] 		Schema.extend("is", (data, {
+[original L804]  constructor }
+[original L804] , options) => {
+[original L805] 			if (typeof constructor === "function") {
+[original L806] 				if (data instanceof constructor) return [data];
+[original L807] 				throw new ValidationError(`expected ${
+[original L807] constructor.name}
+[original L807]  but got ${
+[original L807] data}
+[original L807] `, options);
+[original L808] 			}
+[original L808]  else {
+[original L809] 				if (isNullable(data)) throw new ValidationError(`expected ${
+[original L809] constructor}
+[original L809]  but got ${
+[original L809] data}
+[original L809] `, options);
+[original L810] 				let prototype = Object.getPrototypeOf(data);
+[original L811] 				while (prototype) {
+[original L812] 					if (prototype.constructor?.name === constructor) return [data];
+[original L813] 					prototype = Object.getPrototypeOf(prototype);
+[original L814] 				}
+[original L815] 				throw new ValidationError(`expected ${
+[original L815] constructor}
+[original L815]  but got ${
+[original L815] data}
+[original L815] `, options);
+[original L816] 			}
+[original L817] 		}
+[original L817] );
+[original L818] 		function property(data, key, schema, options) {
+[original L819] 			try {
+[original L820] 				const [value, adapted] = Schema.resolve(data[key], schema, {
+[original L821] 					...options,
+[original L822] 					path: [...options.path || [], key]
+[original L823] 				}
+[original L823] );
+[original L824] 				if (adapted !== void 0) data[key] = adapted;
+[original L825] 				return value;
+[original L826] 			}
+[original L826]  catch (e) {
+[original L827] 				if (!options?.autofix) throw e;
+[original L828] 				delete data[key];
+[original L829] 				return schema.meta.volatile ? createVolatile(schema.meta.default) : schema.meta.default;
+[original L830] 			}
+[original L831] 		}
+[original L832] 		Schema.extend("array", (data, {
+[original L832]  inner, meta }
+[original L832] , options) => {
+[original L833] 			if (!Array.isArray(data)) throw new ValidationError(`expected array but got ${
+[original L833] data}
+[original L833] `, options);
+[original L834] 			checkWithinRange(data.length, meta, "array length", options, !isNullable(inner.meta.default));
+[original L835] 			return [data.map((_, index) => property(data, index, inner, options))];
+[original L836] 		}
+[original L836] );
+[original L837] 		Schema.extend("dict", (data, {
+[original L837]  inner, sKey }
+[original L837] , options, strict) => {
+[original L838] 			if (!isPlainObject(data)) throw new ValidationError(`expected object but got ${
+[original L838] data}
+[original L838] `, options);
+[original L839] 			const result = {
+[original L839] }
+[original L839] ;
+[original L840] 			for (const key in data) {
+[original L841] 				let rKey;
+[original L842] 				try {
+[original L843] 					rKey = Schema.resolve(key, sKey, options)[0];
+[original L844] 				}
+[original L844]  catch (error) {
+[original L845] 					if (strict) continue;
+[original L846] 					throw error;
+[original L847] 				}
+[original L848] 				result[rKey] = property(data, key, inner, options);
+[original L849] 				data[rKey] = data[key];
+[original L850] 				if (key !== rKey) delete data[key];
+[original L851] 			}
+[original L852] 			return [result];
+[original L853] 		}
+[original L853] );
+[original L854] 		Schema.extend("tuple", (data, {
+[original L854]  list }
+[original L854] , options, strict) => {
+[original L855] 			if (!Array.isArray(data)) throw new ValidationError(`expected array but got ${
+[original L855] data}
+[original L855] `, options);
+[original L856] 			const result = list.map((inner, index) => property(data, index, inner, options));
+[original L857] 			if (strict) return [result];
+[original L858] 			result.push(...data.slice(list.length));
+[original L859] 			return [result];
+[original L860] 		}
+[original L860] );
+[original L861] 		function merge(result, data) {
+[original L862] 			for (const key in data) {
+[original L863] 				if (key in result) continue;
+[original L864] 				result[key] = data[key];
+[original L865] 			}
+[original L866] 		}
+[original L867] 		Schema.extend("object", (data, {
+[original L867]  dict }
+[original L867] , options, strict) => {
+[original L868] 			if (!isPlainObject(data)) throw new ValidationError(`expected object but got ${
+[original L868] data}
+[original L868] `, options);
+[original L869] 			const result = {
+[original L869] }
+[original L869] ;
+[original L870] 			for (const key in dict) {
+[original L871] 				const value = property(data, key, dict[key], options);
+[original L872] 				if (!isNullable(value) || key in data) result[key] = value;
+[original L873] 			}
+[original L874] 			if (!strict) merge(result, data);
+[original L875] 			return [result];
+[original L876] 		}
+[original L876] );
+[original L877] 		Schema.extend("union", (data, {
+[original L877]  list, toString }
+[original L877] , options, strict) => {
+[original L878] 			const messages = [];
+[original L879] 			for (const inner of list) try {
+[original L880] 				return Schema.resolve(data, inner, options, strict);
+[original L881] 			}
+[original L881]  catch (error) {
+[original L882] 				messages.push(error);
+[original L883] 			}
+[original L884] 			throw new ValidationError(`expected ${
+[original L884] toString()}
+[original L884]  but got ${
+[original L884] JSON.stringify(data)}
+[original L884] `, options);
+[original L885] 		}
+[original L885] );
+[original L886] 		Schema.extend("intersect", (data, {
+[original L886]  list, toString }
+[original L886] , options, strict) => {
+[original L887] 			if (!list.length) return [data];
+[original L888] 			let result;
+[original L889] 			for (const inner of list) {
+[original L890] 				const value = Schema.resolve(data, inner, options, true)[0];
+[original L891] 				if (isNullable(value)) continue;
+[original L892] 				if (isNullable(result)) result = value;
+[original L893] 				else if (typeof result !== typeof value) throw new ValidationError(`expected ${
+[original L893] toString()}
+[original L893]  but got ${
+[original L893] JSON.stringify(data)}
+[original L893] `, options);
+[original L894] 				else if (typeof value === "object") merge(result ??= {
+[original L894] }
+[original L894] , value);
+[original L895] 				else if (result !== value) throw new ValidationError(`expected ${
+[original L895] toString()}
+[original L895]  but got ${
+[original L895] JSON.stringify(data)}
+[original L895] `, options);
+[original L896] 			}
+[original L897] 			if (!strict && isPlainObject(data)) merge(result, data);
+[original L898] 			return [result];
+[original L899] 		}
+[original L899] );
+[original L900] 		Schema.extend("transform", (data, {
+[original L900]  inner, callback, preserve }
+[original L900] , options) => {
+[original L901] 			const [result, adapted = data] = Schema.resolve(data, inner, options, true);
+[original L902] 			if (preserve) return [callback(result)];
+[original L903] 			else return [callback(result), callback(adapted)];
+[original L904] 		}
+[original L904] );
+[original L905] 		const formatters = {
+[original L905] }
+[original L905] ;
+[original L906] 		function defineMethod(name, keys, format) {
+[original L907] 			formatters[name] = format;
+[original L908] 			Object.assign(Schema, {
+[original L908]  [name](...args) {
+[original L909] 				const schema = new Schema({
+[original L909]  type: name }
+[original L909] );
+[original L910] 				keys.forEach((key, index) => {
+[original L911] 					switch (key) {
+[original L912] 						case "sKey":
+[original L913] 							schema.sKey = args[index] ?? Schema.string();
+[original L914] 							break;
+[original L915] 						case "inner":
+[original L916] 							schema.inner = Schema.from(args[index]);
+[original L917] 							break;
+[original L918] 						case "list":
+[original L919] 							schema.list = args[index].map(Schema.from);
+[original L920] 							break;
+[original L921] 						case "dict":
+[original L922] 							schema.dict = mapValues(args[index], Schema.from);
+[original L923] 							break;
+[original L924] 						case "bits":
+[original L925] 							schema.bits = {
+[original L925] }
+[original L925] ;
+[original L926] 							for (const key in args[index]) {
+[original L927] 								if (typeof args[index][key] !== "number") continue;
+[original L928] 								schema.bits[key] = args[index][key];
+[original L929] 							}
+[original L930] 							break;
+[original L931] 						case "callback": {
+[original L932] 							const callback = schema.callback = args[index];
+[original L933] 							callback["toJSON"] ||= () => callback.toString();
+[original L934] 							break;
+[original L935] 						}
+[original L936] 						case "constructor": {
+[original L937] 							const constructor = schema.constructor = args[index];
+[original L938] 							if (typeof constructor === "function") constructor["toJSON"] ||= () => constructor["name"];
+[original L939] 							break;
+[original L940] 						}
+[original L941] 						default: schema[key] = args[index];
+[original L942] 					}
+[original L943] 				}
+[original L943] );
+[original L944] 				if (name === "object" || name === "dict") schema.meta.default = {
+[original L944] }
+[original L944] ;
+[original L945] 				else if (name === "array" || name === "tuple") schema.meta.default = [];
+[original L946] 				else if (name === "bitset") schema.meta.default = 0;
+[original L947] 				return schema;
+[original L948] 			}
+[original L948]  }
+[original L948] );
+[original L949] 		}
+[original L950] 		defineMethod("is", ["constructor"], ({
+[original L950]  constructor }
+[original L950] ) => {
+[original L951] 			if (typeof constructor === "function") return constructor.name;
+[original L952] 			else return constructor;
+[original L953] 		}
+[original L953] );
+[original L954] 		defineMethod("any", [], () => "any");
+[original L955] 		defineMethod("never", [], () => "never");
+[original L956] 		defineMethod("const", ["value"], ({
+[original L956]  value }
+[original L956] ) => typeof value === "string" ? JSON.stringify(value) : value);
+[original L957] 		defineMethod("string", [], () => "string");
+[original L958] 		defineMethod("number", [], () => "number");
+[original L959] 		defineMethod("boolean", [], () => "boolean");
+[original L960] 		defineMethod("bitset", ["bits"], () => "bitset");
+[original L961] 		defineMethod("function", [], () => "function");
+[original L962] 		defineMethod("array", ["inner"], ({
+[original L962]  inner }
+[original L962] ) => `${
+[original L962] inner.toString(true)}
+[original L962] []`);
+[original L963] 		defineMethod("dict", ["inner", "sKey"], ({
+[original L963]  inner, sKey }
+[original L963] ) => `{
+[original L963]  [key: ${
+[original L963] sKey.toString()}
+[original L963] ]: ${
+[original L963] inner.toString()}
+[original L963]  }
+[original L963] `);
+[original L964] 		defineMethod("tuple", ["list"], ({
+[original L964]  list }
+[original L964] ) => `[${
+[original L964] list.map((inner) => inner.toString()).join(", ")}
+[original L964] ]`);
+[original L965] 		defineMethod("object", ["dict"], ({
+[original L965]  dict }
+[original L965] ) => {
+[original L966] 			if (Object.keys(dict).length === 0) return "{
+[original L966] }
+[original L966] ";
+[original L967] 			return `{
+[original L967]  ${
+[original L967] Object.entries(dict).map(([key, inner]) => {
+[original L968] 				return `${
+[original L968] key}
+[original L968] ${
+[original L968] inner.meta.required ? "" : "?"}
+[original L968] : ${
+[original L968] inner.toString()}
+[original L968] `;
+[original L969] 			}
+[original L969] ).join(", ")}
+[original L969]  }
+[original L969] `;
+[original L970] 		}
+[original L970] );
+[original L971] 		defineMethod("union", ["list"], ({
+[original L971]  list }
+[original L971] , inline) => {
+[original L972] 			const result = list.map(({
+[original L972]  toString: format }
+[original L972] ) => format()).join(" | ");
+[original L973] 			return inline ? `(${
+[original L973] result}
+[original L973] )` : result;
+[original L974] 		}
+[original L974] );
+[original L975] 		defineMethod("intersect", ["list"], ({
+[original L975]  list }
+[original L975] ) => {
+[original L976] 			return `${
+[original L976] list.map((inner) => inner.toString(true)).join(" & ")}
+[original L976] `;
+[original L977] 		}
+[original L977] );
+[original L978] 		defineMethod("transform", [
+[original L979] 			"inner",
+[original L980] 			"callback",
+[original L981] 			"preserve"
+[original L982] 		], ({
+[original L982]  inner }
+[original L982] , isInner) => inner.toString(isInner));
+[original L983] 		//#endregion
+[original L984] 		//#region lib/types/theme-settings.js
+[original L985] 		/** Theme preferences stored in the Host user-settings document. */
+[original L986] 		/** Built-in preferences accepted at the registry and settings boundaries. */
+[original L987] 		const THEME_PREFERENCES = [
+[original L988] 			"light",
+[original L989] 			"dark",
+[original L990] 			"system"
+[original L991] 		];
+[original L992] 		/** Settings namespace owned by the theme plugin. */
+[original L993] 		const THEME_SETTINGS_NAMESPACE = "ui-theme";
+[original L994] 		/** Field carrying the selected built-in theme preference. */
+[original L995] 		const THEME_PREFERENCE_FIELD = "preference";
+[original L996] 		/** Field carrying the conversation content font size. */
+[original L997] 		const FONT_SIZE_FIELD = "fontSize";
+[original L998] 		/** Default preference when the user-settings document has no override. */
+[original L999] 		const DEFAULT_PREFERENCE = "system";
+[original L1000] 		/** Independently configurable font roles. */
+[original L1001] 		const FONT_ROLES = [
+[original L1002] 			"text",
+[original L1003] 			"code",
+[original L1004] 			"terminal"
+[original L1005] 		];
+[original L1006] 		/**
+[original L1007] 		* Font sizes by role. `text` is the conversation content size;
+[original L1007]  `code` is the
+[original L1008] 		* code-block size (inline code stays 1px larger);
+[original L1008]  `terminal` is the sidebar
+[original L1009] 		* terminal cell font size.
+[original L1010] 		*/
+[original L1011] 		const FONT_SIZE_SPECS = {
+[original L1012] 			text: {
+[original L1013] 				field: FONT_SIZE_FIELD,
+[original L1014] 				variable: "--dsh-content-font-size",
+[original L1015] 				min: 10,
+[original L1016] 				max: 22,
+[original L1017] 				default: 14
+[original L1018] 			}
+[original L1018] ,
+[original L1019] 			code: {
+[original L1020] 				field: "codeFontSize",
+[original L1021] 				variable: "--dsh-code-font-size",
+[original L1022] 				min: 10,
+[original L1023] 				max: 16,
+[original L1024] 				default: 11
+[original L1025] 			}
+[original L1025] ,
+[original L1026] 			terminal: {
+[original L1027] 				field: "terminalFontSize",
+[original L1028] 				variable: "--dsh-terminal-font-size",
+[original L1029] 				min: 10,
+[original L1030] 				max: 20,
+[original L1031] 				default: 13
+[original L1032] 			}
+[original L1033] 		}
+[original L1033] ;
+[original L1034] 		/** Default font sizes by role. */
+[original L1035] 		const DEFAULT_FONT_SIZES = Object.freeze({
+[original L1036] 			text: FONT_SIZE_SPECS.text.default,
+[original L1037] 			code: FONT_SIZE_SPECS.code.default,
+[original L1038] 			terminal: FONT_SIZE_SPECS.terminal.default
+[original L1039] 		}
+[original L1039] );
+[original L1040] 		/** Settings field carrying each role's font-family list. */
+[original L1041] 		const FONT_FAMILY_FIELDS = {
+[original L1042] 			text: "textFontFamily",
+[original L1043] 			code: "codeFontFamily",
+[original L1044] 			terminal: "terminalFontFamily"
+[original L1045] 		}
+[original L1045] ;
+[original L1046] 		/**
+[original L1047] 		* Body variable carrying one role's normalized font list;
+[original L1047]  the token sheet
+[original L1048] 		* places it ahead of that role's built-in stack.
+[original L1049] 		* @param kind - font role.
+[original L1050] 		* @returns the CSS custom property name.
+[original L1051] 		*/
+[original L1052] 		function fontFamilyVariable(kind) {
+[original L1053] 			return `--dsh-font-family-${
+[original L1053] kind}
+[original L1053] `;
+[original L1054] 		}
+[original L1055] 		/**
+[original L1056] 		* Integer px schema for one role's font size.
+[original L1057] 		* @param spec - the role's range and default.
+[original L1058] 		* @returns the validated number schema.
+[original L1059] 		*/
+[original L1060] 		function fontSizeSchema(spec) {
+[original L1061] 			return Schema.number().step(1).min(spec.min).max(spec.max).default(spec.default);
+[original L1062] 		}
+[original L1063] 		/**
+[original L1064] 		* Collect every role's size from a settings section.
+[original L1065] 		* @param section - accepted theme settings.
+[original L1066] 		* @returns integer px sizes by role.
+[original L1067] 		*/
+[original L1068] 		function sectionFontSizes(section) {
+[original L1069] 			return Object.freeze({
+[original L1070] 				text: section.fontSize,
+[original L1071] 				code: section.codeFontSize,
+[original L1072] 				terminal: section.terminalFontSize
+[original L1073] 			}
+[original L1073] );
+[original L1074] 		}
+[original L1075] 		/**
+[original L1076] 		* Whether one value is an accepted size for a role.
+[original L1077] 		* @param role - font role.
+[original L1078] 		* @param px - candidate size.
+[original L1079] 		* @returns true for an integer within the role's range.
+[original L1080] 		*/
+[original L1081] 		function isFontSize(role, px) {
+[original L1082] 			const spec = FONT_SIZE_SPECS[role];
+[original L1083] 			return Number.isInteger(px) && px >= spec.min && px <= spec.max;
+[original L1084] 		}
+[original L1085] 		Schema.object({
+[original L1086] 			[THEME_PREFERENCE_FIELD]: Schema.union([...THEME_PREFERENCES]).default(DEFAULT_PREFERENCE),
+[original L1087] 			[FONT_SIZE_FIELD]: fontSizeSchema(FONT_SIZE_SPECS.text),
+[original L1088] 			[FONT_SIZE_SPECS.code.field]: fontSizeSchema(FONT_SIZE_SPECS.code),
+[original L1089] 			[FONT_SIZE_SPECS.terminal.field]: fontSizeSchema(FONT_SIZE_SPECS.terminal),
+[original L1090] 			[FONT_FAMILY_FIELDS.text]: Schema.string().default(""),
+[original L1091] 			[FONT_FAMILY_FIELDS.code]: Schema.string().default(""),
+[original L1092] 			[FONT_FAMILY_FIELDS.terminal]: Schema.string().default("")
+[original L1093] 		}
+[original L1093] );
+[original L1094] 		/** CSS Fonts generic and system family keywords, which must stay unquoted. */
+[original L1095] 		const GENERIC_FAMILIES = new Set([
+[original L1096] 			"serif",
+[original L1097] 			"sans-serif",
+[original L1098] 			"monospace",
+[original L1099] 			"cursive",
+[original L1100] 			"fantasy",
+[original L1101] 			"system-ui",
+[original L1102] 			"ui-serif",
+[original L1103] 			"ui-sans-serif",
+[original L1104] 			"ui-monospace",
+[original L1105] 			"ui-rounded",
+[original L1106] 			"emoji",
+[original L1107] 			"math",
+[original L1108] 			"fangsong",
+[original L1109] 			"-apple-system",
+[original L1110] 			"blinkmacsystemfont"
+[original L1111] 		]);
+[original L1112] 		/**
+[original L1113] 		* Normalize user input into a CSS font-family list. Names are comma separated;
+[original L1114] 		* quotes, backslashes, angle brackets, and control characters are dropped, and
+[original L1115] 		* every non-generic name is double-quoted, so the result is always a valid list
+[original L1116] 		* safe to embed in inline CSS and boot scripts. Normalizing a result returns it unchanged.
+[original L1117] 		* @param value - user-entered or stored font list.
+[original L1118] 		* @returns the normalized list, or `''` when no family name remains.
+[original L1119] 		*/
+[original L1120] 		function normalizeFontFamily(value) {
+[original L1121] 			return value.split(",").map((name) => name.replace(/["'\\<>\u0000-\u001f\u007f]/gu, "").replace(/\s+/gu, " ").trim()).filter((name) => name !== "").map((name) => GENERIC_FAMILIES.has(name.toLowerCase()) ? name : `"${
+[original L1121] name}
+[original L1121] "`).join(", ");
+[original L1122] 		}
+[original L1123] 		/**
+[original L1124] 		* Narrow one wire or registry value to a persistable preference.
+[original L1125] 		* @param value - value crossing the settings or registry boundary.
+[original L1126] 		* @returns whether the value is a built-in preference.
+[original L1127] 		*/
+[original L1128] 		function isThemePreference(value) {
+[original L1129] 			return THEME_PREFERENCES.some((preference) => preference === value);
+[original L1130] 		}
+[original L1131] 		//#endregion
+[original L1132] 		//#region \0dsh-css:D:\develop\dsh-harness-windows-x64\packages\client\ui-theme\src\client\FontSizeRow.module.css.mjs
+[original L1133] 		const css$2 = "._0Fr0Ha_row{
+[original L1133] border-bottom:.5px solid var(--dsw-alias-border-l2);
+[original L1133] align-items:center;
+[original L1133] gap:8px;
+[original L1133] padding:16px 0;
+[original L1133] display:flex}
+[original L1133] ._0Fr0Ha_rowText{
+[original L1133] flex-direction:column;
+[original L1133] flex:1;
+[original L1133] gap:4px;
+[original L1133] min-width:0;
+[original L1133] padding-right:48px;
+[original L1133] display:flex}
+[original L1133] ._0Fr0Ha_title{
+[original L1133] color:var(--dsw-alias-label-primary);
+[original L1133] font-size:14px;
+[original L1133] font-weight:400;
+[original L1133] line-height:22px}
+[original L1133] ._0Fr0Ha_desc{
+[original L1133] color:var(--dsw-alias-label-tertiary);
+[original L1133] font-size:12px;
+[original L1133] font-weight:400;
+[original L1133] line-height:18px}
+[original L1133] ._0Fr0Ha_control{
+[original L1133] align-items:center;
+[original L1133] gap:8px;
+[original L1133] display:inline-flex}
+[original L1133] ._0Fr0Ha_stepper{
+[original L1133] border-radius:var(--dsw-radius-md);
+[original L1133] background:var(--dsw-alias-bg-module-platform);
+[original L1133] justify-content:center;
+[original L1133] align-items:center;
+[original L1133] min-width:72px;
+[original L1133] height:36px;
+[original L1133] display:inline-flex;
+[original L1133] position:relative}
+[original L1133] ._0Fr0Ha_value{
+[original L1133] text-align:center;
+[original L1133] font-variant-numeric:tabular-nums;
+[original L1133] min-width:18px;
+[original L1133] color:var(--dsw-alias-label-primary);
+[original L1133] font-size:14px;
+[original L1133] line-height:22px}
+[original L1133] ._0Fr0Ha_unit{
+[original L1133] color:var(--dsw-alias-label-secondary);
+[original L1133] font-size:14px;
+[original L1133] line-height:22px}
+[original L1133] ._0Fr0Ha_arrows{
+[original L1133] opacity:0;
+[original L1133] flex-direction:column;
+[original L1133] gap:2px;
+[original L1133] display:flex;
+[original L1133] position:absolute;
+[original L1133] right:8px}
+[original L1133] ._0Fr0Ha_stepper:hover ._0Fr0Ha_arrows,._0Fr0Ha_stepper:focus-within ._0Fr0Ha_arrows{
+[original L1133] opacity:1}
+[original L1133] ._0Fr0Ha_arrow{
+[original L1133] border-radius:var(--dsw-radius-xs);
+[original L1133] background:color-mix(in srgb, var(--dsw-alias-bg-layer-1) 75%, transparent);
+[original L1133] width:17px;
+[original L1133] height:12px;
+[original L1133] color:var(--dsw-alias-label-primary);
+[original L1133] cursor:pointer;
+[original L1133] border:none;
+[original L1133] justify-content:center;
+[original L1133] align-items:center;
+[original L1133] padding:0;
+[original L1133] display:inline-flex}
+[original L1133] ._0Fr0Ha_arrow:hover:not(:disabled){
+[original L1133] background:var(--dsw-alias-bg-layer-1)}
+[original L1133] ._0Fr0Ha_arrow:disabled{
+[original L1133] color:var(--dsw-alias-label-caption);
+[original L1133] cursor:default}
+[original L1133] ._0Fr0Ha_expander{
+[original L1133] border-radius:var(--dsw-radius-xs);
+[original L1133] width:24px;
+[original L1133] height:24px;
+[original L1133] color:var(--dsw-alias-label-tertiary);
+[original L1133] cursor:pointer;
+[original L1133] background:0 0;
+[original L1133] border:none;
+[original L1133] justify-content:center;
+[original L1133] align-items:center;
+[original L1133] padding:0;
+[original L1133] display:inline-flex}
+[original L1133] ._0Fr0Ha_expander:hover{
+[original L1133] background:var(--dsw-alias-interactive-bg-hover)}
+[original L1133] ._0Fr0Ha_expander svg{
+[original L1133] transition:transform var(--ds-transition-duration-fast) var(--ds-ease-in-out)}
+[original L1133] ._0Fr0Ha_expander[aria-expanded=true] svg{
+[original L1133] transform:rotate(180deg)}
+[original L1133] ";
+[original L1134] 		const tagId$2 = "@deepseek-ai/dsh-client-ui-theme/FontSizeRow.module.css";
+[original L1135] 		if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$2) + "]") === null) {
+[original L1136] 			const tag = document.createElement("style");
+[original L1137] 			tag.dataset.plugin = "@deepseek-ai/dsh-client-ui-theme";
+[original L1138] 			tag.dataset.pluginCss = tagId$2;
+[original L1139] 			tag.textContent = css$2;
+[original L1140] 			document.head.appendChild(tag);
+[original L1141] 		}
+[original L1142] 		var FontSizeRow_module_css_default = {
+[original L1143] 			"arrow": "_0Fr0Ha_arrow",
+[original L1144] 			"arrows": "_0Fr0Ha_arrows",
+[original L1145] 			"control": "_0Fr0Ha_control",
+[original L1146] 			"desc": "_0Fr0Ha_desc",
+[original L1147] 			"expander": "_0Fr0Ha_expander",
+[original L1148] 			"row": "_0Fr0Ha_row",
+[original L1149] 			"rowText": "_0Fr0Ha_rowText",
+[original L1150] 			"stepper": "_0Fr0Ha_stepper",
+[original L1151] 			"title": "_0Fr0Ha_title",
+[original L1152] 			"unit": "_0Fr0Ha_unit",
+[original L1153] 			"value": "_0Fr0Ha_value"
+[original L1154] 		}
+[original L1154] ;
+[original L1155] 		//#endregion
+[original L1156] 		//#region \0dsh-css:D:\develop\dsh-harness-windows-x64\packages\client\ui-theme\src\client\FontFamilyRow.module.css.mjs
+[original L1157] 		const css$1 = ".Zgph_G_field{
+[original L1157] flex:0 240px;
+[original L1157] min-width:0}
+[original L1157] ";
+[original L1158] 		const tagId$1 = "@deepseek-ai/dsh-client-ui-theme/FontFamilyRow.module.css";
+[original L1159] 		if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId$1) + "]") === null) {
+[original L1160] 			const tag = document.createElement("style");
+[original L1161] 			tag.dataset.plugin = "@deepseek-ai/dsh-client-ui-theme";
+[original L1162] 			tag.dataset.pluginCss = tagId$1;
+[original L1163] 			tag.textContent = css$1;
+[original L1164] 			document.head.appendChild(tag);
+[original L1165] 		}
+[original L1166] 		var FontFamilyRow_module_css_default = {
+[original L1166]  "field": "Zgph_G_field" }
+[original L1166] ;
+[original L1167] 		//#endregion
+[original L1168] 		//#region lib/types/client/FontFamilyRow.js
+[original L1169] 		/**
+[original L1170] 		* Font-family preference row rendered inside the font settings group, once
+[original L1171] 		* per font role: title + role description + a text field holding the
+[original L1172] 		* comma-separated family list. Blur or Enter normalizes and commits the list;
+[original L1173] 		* an empty field restores the built-in stack. The field shows the persisted
+[original L1174] 		* list and resets whenever that list changes.
+[original L1175] 		*/
+[original L1176] 		/**
+[original L1177] 		* Render one font-family row.
+[original L1178] 		* @param props - composed slot props.
+[original L1179] 		* @returns the row element tree.
+[original L1180] 		*/
+[original L1181] 		function FontFamilyRow({
+[original L1181]  t, role, setFontFamily, useStore }
+[original L1181] ) {
+[original L1182] 			const value = useStore((s) => s.fontFamilies[role]);
+[original L1183] 			const title = t(`fontFamily.${
+[original L1183] role}
+[original L1183] .title`);
+[original L1184] 			const commit = (input) => {
+[original L1185] 				input.value = normalizeFontFamily(input.value);
+[original L1186] 				setFontFamily(input.value);
+[original L1187] 			}
+[original L1187] ;
+[original L1188] 			return (0, react_jsx_runtime.jsxs)("div", {
+[original L1189] 				className: FontSizeRow_module_css_default.row,
+[original L1190] 				children: [(0, react_jsx_runtime.jsxs)("div", {
+[original L1191] 					className: FontSizeRow_module_css_default.rowText,
+[original L1192] 					children: [(0, react_jsx_runtime.jsx)("div", {
+[original L1193] 						className: FontSizeRow_module_css_default.title,
+[original L1194] 						children: title
+[original L1195] 					}
+[original L1195] ), (0, react_jsx_runtime.jsx)("div", {
+[original L1196] 						className: FontSizeRow_module_css_default.desc,
+[original L1197] 						children: t(`fontFamily.${
+[original L1197] role}
+[original L1197] .description`)
+[original L1198] 					}
+[original L1198] )]
+[original L1199] 				}
+[original L1199] ), (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.Input, {
+[original L1200] 					className: FontFamilyRow_module_css_default.field,
+[original L1201] 					defaultValue: value,
+[original L1202] 					placeholder: t("fontFamily.placeholder"),
+[original L1203] 					"aria-label": title,
+[original L1204] 					spellCheck: false,
+[original L1205] 					autoComplete: "off",
+[original L1206] 					onBlur: (event) => {
+[original L1207] 						commit(event.currentTarget);
+[original L1208] 					}
+[original L1208] ,
+[original L1209] 					maxLength: 200,
+[original L1210] 					onKeyDown: (event) => {
+[original L1211] 						if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
+[original L1212] 						if (event.key === "Enter") event.currentTarget.blur();
+[original L1213] 					}
+[original L1214] 				}
+[original L1214] , value)]
+[original L1215] 			}
+[original L1215] );
+[original L1216] 		}
+[original L1217] 		//#endregion
+[original L1218] 		//#region lib/types/client/FontSizeRow.js
+[original L1219] 		/**
+[original L1220] 		* Font-size preference row: title + role description + stepper pill (centered value;
+[original L1220]  hover
+[original L1221] 		* reveals the up/down arrow column anchored to the pill's right edge) + a px
+[original L1222] 		* unit label after the pill. The text row is registered into the General
+[original L1223] 		* section item slot;
+[original L1223]  the code and terminal rows render inside the font
+[original L1224] 		* settings group. The displayed value follows the persisted setting, never the
+[original L1225] 		* click echo.
+[original L1226] 		*/
+[original L1227] 		/**
+[original L1228] 		* Render the font-size row.
+[original L1229] 		* @param props - composed slot props.
+[original L1230] 		* @returns the row element tree.
+[original L1231] 		*/
+[original L1232] 		function FontSizeRow({
+[original L1232]  t, role, setFontSize, useStore, expander }
+[original L1232] ) {
+[original L1233] 			const fontSize = useStore((s) => s.fontSizes[role]);
+[original L1234] 			const {
+[original L1234]  min, max }
+[original L1234]  = FONT_SIZE_SPECS[role];
+[original L1235] 			return (0, react_jsx_runtime.jsxs)("div", {
+[original L1236] 				className: FontSizeRow_module_css_default.row,
+[original L1237] 				children: [(0, react_jsx_runtime.jsxs)("div", {
+[original L1238] 					className: FontSizeRow_module_css_default.rowText,
+[original L1239] 					children: [(0, react_jsx_runtime.jsx)("div", {
+[original L1240] 						className: FontSizeRow_module_css_default.title,
+[original L1241] 						children: t(`fontSize.${
+[original L1241] role}
+[original L1241] .title`)
+[original L1242] 					}
+[original L1242] ), (0, react_jsx_runtime.jsx)("div", {
+[original L1243] 						className: FontSizeRow_module_css_default.desc,
+[original L1244] 						children: t(`fontSize.${
+[original L1244] role}
+[original L1244] .description`)
+[original L1245] 					}
+[original L1245] )]
+[original L1246] 				}
+[original L1246] ), (0, react_jsx_runtime.jsxs)("div", {
+[original L1247] 					className: FontSizeRow_module_css_default.control,
+[original L1248] 					children: [
+[original L1249] 						(0, react_jsx_runtime.jsxs)("div", {
+[original L1250] 							className: FontSizeRow_module_css_default.stepper,
+[original L1251] 							children: [(0, react_jsx_runtime.jsx)("span", {
+[original L1252] 								className: FontSizeRow_module_css_default.value,
+[original L1253] 								children: fontSize
+[original L1254] 							}
+[original L1254] ), (0, react_jsx_runtime.jsxs)("span", {
+[original L1255] 								className: FontSizeRow_module_css_default.arrows,
+[original L1256] 								children: [(0, react_jsx_runtime.jsx)("button", {
+[original L1257] 									type: "button",
+[original L1258] 									className: FontSizeRow_module_css_default.arrow,
+[original L1259] 									"aria-label": t(`fontSize.${
+[original L1259] role}
+[original L1259] .increase`),
+[original L1260] 									disabled: fontSize >= max,
+[original L1261] 									onClick: () => {
+[original L1262] 										setFontSize(fontSize + 1);
+[original L1263] 									}
+[original L1263] ,
+[original L1264] 									children: (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.IconChevronUpOutlineRegular, {
+[original L1264]  size: 9 }
+[original L1264] )
+[original L1265] 								}
+[original L1265] ), (0, react_jsx_runtime.jsx)("button", {
+[original L1266] 									type: "button",
+[original L1267] 									className: FontSizeRow_module_css_default.arrow,
+[original L1268] 									"aria-label": t(`fontSize.${
+[original L1268] role}
+[original L1268] .decrease`),
+[original L1269] 									disabled: fontSize <= min,
+[original L1270] 									onClick: () => {
+[original L1271] 										setFontSize(fontSize - 1);
+[original L1272] 									}
+[original L1272] ,
+[original L1273] 									children: (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.IconChevronDownOutlineRegular, {
+[original L1273]  size: 9 }
+[original L1273] )
+[original L1274] 								}
+[original L1274] )]
+[original L1275] 							}
+[original L1275] )]
+[original L1276] 						}
+[original L1276] ),
+[original L1277] 						(0, react_jsx_runtime.jsx)("span", {
+[original L1278] 							className: FontSizeRow_module_css_default.unit,
+[original L1279] 							children: t("fontSize.unit")
+[original L1280] 						}
+[original L1280] ),
+[original L1281] 						expander !== void 0 && (0, react_jsx_runtime.jsx)("button", {
+[original L1282] 							type: "button",
+[original L1283] 							className: FontSizeRow_module_css_default.expander,
+[original L1284] 							"aria-label": t("fontSize.more"),
+[original L1285] 							title: t("fontSize.more"),
+[original L1286] 							"aria-expanded": expander.open,
+[original L1287] 							"aria-controls": expander.controls,
+[original L1288] 							onClick: expander.onToggle,
+[original L1289] 							children: (0, react_jsx_runtime.jsx)(_deepseek_ai_dsh_client_ui_primitives.IconChevronDownOutlineRegular, {
+[original L1289]  size: 12 }
+[original L1289] )
+[original L1290] 						}
+[original L1290] )
+[original L1291] 					]
+[original L1292] 				}
+[original L1292] )]
+[original L1293] 			}
+[original L1293] );
+[original L1294] 		}
+[original L1295] 		//#endregion
+[original L1296] 		//#region \0dsh-css:D:\develop\dsh-harness-windows-x64\packages\client\ui-theme\src\client\FontSettingsGroup.module.css.mjs
+[original L1297] 		const css = ".o02QSW_group:last-child>:last-child,.o02QSW_group:last-child>:last-child>:last-child{
+[original L1297] border-bottom:0}
+[original L1297] ";
+[original L1298] 		const tagId = "@deepseek-ai/dsh-client-ui-theme/FontSettingsGroup.module.css";
+[original L1299] 		if (typeof document !== "undefined" && document.querySelector("style[data-plugin-css=" + JSON.stringify(tagId) + "]") === null) {
+[original L1300] 			const tag = document.createElement("style");
+[original L1301] 			tag.dataset.plugin = "@deepseek-ai/dsh-client-ui-theme";
+[original L1302] 			tag.dataset.pluginCss = tagId;
+[original L1303] 			tag.textContent = css;
+[original L1304] 			document.head.appendChild(tag);
+[original L1305] 		}
+[original L1306] 		var FontSettingsGroup_module_css_default = {
+[original L1306]  "group": "o02QSW_group" }
+[original L1306] ;
+[original L1307] 		//#endregion
+[original L1308] 		//#region lib/types/client/FontSettingsGroup.js
+[original L1309] 		/**
+[original L1310] 		* Font settings registered into the General section item slot: the text
+[original L1311] 		* font-size row, whose disclosure button expands a region holding the font
+[original L1312] 		* row for each role and the code and terminal size rows. The region starts
+[original L1313] 		* collapsed on every mount.
+[original L1314] 		*/
+[original L1315] 		/**
+[original L1316] 		* Render the text font-size row and its expandable font settings.
+[original L1317] 		* @param props - composed slot props.
+[original L1318] 		* @returns the text size row and, when expanded, the font rows.
+[original L1319] 		*/
+[original L1320] 		function FontSettingsGroup({
+[original L1320]  setFontFamily, setFontSize, ...shared }
+[original L1320] ) {
+[original L1321] 			const [open, setOpen] = (0, react.useState)(false);
+[original L1322] 			const regionId = (0, react.useId)();
+[original L1323] 			const family = (role) => (0, react_jsx_runtime.jsx)(FontFamilyRow, {
+[original L1324] 				...shared,
+[original L1325] 				role,
+[original L1326] 				setFontFamily: (value) => {
+[original L1327] 					setFontFamily(role, value);
+[original L1328] 				}
+[original L1329] 			}
+[original L1329] );
+[original L1330] 			const size = (role, expander) => (0, react_jsx_runtime.jsx)(FontSizeRow, {
+[original L1331] 				...shared,
+[original L1332] 				role,
+[original L1333] 				expander,
+[original L1334] 				setFontSize: (px) => {
+[original L1335] 					setFontSize(role, px);
+[original L1336] 				}
+[original L1337] 			}
+[original L1337] );
+[original L1338] 			return (0, react_jsx_runtime.jsxs)("div", {
+[original L1339] 				className: FontSettingsGroup_module_css_default.group,
+[original L1340] 				children: [size("text", {
+[original L1341] 					open,
+[original L1342] 					controls: regionId,
+[original L1343] 					onToggle: () => {
+[original L1344] 						setOpen((value) => !value);
+[original L1345] 					}
+[original L1346] 				}
+[original L1346] ), open && (0, react_jsx_runtime.jsxs)("div", {
+[original L1347] 					id: regionId,
+[original L1348] 					children: [
+[original L1349] 						family("text"),
+[original L1350] 						family("code"),
+[original L1351] 						size("code"),
+[original L1352] 						family("terminal"),
+[original L1353] 						size("terminal")
+[original L1354] 					]
+[original L1355] 				}
+[original L1355] )]
+[original L1356] 			}
+[original L1356] );
+[original L1357] 		}
+[original L1358] 		//#endregion
+[original L1359] 		//#region lib/types/client/settings-store.js
+[original L1360] 		/**
+[original L1361] 		* Appearance and font row slot stores: mirrors of the theme service
+[original L1362] 		* snapshot. The plugin's apply-world change listener is the only writer;
+[original L1362]  the
+[original L1363] 		* row components read via props.useStore.
+[original L1364] 		*/
+[original L1365] 		/**
+[original L1366] 		* Declares the Appearance row state and write surface.
+[original L1367] 		* @returns the store handle.
+[original L1368] 		*/
+[original L1369] 		function createAppearanceRowStore() {
+[original L1370] 			return (0, _deepseek_ai_dsh_client_store.defineStore)({
+[original L1371] 				init: () => ({
+[original L1372] 					preference: "system",
+[original L1373] 					revision: -1
+[original L1374] 				}
+[original L1374] ),
+[original L1375] 				actions: {
+[original L1375]  sync: (d, preference, revision) => {
+[original L1376] 					if (revision <= d.revision) return;
+[original L1377] 					d.preference = preference;
+[original L1378] 					d.revision = revision;
+[original L1379] 				}
+[original L1379]  }
+[original L1380] 			}
+[original L1380] );
+[original L1381] 		}
+[original L1382] 		/**
+[original L1383] 		* Declares the font rows' state and write surface.
+[original L1384] 		* @returns the store handle.
+[original L1385] 		*/
+[original L1386] 		function createFontRowStore() {
+[original L1387] 			return (0, _deepseek_ai_dsh_client_store.defineStore)({
+[original L1388] 				init: () => ({
+[original L1389] 					fontSizes: DEFAULT_FONT_SIZES,
+[original L1390] 					fontFamilies: {
+[original L1391] 						text: "",
+[original L1392] 						code: "",
+[original L1393] 						terminal: ""
+[original L1394] 					}
+[original L1394] ,
+[original L1395] 					revision: -1
+[original L1396] 				}
+[original L1396] ),
+[original L1397] 				actions: {
+[original L1397]  sync: (d, fontSizes, fontFamilies, revision) => {
+[original L1398] 					if (revision <= d.revision) return;
+[original L1399] 					d.fontSizes = fontSizes;
+[original L1400] 					d.fontFamilies = fontFamilies;
+[original L1401] 					d.revision = revision;
+[original L1402] 				}
+[original L1402]  }
+[original L1403] 			}
+[original L1403] );
+[original L1404] 		}
+[original L1405] 		//#endregion
+[original L1406] 		//#region \0dsh-inline-css:D:\develop\dsh-harness-windows-x64\packages\client\ui-theme\src\styles\base.css.mjs
+[original L1407] 		var base_css_default = ":root{
+[original L1407] --dsh-font-family-text-default:-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", \"Helvetica Neue\", Helvetica, Arial, sans-serif;
+[original L1407] --dsw-font-family:var(--dsh-font-family-text-default);
+[original L1407] --dsw-font-family-brand:\"Montserrat\", var(--dsh-font-family-text-default);
+[original L1407] --dsh-font-family-code-default:\"SF Mono\", \"JetBrains Mono\", \"Fira Code\", Consolas, \"Liberation Mono\", Menlo, Courier, \"PingFang SC\", \"Microsoft YaHei\";
+[original L1407] --ds-font-family-code:var(--dsh-font-family-code-default);
+[original L1407] --ds-ease-in-out:cubic-bezier(.4, 0, .2, 1);
+[original L1407] --ds-transition-duration:.2s;
+[original L1407] --ds-transition-duration-fast:.1s;
+[original L1407] --ds-transition-duration-slow:.3s;
+[original L1407] --dsw-radius-xs:4px;
+[original L1407] --dsw-radius-sm:8px;
+[original L1407] --dsw-radius-md:12px;
+[original L1407] --dsw-radius-lg:16px;
+[original L1407] --dsw-radius-xl:20px;
+[original L1407] --dsw-radius-panel:28px}
+[original L1407] body{
+[original L1407] --dsw-font-family:var(--dsh-font-family-text,var(--dsh-font-family-text-default)), var(--dsh-font-family-text-default);
+[original L1407] --ds-font-family-code:var(--dsh-font-family-code,var(--dsh-font-family-code-default)), var(--dsh-font-family-code-default);
+[original L1407] --dsw-alias-settings-card-fill:var(--dsw-alias-bg-layer-2);
+[original L1407] --dsw-alias-settings-card-stroke:var(--dsw-alias-border-l4)}
+[original L1407] [data-dsh-automatic-focus]:focus,[data-dsh-automatic-focus]:focus:focus-visible{
+[original L1407] outline:none}
+[original L1407] ";
+[original L1408] 		//#endregion
+[original L1409] 		//#region \0dsh-inline-css:D:\develop\dsh-harness-windows-x64\packages\client\ui-theme\src\styles\corner-shape.css.mjs
+[original L1410] 		var corner_shape_css_default = "@supports (corner-shape:superellipse(1.5)){
+[original L1410] :root{
+[original L1410] --dsw-corner-shape:superellipse(1.5)}
+[original L1410] *,:before,:after{
+[original L1410] corner-shape:var(--dsw-corner-shape)}
+[original L1410] }
+[original L1410] ";
+[original L1411] 		//#endregion
+[original L1412] 		//#region \0dsh-inline-css:D:\develop\dsh-harness-windows-x64\packages\client\ui-theme\src\styles\design-platform.css.mjs
+[original L1413] 		var design_platform_css_default = "body{
+[original L1413] --dsw-static-amber-100:#fef5e7;
+[original L1413] --dsw-static-amber-400:#f7ad31;
+[original L1413] --dsw-static-amber-500:#f59e0b;
+[original L1413] --dsw-static-amber-600:#dd8629;
+[original L1413] --dsw-static-amber-900:#27241f;
+[original L1413] --dsw-static-blue-100:#dbeafe;
+[original L1413] --dsw-static-blue-300:#93c5fd;
+[original L1413] --dsw-static-blue-400:#60a5fa;
+[original L1413] --dsw-static-blue-450:#4d93f8;
+[original L1413] --dsw-static-blue-500:#3b82f6;
+[original L1413] --dsw-static-blue-50:#eff6ff;
+[original L1413] --dsw-static-blue-50p:#eaf3ff;
+[original L1413] --dsw-static-blue-600:#2563eb;
+[original L1413] --dsw-static-blue-75:#e5f0ff;
+[original L1413] --dsw-static-blue-800:#1e40af;
+[original L1413] --dsw-static-blue-900:#0e3074;
+[original L1413] --dsw-static-blue-950:#172554;
+[original L1413] --dsw-static-deepseek-100:#e4edfd;
+[original L1413] --dsw-static-deepseek-200:#d3e2ff;
+[original L1413] --dsw-static-deepseek-300:#b7c8fe;
+[original L1413] --dsw-static-deepseek-400:#7aaaff;
+[original L1413] --dsw-static-deepseek-450:#5686fe;
+[original L1413] --dsw-static-deepseek-500:#4176e6;
+[original L1413] --dsw-static-deepseek-50:#edf3fe;
+[original L1413] --dsw-static-deepseek-600:#4868b2;
+[original L1413] --dsw-static-deepseek-700-delete:#2f4c8f;
+[original L1413] --dsw-static-deepseek-800:#34415b;
+[original L1413] --dsw-static-deepseek-900:#283142;
+[original L1413] --dsw-static-green-100:#e6faed;
+[original L1413] --dsw-static-green-400:#4ed17e;
+[original L1413] --dsw-static-green-500:#22c55e;
+[original L1413] --dsw-static-green-500-a08:#22c55e14;
+[original L1413] --dsw-static-green-500-a12:#22c55e1f;
+[original L1413] --dsw-static-green-900:#233c2c;
+[original L1413] --dsw-static-neutral-00:#fff;
+[original L1413] --dsw-static-neutral-1000:#000;
+[original L1413] --dsw-static-neutral-100:#f5f5f5;
+[original L1413] --dsw-static-neutral-150:#ededed;
+[original L1413] --dsw-static-neutral-200:#e5e5e5;
+[original L1413] --dsw-static-neutral-250:#dcdcdc;
+[original L1413] --dsw-static-neutral-300:#d4d4d4;
+[original L1413] --dsw-static-neutral-400:#a2a4a6;
+[original L1413] --dsw-static-neutral-500:#7f8287;
+[original L1413] --dsw-static-neutral-50:#fafafa;
+[original L1413] --dsw-static-neutral-550:#65676b;
+[original L1413] --dsw-static-neutral-600:#545557;
+[original L1413] --dsw-static-neutral-700:#3c3c3d;
+[original L1413] --dsw-static-neutral-800:#292929;
+[original L1413] --dsw-static-neutral-850:#212123;
+[original L1413] --dsw-static-neutral-900:#0f0f0f;
+[original L1413] --dsw-static-neutral-bluish-00:#fff;
+[original L1413] --dsw-static-neutral-bluish-1000:#0f1115;
+[original L1413] --dsw-static-neutral-bluish-100:#ebeef2;
+[original L1413] --dsw-static-neutral-bluish-150:#e9ecf2;
+[original L1413] --dsw-static-neutral-bluish-200:#e1e5ee;
+[original L1413] --dsw-static-neutral-bluish-300:#cfd3d6;
+[original L1413] --dsw-static-neutral-bluish-400:#adb2b8;
+[original L1413] --dsw-static-neutral-bluish-500:#979da6;
+[original L1413] --dsw-static-neutral-bluish-50:#f9fafb;
+[original L1413] --dsw-static-neutral-bluish-600:#81858c;
+[original L1413] --dsw-static-neutral-bluish-60:#f5f6f7;
+[original L1413] --dsw-static-neutral-bluish-700:#61666b;
+[original L1413] --dsw-static-neutral-bluish-750:#43454a;
+[original L1413] --dsw-static-neutral-bluish-75:#f1f3f5;
+[original L1413] --dsw-static-neutral-bluish-800:#353638;
+[original L1413] --dsw-static-neutral-bluish-850:#2c2c2e;
+[original L1413] --dsw-static-neutral-bluish-875:#232324;
+[original L1413] --dsw-static-neutral-bluish-900:#1b1b1c;
+[original L1413] --dsw-static-neutral-bluish-950:#151517;
+[original L1413] --dsw-static-red-100:#fee2e2;
+[original L1413] --dsw-static-red-400:#f25a5a;
+[original L1413] --dsw-static-red-400-a12:#f25a5a1f;
+[original L1413] --dsw-static-red-500:#ef4444;
+[original L1413] --dsw-static-red-50:#fef2f2;
+[original L1413] --dsw-static-red-600:#ec1313;
+[original L1413] --dsw-static-red-600-a08:#ec131314;
+[original L1413] --dsw-static-red-900:#570c0c}
+[original L1413] body[data-ds-dark-theme]{
+[original L1413] --dsw-static-amber-100:#fef5e7;
+[original L1413] --dsw-static-amber-400:#f7ad31;
+[original L1413] --dsw-static-amber-500:#f59e0b;
+[original L1413] --dsw-static-amber-600:#dd8629;
+[original L1413] --dsw-static-amber-900:#27241f;
+[original L1413] --dsw-static-blue-100:#dbeafe;
+[original L1413] --dsw-static-blue-300:#93c5fd;
+[original L1413] --dsw-static-blue-400:#60a5fa;
+[original L1413] --dsw-static-blue-450:#4d93f8;
+[original L1413] --dsw-static-blue-500:#3b82f6;
+[original L1413] --dsw-static-blue-50:#eff6ff;
+[original L1413] --dsw-static-blue-50p:#eaf3ff;
+[original L1413] --dsw-static-blue-600:#2563eb;
+[original L1413] --dsw-static-blue-75:#e5f0ff;
+[original L1413] --dsw-static-blue-800:#1e40af;
+[original L1413] --dsw-static-blue-900:#0e3074;
+[original L1413] --dsw-static-blue-950:#172554;
+[original L1413] --dsw-static-deepseek-100:#e4edfd;
+[original L1413] --dsw-static-deepseek-200:#d3e2ff;
+[original L1413] --dsw-static-deepseek-300:#b7c8fe;
+[original L1413] --dsw-static-deepseek-400:#7aaaff;
+[original L1413] --dsw-static-deepseek-450:#5686fe;
+[original L1413] --dsw-static-deepseek-500:#4176e6;
+[original L1413] --dsw-static-deepseek-50:#edf3fe;
+[original L1413] --dsw-static-deepseek-600:#4868b2;
+[original L1413] --dsw-static-deepseek-700-delete:#2f4c8f;
+[original L1413] --dsw-static-deepseek-800:#34415b;
+[original L1413] --dsw-static-deepseek-900:#283142;
+[original L1413] --dsw-static-green-100:#e6faed;
+[original L1413] --dsw-static-green-400:#4ed17e;
+[original L1413] --dsw-static-green-500:#22c55e;
+[original L1413] --dsw-static-green-500-a08:#22c55e14;
+[original L1413] --dsw-static-green-500-a12:#22c55e1f;
+[original L1413] --dsw-static-green-900:#233c2c;
+[original L1413] --dsw-static-neutral-00:#fff;
+[original L1413] --dsw-static-neutral-1000:#000;
+[original L1413] --dsw-static-neutral-100:#f5f5f5;
+[original L1413] --dsw-static-neutral-150:#ededed;
+[original L1413] --dsw-static-neutral-200:#e5e5e5;
+[original L1413] --dsw-static-neutral-250:#dcdcdc;
+[original L1413] --dsw-static-neutral-300:#d4d4d4;
+[original L1413] --dsw-static-neutral-400:#a2a4a6;
+[original L1413] --dsw-static-neutral-500:#7f8287;
+[original L1413] --dsw-static-neutral-50:#fafafa;
+[original L1413] --dsw-static-neutral-550:#65676b;
+[original L1413] --dsw-static-neutral-600:#545557;
+[original L1413] --dsw-static-neutral-700:#3c3c3d;
+[original L1413] --dsw-static-neutral-800:#292929;
+[original L1413] --dsw-static-neutral-850:#212123;
+[original L1413] --dsw-static-neutral-900:#0f0f0f;
+[original L1413] --dsw-static-neutral-bluish-00:#fff;
+[original L1413] --dsw-static-neutral-bluish-1000:#0f1115;
+[original L1413] --dsw-static-neutral-bluish-100:#ebeef2;
+[original L1413] --dsw-static-neutral-bluish-150:#e9ecf2;
+[original L1413] --dsw-static-neutral-bluish-200:#e1e5ee;
+[original L1413] --dsw-static-neutral-bluish-300:#cfd3d6;
+[original L1413] --dsw-static-neutral-bluish-400:#adb2b8;
+[original L1413] --dsw-static-neutral-bluish-500:#979da6;
+[original L1413] --dsw-static-neutral-bluish-50:#f9fafb;
+[original L1413] --dsw-static-neutral-bluish-600:#81858c;
+[original L1413] --dsw-static-neutral-bluish-60:#f9fafb;
+[original L1413] --dsw-static-neutral-bluish-700:#61666b;
+[original L1413] --dsw-static-neutral-bluish-750:#43454a;
+[original L1413] --dsw-static-neutral-bluish-75:#f1f3f5;
+[original L1413] --dsw-static-neutral-bluish-800:#353638;
+[original L1413] --dsw-static-neutral-bluish-850:#2c2c2e;
+[original L1413] --dsw-static-neutral-bluish-875:#232324;
+[original L1413] --dsw-static-neutral-bluish-900:#1b1b1c;
+[original L1413] --dsw-static-neutral-bluish-950:#151517;
+[original L1413] --dsw-static-red-100:#fee2e2;
+[original L1413] --dsw-static-red-400:#f25a5a;
+[original L1413] --dsw-static-red-400-a12:#f25a5a1f;
+[original L1413] --dsw-static-red-500:#ef4444;
+[original L1413] --dsw-static-red-50:#fef2f2;
+[original L1413] --dsw-static-red-600:#ec1313;
+[original L1413] --dsw-static-red-600-a08:#ec131314;
+[original L1413] --dsw-static-red-900:#570c0c}
+[original L1413] body{
+[original L1413] --dsw-alias-bg-base:var(--dsw-static-neutral-bluish-00);
+[original L1413] --dsw-alias-bg-document-preview:var(--dsw-static-neutral-bluish-100);
+[original L1413] --dsw-alias-bg-document-selection:color-mix(in srgb, var(--dsw-static-blue-500) 40%, transparent);
+[original L1413] --dsw-alias-label-document-preview:var(--dsw-static-neutral-bluish-700);
+[original L1413] --dsw-alias-bg-layer-1:var(--dsw-static-neutral-bluish-00);
+[original L1413] --dsw-alias-bg-layer-2:var(--dsw-static-neutral-bluish-00);
+[original L1413] --dsw-alias-bg-layer-3:var(--dsw-static-neutral-bluish-00);
+[original L1413] --dsw-alias-bg-mask-1:#0000003d;
+[original L1413] --dsw-alias-bg-mask-2:#0000001f;
+[original L1413] --dsw-alias-bg-mask-3:#0000007a;
+[original L1413] --dsw-alias-bg-mask-photo:#000000e0;
+[original L1413] --dsw-alias-bg-mask-drop:#ffffffb3;
+[original L1413] --dsw-alias-bg-module-platform:var(--dsw-static-neutral-bluish-60);
+[original L1413] --dsw-alias-bg-multi-select:var(--dsw-static-neutral-bluish-60);
+[original L1413] --dsw-alias-bg-overlay:var(--dsw-static-neutral-bluish-150);
+[original L1413] --dsw-alias-bg-skeleton:#0000000a;
+[original L1413] --dsw-alias-border-inverted2:#0000;
+[original L1413] --dsw-alias-border-inverted:#0000;
+[original L1413] --dsw-alias-border-l1:#0000000a;
+[original L1413] --dsw-alias-border-l2-darkmode-thin:#0000001a;
+[original L1413] --dsw-alias-border-l2:#0000001a;
+[original L1413] --dsw-alias-border-l3:#0000001f;
+[original L1413] --dsw-alias-border-l4:#00000029;
+[original L1413] --dsw-alias-brand-primary-invert:var(--dsw-static-neutral-bluish-1000);
+[original L1413] --dsw-alias-brand-primary-new-colorprimary-new-color:#4176e6;
+[original L1413] --dsw-alias-brand-primary:var(--dsw-static-neutral-bluish-1000);
+[original L1413] --dsw-alias-brand-text:var(--dsw-static-neutral-bluish-1000);
+[original L1413] --dsw-alias-button-contrast-fill:var(--dsw-static-neutral-bluish-700);
+[original L1413] --dsw-alias-button-elevated-fill:var(--dsw-static-neutral-bluish-00);
+[original L1413] --dsw-alias-button-floating-fill:var(--dsw-static-neutral-bluish-00);
+[original L1413] --dsw-alias-button-floating-hover:var(--dsw-static-neutral-bluish-75);
+[original L1413] --dsw-alias-button-ghost-active-border:var(--dsw-static-neutral-bluish-500);
+[original L1413] --dsw-alias-button-ghost-active-fill:var(--dsw-static-neutral-bluish-100);
+[original L1413] --dsw-alias-button-ghost-active-hover:var(--dsw-static-neutral-bluish-150);
+[original L1413] --dsw-alias-button-info-fill:var(--dsw-static-deepseek-500);
+[original L1413] --dsw-alias-button-info-hover:var(--dsw-static-deepseek-400);
+[original L1413] --dsw-alias-button-primary-dimmed:var(--dsw-static-neutral-bluish-100);
+[original L1413] --dsw-alias-button-primary-fill:var(--dsw-alias-brand-primary);
+[original L1413] --dsw-alias-button-primary-hover:var(--dsw-static-neutral-bluish-750);
+[original L1413] --dsw-alias-button-tool-bar-fill-invisible:#1f1f1f5c;
+[original L1413] --dsw-alias-button-tool-bar-fill:#54555780;
+[original L1413] --dsw-alias-button-tool-bar-hover:#54555799;
+[original L1413] --dsw-alias-interactive-bg-active:#2631481a;
+[original L1413] --dsw-alias-interactive-bg-hover-accent:#26314824;
+[original L1413] --dsw-alias-interactive-bg-hover-danger:#ec13130d;
+[original L1413] --dsw-alias-interactive-bg-hover-solid:var(--dsw-static-neutral-bluish-75);
+[original L1413] --dsw-alias-interactive-bg-hover:#2631480f;
+[original L1413] --dsw-alias-label-caption:var(--dsw-static-neutral-bluish-400);
+[original L1413] --dsw-alias-label-deep-diving:color-mix(in srgb, var(--dsw-static-deepseek-500) 70%, var(--dsw-static-blue-950));
+[original L1413] --dsw-alias-label-deep-diving-shimmer:color-mix(in srgb, var(--dsw-static-deepseek-500) 30%, var(--dsw-static-blue-950));
+[original L1413] --dsw-alias-label-dimmed:var(--dsw-static-neutral-bluish-200);
+[original L1413] --dsw-alias-label-primary-bluish:var(--dsw-static-blue-900);
+[original L1413] --dsw-alias-label-primary-dimmed:var(--dsw-static-neutral-bluish-950);
+[original L1413] --dsw-alias-label-primary-foreground:var(--dsw-static-neutral-bluish-00);
+[original L1413] --dsw-alias-label-primary-inverted:var(--dsw-static-neutral-bluish-00);
+[original L1413] --dsw-alias-label-primary:var(--dsw-static-neutral-bluish-1000);
+[original L1413] --dsw-alias-label-secondary:var(--dsw-static-neutral-bluish-700);
+[original L1413] --dsw-alias-label-shimmer:color-mix(in srgb, var(--dsw-static-neutral-1000) 30%, transparent);
+[original L1413] --dsw-alias-label-tertiary:var(--dsw-static-neutral-bluish-600);
+[original L1413] --dsw-alias-menu-icon:var(--dsw-static-neutral-bluish-800);
+[original L1413] --dsw-alias-link:var(--dsw-static-deepseek-500);
+[original L1413] --dsw-alias-markdown-citation:var(--dsw-static-neutral-bluish-100);
+[original L1413] --dsw-alias-markdown-code-block-banner:var(--dsw-static-neutral-bluish-50);
+[original L1413] --dsw-alias-markdown-code-block:var(--dsw-static-neutral-bluish-50);
+[original L1413] --dsw-alias-markdown-code-segment-selected:var(--dsw-static-neutral-bluish-00);
+[original L1413] --dsw-alias-markdown-code-segment-unselected:var(--dsw-static-neutral-bluish-75);
+[original L1413] --dsw-alias-markdown-inline-code:var(--dsw-static-neutral-50);
+[original L1413] --dsw-alias-markdown-placeholder:var(--dsw-static-neutral-bluish-60);
+[original L1413] --dsw-alias-markdown-tag:var(--dsw-static-neutral-bluish-75);
+[original L1413] --dsw-alias-scrollbar-bg-l1:var(--dsw-static-neutral-200);
+[original L1413] --dsw-alias-scrollbar-bg-l2:var(--dsw-static-neutral-200);
+[original L1413] --dsw-alias-scrollbar-hover-l1:var(--dsw-static-neutral-300);
+[original L1413] --dsw-alias-scrollbar-hover-l2:var(--dsw-static-neutral-300);
+[original L1413] --dsw-alias-state-business-primary:var(--dsw-static-deepseek-500);
+[original L1413] --dsw-alias-state-business-tertiary:var(--dsw-static-deepseek-100);
+[original L1413] --dsw-alias-code-diff-added:var(--dsw-static-green-500-a08);
+[original L1413] --dsw-alias-code-diff-deleted:var(--dsw-static-red-600-a08);
+[original L1413] --dsw-alias-file-diff-added-bg:#e6f4e7;
+[original L1413] --dsw-alias-file-diff-added-gutter:#edf7ed;
+[original L1413] --dsw-alias-file-diff-added-marker:#01a241;
+[original L1413] --dsw-alias-file-diff-deleted-bg:#fce6e2;
+[original L1413] --dsw-alias-file-diff-deleted-gutter:#fdece9;
+[original L1413] --dsw-alias-file-diff-deleted-marker:#ba2723;
+[original L1413] --dsw-alias-state-error-primary:var(--dsw-static-red-600);
+[original L1413] --dsw-alias-state-error-secondary:var(--dsw-static-red-400);
+[original L1413] --dsw-alias-state-idle-primary:var(--dsw-static-neutral-300);
+[original L1413] --dsw-alias-state-success-primary:var(--dsw-static-green-500);
+[original L1413] --dsw-alias-state-success-secondary:var(--dsw-static-green-400);
+[original L1413] --dsw-alias-state-success-tertiary:var(--dsw-static-green-100);
+[original L1413] --dsw-alias-state-warn-label:var(--dsw-static-amber-600);
+[original L1413] --dsw-alias-state-warn-primary:var(--dsw-static-amber-500);
+[original L1413] --dsw-alias-state-warn-secondary:var(--dsw-static-amber-400);
+[original L1413] --dsw-alias-state-warn-tertiary:var(--dsw-static-amber-100);
+[original L1413] --dsw-alias-switch-thumb:var(--dsw-static-neutral-bluish-00);
+[original L1413] --dsw-alias-toast-bg:var(--dsw-static-neutral-bluish-800);
+[original L1413] --dsw-alias-toast-label:var(--dsw-static-neutral-bluish-00);
+[original L1413] --dsw-alias-tooltip-bg:var(--dsw-static-neutral-bluish-850);
+[original L1413] --dsw-alias-tooltip-key-bg:color-mix(in srgb, var(--dsw-alias-tooltip-bg), white 18%);
+[original L1413] --dsw-alias-turn-trigger-bg:var(--dsw-alias-markdown-code-block);
+[original L1413] --dsw-alias-turn-trigger-bg-hover:var(--dsw-alias-interactive-bg-hover);
+[original L1413] --dsw-specific-bubble-highlight:var(--dsw-static-deepseek-200);
+[original L1413] --dsw-specific-bubble:var(--dsw-static-deepseek-50);
+[original L1413] --dsw-specific-input-major:var(--dsw-static-neutral-bluish-00);
+[original L1413] --dsw-specific-login-input:var(--dsw-static-neutral-bluish-50);
+[original L1413] --dsw-menu-surface-fill:#f8f9fa94;
+[original L1413] --dsw-alias-menu-group-header-fill:#f8f9faf0;
+[original L1413] --dsw-specific-menu:var(--dsw-menu-surface-fill);
+[original L1413] --dsw-specific-selector:var(--dsw-static-neutral-bluish-60);
+[original L1413] --dsw-specific-sidebar-fill:var(--dsw-static-neutral-bluish-50);
+[original L1413] --dsw-specific-sidebar-nav-item-active-accent:var(--dsw-static-deepseek-100);
+[original L1413] --dsw-specific-sidebar-nav-item-active:var(--dsw-static-neutral-bluish-100);
+[original L1413] --dsw-specific-sidebar-nav-item-hover:var(--dsw-static-neutral-bluish-75);
+[original L1413] --dsw-specific-tip:var(--dsw-static-neutral-bluish-60);
+[original L1413] background-color:var(--dsw-alias-bg-base)}
+[original L1413] body[data-ds-dark-theme]{
+[original L1413] --dsw-alias-bg-base:var(--dsw-static-neutral-bluish-950);
+[original L1413] --dsw-alias-bg-document-preview:var(--dsw-static-neutral-bluish-950);
+[original L1413] --dsw-alias-bg-document-selection:color-mix(in srgb, var(--dsw-static-blue-500) 40%, transparent);
+[original L1413] --dsw-alias-label-document-preview:var(--dsw-static-neutral-bluish-300);
+[original L1413] --dsw-alias-bg-layer-1:var(--dsw-static-neutral-bluish-875);
+[original L1413] --dsw-alias-bg-layer-2:var(--dsw-static-neutral-bluish-850);
+[original L1413] --dsw-alias-bg-layer-3:var(--dsw-static-neutral-bluish-800);
+[original L1413] --dsw-alias-bg-mask-1:#00000080;
+[original L1413] --dsw-alias-bg-mask-2:#0003;
+[original L1413] --dsw-alias-bg-mask-3:#0000007a;
+[original L1413] --dsw-alias-bg-mask-photo:#000000e0;
+[original L1413] --dsw-alias-bg-mask-drop:#272730b3;
+[original L1413] --dsw-alias-bg-module-platform:var(--dsw-static-neutral-bluish-800);
+[original L1413] --dsw-alias-bg-multi-select:var(--dsw-static-neutral-850);
+[original L1413] --dsw-alias-bg-overlay:var(--dsw-static-neutral-bluish-700);
+[original L1413] --dsw-alias-bg-skeleton:#ffffff14;
+[original L1413] --dsw-alias-border-inverted2:#ffffff14;
+[original L1413] --dsw-alias-border-inverted:#ffffff0f;
+[original L1413] --dsw-alias-border-l1:#ffffff0f;
+[original L1413] --dsw-alias-border-l2-darkmode-thin:#ffffff0f;
+[original L1413] --dsw-alias-border-l2:#ffffff1f;
+[original L1413] --dsw-alias-border-l3:#ffffff29;
+[original L1413] --dsw-alias-border-l4:#fff3;
+[original L1413] --dsw-alias-brand-primary-invert:var(--dsw-static-neutral-bluish-50);
+[original L1413] --dsw-alias-brand-primary-new-colorprimary-new-color:var(--dsw-static-deepseek-450);
+[original L1413] --dsw-alias-brand-primary:var(--dsw-static-neutral-bluish-50);
+[original L1413] --dsw-alias-brand-text:var(--dsw-static-neutral-bluish-50);
+[original L1413] --dsw-alias-button-contrast-fill:var(--dsw-static-neutral-bluish-50);
+[original L1413] --dsw-alias-button-elevated-fill:var(--dsw-static-neutral-bluish-750);
+[original L1413] --dsw-alias-button-floating-fill:var(--dsw-static-neutral-bluish-850);
+[original L1413] --dsw-alias-button-floating-hover:var(--dsw-static-neutral-bluish-800);
+[original L1413] --dsw-alias-button-ghost-active-border:var(--dsw-static-neutral-bluish-600);
+[original L1413] --dsw-alias-button-ghost-active-fill:var(--dsw-static-neutral-bluish-750);
+[original L1413] --dsw-alias-button-ghost-active-hover:var(--dsw-static-neutral-bluish-700);
+[original L1413] --dsw-alias-button-info-fill:var(--dsw-static-deepseek-400);
+[original L1413] --dsw-alias-button-info-hover:var(--dsw-static-deepseek-500);
+[original L1413] --dsw-alias-button-primary-dimmed:var(--dsw-static-neutral-bluish-750);
+[original L1413] --dsw-alias-button-primary-fill:var(--dsw-alias-brand-primary);
+[original L1413] --dsw-alias-button-primary-hover:var(--dsw-static-neutral-bluish-100);
+[original L1413] --dsw-alias-button-tool-bar-fill-invisible:#1f1f1f5c;
+[original L1413] --dsw-alias-button-tool-bar-fill:#54555780;
+[original L1413] --dsw-alias-button-tool-bar-hover:#54555799;
+[original L1413] --dsw-alias-interactive-bg-active:#ffffff24;
+[original L1413] --dsw-alias-interactive-bg-hover-accent:#ffffff3d;
+[original L1413] --dsw-alias-interactive-bg-hover-danger:#f25a5a26;
+[original L1413] --dsw-alias-interactive-bg-hover-solid:var(--dsw-static-neutral-bluish-800);
+[original L1413] --dsw-alias-interactive-bg-hover:#ffffff14;
+[original L1413] --dsw-alias-label-caption:var(--dsw-static-neutral-bluish-600);
+[original L1413] --dsw-alias-label-deep-diving:color-mix(in srgb, var(--dsw-static-deepseek-450) 55%, var(--dsw-static-neutral-bluish-400));
+[original L1413] --dsw-alias-label-deep-diving-shimmer:color-mix(in srgb, var(--dsw-static-blue-300) 65%, var(--dsw-static-deepseek-400));
+[original L1413] --dsw-alias-label-dimmed:var(--dsw-static-neutral-bluish-750);
+[original L1413] --dsw-alias-label-primary-bluish:var(--dsw-static-neutral-bluish-50);
+[original L1413] --dsw-alias-label-primary-dimmed:var(--dsw-static-neutral-bluish-100);
+[original L1413] --dsw-alias-label-primary-foreground:var(--dsw-static-neutral-bluish-1000);
+[original L1413] --dsw-alias-label-primary-inverted:var(--dsw-static-neutral-bluish-800);
+[original L1413] --dsw-alias-label-primary:var(--dsw-static-neutral-bluish-50);
+[original L1413] --dsw-alias-label-secondary:var(--dsw-static-neutral-bluish-300);
+[original L1413] --dsw-alias-label-shimmer:color-mix(in srgb, var(--dsw-static-neutral-00) 45%, transparent);
+[original L1413] --dsw-alias-label-tertiary:var(--dsw-static-neutral-bluish-400);
+[original L1413] --dsw-alias-menu-icon:var(--dsw-alias-label-primary-dimmed);
+[original L1413] --dsw-alias-link:var(--dsw-static-deepseek-400);
+[original L1413] --dsw-alias-markdown-citation:var(--dsw-static-neutral-bluish-800);
+[original L1413] --dsw-alias-markdown-code-block-banner:var(--dsw-static-neutral-bluish-850);
+[original L1413] --dsw-alias-markdown-code-block:var(--dsw-static-neutral-bluish-900);
+[original L1413] --dsw-alias-markdown-code-segment-selected:var(--dsw-static-neutral-bluish-800);
+[original L1413] --dsw-alias-markdown-code-segment-unselected:var(--dsw-static-neutral-bluish-900);
+[original L1413] --dsw-alias-markdown-inline-code:var(--dsw-static-neutral-800);
+[original L1413] --dsw-alias-markdown-placeholder:var(--dsw-static-neutral-bluish-850);
+[original L1413] --dsw-alias-markdown-tag:var(--dsw-static-neutral-bluish-850);
+[original L1413] --dsw-alias-scrollbar-bg-l1:var(--dsw-static-neutral-700);
+[original L1413] --dsw-alias-scrollbar-bg-l2:var(--dsw-static-neutral-600);
+[original L1413] --dsw-alias-scrollbar-hover-l1:var(--dsw-static-neutral-600);
+[original L1413] --dsw-alias-scrollbar-hover-l2:var(--dsw-static-neutral-550);
+[original L1413] --dsw-alias-state-business-primary:var(--dsw-static-deepseek-400);
+[original L1413] --dsw-alias-state-business-tertiary:var(--dsw-static-deepseek-800);
+[original L1413] --dsw-alias-code-diff-added:var(--dsw-static-green-500-a12);
+[original L1413] --dsw-alias-code-diff-deleted:var(--dsw-static-red-400-a12);
+[original L1413] --dsw-alias-file-diff-added-bg:#1f3124;
+[original L1413] --dsw-alias-file-diff-added-gutter:#132016;
+[original L1413] --dsw-alias-file-diff-added-marker:#41c977;
+[original L1413] --dsw-alias-file-diff-deleted-bg:#3c1f1b;
+[original L1413] --dsw-alias-file-diff-deleted-gutter:#28130e;
+[original L1413] --dsw-alias-file-diff-deleted-marker:#fa423e;
+[original L1413] --dsw-alias-state-error-primary:var(--dsw-static-red-400);
+[original L1413] --dsw-alias-state-error-secondary:var(--dsw-static-red-400);
+[original L1413] --dsw-alias-state-idle-primary:var(--dsw-static-neutral-600);
+[original L1413] --dsw-alias-state-success-primary:var(--dsw-static-green-500);
+[original L1413] --dsw-alias-state-success-secondary:var(--dsw-static-green-400);
+[original L1413] --dsw-alias-state-success-tertiary:var(--dsw-static-green-900);
+[original L1413] --dsw-alias-state-warn-label:var(--dsw-static-amber-600);
+[original L1413] --dsw-alias-state-warn-primary:var(--dsw-static-amber-500);
+[original L1413] --dsw-alias-state-warn-secondary:var(--dsw-static-amber-400);
+[original L1413] --dsw-alias-state-warn-tertiary:var(--dsw-static-amber-900);
+[original L1413] --dsw-alias-switch-thumb:var(--dsw-static-neutral-bluish-400);
+[original L1413] --dsw-alias-toast-bg:var(--dsw-static-neutral-bluish-750);
+[original L1413] --dsw-alias-toast-label:var(--dsw-static-neutral-bluish-00);
+[original L1413] --dsw-alias-turn-trigger-bg:var(--dsw-alias-interactive-bg-hover);
+[original L1413] --dsw-alias-turn-trigger-bg-hover:var(--dsw-alias-interactive-bg-active);
+[original L1413] --dsw-alias-tooltip-bg:var(--dsw-static-neutral-bluish-750);
+[original L1413] --dsw-alias-tooltip-key-bg:color-mix(in srgb, var(--dsw-alias-tooltip-bg), white 18%);
+[original L1413] --dsw-specific-bubble-highlight:var(--dsw-static-neutral-bluish-750);
+[original L1413] --dsw-specific-bubble:var(--dsw-static-neutral-bluish-850);
+[original L1413] --dsw-specific-input-major:var(--dsw-static-neutral-bluish-850);
+[original L1413] --dsw-specific-login-input:var(--dsw-static-neutral-bluish-900);
+[original L1413] --dsw-menu-surface-fill:#43454a73;
+[original L1413] --dsw-alias-menu-group-header-fill:#303136f0;
+[original L1413] --dsw-specific-menu:var(--dsw-menu-surface-fill);
+[original L1413] --dsw-specific-selector:var(--dsw-static-neutral-bluish-800);
+[original L1413] --dsw-specific-sidebar-fill:var(--dsw-static-neutral-bluish-900);
+[original L1413] --dsw-specific-sidebar-nav-item-active-accent:var(--dsw-static-neutral-bluish-800);
+[original L1413] --dsw-specific-sidebar-nav-item-active:var(--dsw-static-neutral-bluish-750);
+[original L1413] --dsw-specific-sidebar-nav-item-hover:var(--dsw-static-neutral-bluish-850);
+[original L1413] --dsw-specific-tip:var(--dsw-static-neutral-bluish-800)}
+[original L1413] html[data-platform=darwin] body{
+[original L1413] --dsw-specific-menu:#f8f9faf0}
+[original L1413] html[data-platform=darwin] body[data-ds-dark-theme]{
+[original L1413] --dsw-specific-menu:#303136f0}
+[original L1413] ";
+[original L1414] 		//#endregion
+[original L1415] 		//#region \0dsh-inline-css:D:\develop\dsh-harness-windows-x64\packages\client\ui-theme\src\styles\focus.css.mjs
+[original L1416] 		var focus_css_default = ":root{
+[original L1416] --dsw-focus-ring-width:2px}
+[original L1416] :focus-visible{
+[original L1416] outline-color:var(--dsw-focus-ring-color,var(--dsw-alias-state-business-primary));
+[original L1416] outline-width:var(--dsw-focus-ring-width)}
+[original L1416] html[data-input-modality=pointer] body :focus-visible:not(:read-write){
+[original L1416] --dsw-focus-ring-color:transparent;
+[original L1416] outline-color:#0000}
+[original L1416] ";
+[original L1417] 		//#endregion
+[original L1418] 		//#region \0dsh-inline-css:D:\develop\dsh-harness-windows-x64\packages\client\ui-theme\src\styles\onboarding.css.mjs
+[original L1419] 		var onboarding_css_default = "body{
+[original L1419] --dsw-alias-onboarding-accent:#3964fe;
+[original L1419] --dsw-gradient-onboarding-violet-stops:#2a2fb6 33.102%, #8b76f6 50.954%, #c5c0ff 85.326%, #2a2fb6;
+[original L1419] --dsw-gradient-onboarding-blue-stops:#3964fe 18.75%, #398efe 51.78%, #6dccff 86.252%, #3964fe;
+[original L1419] --dsw-gradient-onboarding-cyan-stops:#0293b4 21.154%, #2dc8eb 50.954%, #aff0ff 85.326%, #0293b4;
+[original L1419] --dsw-alias-onboarding-card-fill:color-mix(in srgb, var(--dsw-static-neutral-bluish-00) 80%, transparent);
+[original L1419] --dsw-alias-onboarding-secondary-fill:var(--dsw-static-neutral-bluish-00);
+[original L1419] --dsw-alias-onboarding-checkbox-border:color-mix(in srgb, var(--dsw-static-neutral-bluish-1000) 20%, transparent)}
+[original L1419] body[data-ds-dark-theme]{
+[original L1419] --dsw-alias-onboarding-card-fill:color-mix(in srgb, var(--dsw-static-neutral-bluish-850) 80%, transparent);
+[original L1419] --dsw-alias-onboarding-secondary-fill:#48494c;
+[original L1419] --dsw-alias-onboarding-checkbox-border:var(--dsw-alias-border-l2)}
+[original L1419] ";
+[original L1420] 		//#endregion
+[original L1421] 		//#region \0dsh-inline-css:D:\develop\dsh-harness-windows-x64\packages\client\ui-theme\src\styles\scrollbar.css.mjs
+[original L1422] 		var scrollbar_css_default = "body{
+[original L1422] --dsh-scrollbar-thumb:var(--dsw-alias-scrollbar-bg-l1);
+[original L1422] --dsh-scrollbar-thumb-hover:var(--dsw-alias-scrollbar-hover-l1);
+[original L1422] --dsh-scrollbar-thumb-border:0px;
+[original L1422] --dsh-scrollbar-track-margin:0px;
+[original L1422] --dsh-scrollbar-width:5px}
+[original L1422] @supports not selector(::-webkit-scrollbar){
+[original L1422] body,body *{
+[original L1422] scrollbar-width:thin;
+[original L1422] scrollbar-color:var(--dsh-scrollbar-thumb) transparent}
+[original L1422] }
+[original L1422] ::-webkit-scrollbar{
+[original L1422] width:var(--dsh-scrollbar-width);
+[original L1422] height:var(--dsh-scrollbar-width)}
+[original L1422] ::-webkit-scrollbar-track{
+[original L1422] margin-block:var(--dsh-scrollbar-track-margin);
+[original L1422] background:0 0}
+[original L1422] ::-webkit-scrollbar-thumb{
+[original L1422] border:var(--dsh-scrollbar-thumb-border) solid transparent;
+[original L1422] corner-shape:round;
+[original L1422] background:var(--dsh-scrollbar-thumb);
+[original L1422] background-clip:content-box;
+[original L1422] border-radius:999px}
+[original L1422] ::-webkit-scrollbar-thumb:hover{
+[original L1422] background-color:var(--dsh-scrollbar-thumb-hover)}
+[original L1422] ::-webkit-scrollbar-corner{
+[original L1422] background:0 0}
+[original L1422] ";
+[original L1423] 		//#endregion
+[original L1424] 		//#region \0dsh-inline-css:D:\develop\dsh-harness-windows-x64\packages\client\ui-theme\src\styles\gradient-shadow-text.css.mjs
+[original L1425] 		var gradient_shadow_text_css_default = "body{
+[original L1425] --dsw-linear-gradient-think:linear-gradient(180deg, #fff 20.19%, #fff0 100%);
+[original L1425] --dsw-linear-think-select:linear-gradient(180deg, #f5f6f7 20.19%, #f5f6f700 100%);
+[original L1425] --dsw-shadow-lv1:0 2px 4px 0 #0000000d;
+[original L1425] --dsw-shadow-lv1-blur:0 4px 12px 0 #00000005;
+[original L1425] --dsw-shadow-lv2:0 4px 12px 0 #00000005, 0 2px 8px 0 #0000000a;
+[original L1425] --dsw-shadow-lv3:0 0 1px 0 #0003, 0 0 4px 0 #00000005, 0 12px 32px 0 #00000014;
+[original L1425] --dsw-elevation-stroke-color:var(--dsw-alias-border-l4);
+[original L1425] --dsw-mask-blur:none;
+[original L1425] --dsw-menu-backdrop-filter:blur(40px) saturate(150%)}
+[original L1425] body[data-ds-dark-theme] [data-menu-material]{
+[original L1425] --dsw-elevation-stroke-color:var(--dsw-alias-border-l3)}
+[original L1425] body,body *{
+[original L1425] --dsw-elevation-stroke:0 0 0 .5px var(--dsw-elevation-stroke-color);
+[original L1425] --dsw-elevation-panel:var(--dsw-elevation-stroke), 0 3px 8px 0 #00000008, 0 0 16px 0 #00000005;
+[original L1425] --dsw-elevation-prominent:var(--dsw-elevation-stroke), 0 3px 8px 0 #0000000a, 0 0 20px 0 #0000000d;
+[original L1425] --dsw-elevation-soft:var(--dsw-elevation-stroke), 0 4px 16px 0 #00000008, 0 0 24px 0 #00000008}
+[original L1425] body[data-ds-dark-theme]{
+[original L1425] --dsw-linear-gradient-think:linear-gradient(180deg, #151517 20.19%, #15151700 100%);
+[original L1425] --dsw-linear-think-select:linear-gradient(180deg, #232325 20.19%, #23232500 100%)}
+[original L1425] body{
+[original L1425] --dsh-content-font-delta:calc(var(--dsh-content-font-size,14px) - 14px);
+[original L1425] --dsh-content-font-size-secondary:min(calc(var(--dsh-content-font-size,14px) - 1px), max(13px, calc(var(--dsh-content-font-size,14px) - 2px)));
+[original L1425] --dsh-content-font-delta-secondary:calc(var(--dsh-content-font-size-secondary) - 13px);
+[original L1425] --dsh-code-font-delta:calc(var(--dsh-code-font-size,11px) - 11px);
+[original L1425] --dsw-font-markdown-h1:700 calc(21px + var(--dsh-content-font-delta)) / calc(30px + var(--dsh-content-font-delta)) var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-h1-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-h1-font-weight:700;
+[original L1425] --dsw-font-markdown-h1-line-height:calc(30px + var(--dsh-content-font-delta));
+[original L1425] --dsw-font-markdown-h1-font-size:calc(21px + var(--dsh-content-font-delta));
+[original L1425] --dsw-font-markdown-h1-font-style:normal;
+[original L1425] --dsw-font-markdown-h2:700 calc(19px + var(--dsh-content-font-delta)) / calc(28px + var(--dsh-content-font-delta)) var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-h2-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-h2-font-weight:700;
+[original L1425] --dsw-font-markdown-h2-line-height:calc(28px + var(--dsh-content-font-delta));
+[original L1425] --dsw-font-markdown-h2-font-size:calc(19px + var(--dsh-content-font-delta));
+[original L1425] --dsw-font-markdown-h2-font-style:normal;
+[original L1425] --dsw-font-markdown-h3:700 calc(18px + var(--dsh-content-font-delta)) / calc(26px + var(--dsh-content-font-delta)) var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-h3-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-h3-font-weight:700;
+[original L1425] --dsw-font-markdown-h3-line-height:calc(26px + var(--dsh-content-font-delta));
+[original L1425] --dsw-font-markdown-h3-font-size:calc(18px + var(--dsh-content-font-delta));
+[original L1425] --dsw-font-markdown-h3-font-style:normal;
+[original L1425] --dsw-font-markdown-h4:600 var(--dsh-content-font-size,14px) / calc(24px + var(--dsh-content-font-delta)) var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-h4-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-h4-font-weight:600;
+[original L1425] --dsw-font-markdown-h4-line-height:calc(24px + var(--dsh-content-font-delta));
+[original L1425] --dsw-font-markdown-h4-font-size:var(--dsh-content-font-size,14px);
+[original L1425] --dsw-font-markdown-h4-font-style:normal;
+[original L1425] --dsw-font-markdown-base:var(--dsh-content-font-size,14px) / calc(24px + var(--dsh-content-font-delta)) var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-base-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-base-font-weight:400;
+[original L1425] --dsw-font-markdown-base-line-height:calc(24px + var(--dsh-content-font-delta));
+[original L1425] --dsw-font-markdown-base-font-size:var(--dsh-content-font-size,14px);
+[original L1425] --dsw-font-markdown-base-font-style:normal;
+[original L1425] --dsw-font-markdown-base-strong:600 var(--dsh-content-font-size,14px) / calc(24px + var(--dsh-content-font-delta)) var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-base-strong-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-base-strong-font-weight:600;
+[original L1425] --dsw-font-markdown-base-strong-line-height:calc(24px + var(--dsh-content-font-delta));
+[original L1425] --dsw-font-markdown-base-strong-font-size:var(--dsh-content-font-size,14px);
+[original L1425] --dsw-font-markdown-base-strong-font-style:normal;
+[original L1425] --dsw-font-markdown-base-italic:italic var(--dsh-content-font-size,14px) / calc(24px + var(--dsh-content-font-delta)) var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-base-italic-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-base-italic-font-weight:400;
+[original L1425] --dsw-font-markdown-base-italic-line-height:calc(24px + var(--dsh-content-font-delta));
+[original L1425] --dsw-font-markdown-base-italic-font-size:var(--dsh-content-font-size,14px);
+[original L1425] --dsw-font-markdown-base-italic-font-style:italic;
+[original L1425] --dsw-font-markdown-base-strong-italic:italic 600 var(--dsh-content-font-size,14px) / calc(24px + var(--dsh-content-font-delta)) var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-base-strong-italic-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-base-strong-italic-font-weight:600;
+[original L1425] --dsw-font-markdown-base-strong-italic-line-height:calc(24px + var(--dsh-content-font-delta));
+[original L1425] --dsw-font-markdown-base-strong-italic-font-size:var(--dsh-content-font-size,14px);
+[original L1425] --dsw-font-markdown-base-strong-italic-font-style:italic;
+[original L1425] --dsw-font-markdown-table:var(--dsh-content-font-size-secondary,13px)/calc(22px + var(--dsh-content-font-delta-secondary,0px)) var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-table-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-table-font-weight:400;
+[original L1425] --dsw-font-markdown-table-line-height:calc(22px + var(--dsh-content-font-delta-secondary,0px));
+[original L1425] --dsw-font-markdown-table-font-size:var(--dsh-content-font-size-secondary,13px);
+[original L1425] --dsw-font-markdown-table-font-style:normal;
+[original L1425] --dsw-font-markdown-table-head:500 var(--dsh-content-font-size-secondary,13px)/calc(22px + var(--dsh-content-font-delta-secondary,0px)) var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-table-head-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-table-head-font-weight:500;
+[original L1425] --dsw-font-markdown-table-head-line-height:calc(22px + var(--dsh-content-font-delta-secondary,0px));
+[original L1425] --dsw-font-markdown-table-head-font-size:var(--dsh-content-font-size-secondary,13px);
+[original L1425] --dsw-font-markdown-table-head-font-style:normal;
+[original L1425] --dsw-font-markdown-small:12px/20px var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-small-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-small-font-weight:400;
+[original L1425] --dsw-font-markdown-small-line-height:20px;
+[original L1425] --dsw-font-markdown-small-font-size:12px;
+[original L1425] --dsw-font-markdown-small-font-style:normal;
+[original L1425] --dsw-font-markdown-small-strong:600 12px/20px var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-small-strong-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-small-strong-font-weight:600;
+[original L1425] --dsw-font-markdown-small-strong-line-height:20px;
+[original L1425] --dsw-font-markdown-small-strong-font-size:12px;
+[original L1425] --dsw-font-markdown-small-strong-font-style:normal;
+[original L1425] --dsw-font-markdown-small-italic:italic 12px/20px var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-small-italic-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-small-italic-font-weight:400;
+[original L1425] --dsw-font-markdown-small-italic-line-height:20px;
+[original L1425] --dsw-font-markdown-small-italic-font-size:12px;
+[original L1425] --dsw-font-markdown-small-italic-font-style:italic;
+[original L1425] --dsw-font-markdown-small-strong-italic:italic 600 12px/20px var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-small-strong-italic-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-markdown-small-strong-italic-font-weight:600;
+[original L1425] --dsw-font-markdown-small-strong-italic-line-height:20px;
+[original L1425] --dsw-font-markdown-small-strong-italic-font-size:12px;
+[original L1425] --dsw-font-markdown-small-strong-italic-font-style:italic;
+[original L1425] --dsw-font-markdown-code:calc(12px + var(--dsh-code-font-delta)) / calc(19px + var(--dsh-code-font-delta)) var(--ds-font-family-code);
+[original L1425] --dsw-font-markdown-code-font-family:var(--ds-font-family-code);
+[original L1425] --dsw-font-markdown-code-font-weight:400;
+[original L1425] --dsw-font-markdown-code-line-height:calc(19px + var(--dsh-code-font-delta));
+[original L1425] --dsw-font-markdown-code-font-size:calc(12px + var(--dsh-code-font-delta));
+[original L1425] --dsw-font-markdown-code-font-style:normal;
+[original L1425] --dsw-font-markdown-code-block:var(--dsh-code-font-size,11px) / calc(19px + var(--dsh-code-font-delta)) var(--ds-font-family-code);
+[original L1425] --dsw-font-markdown-code-block-font-family:var(--ds-font-family-code);
+[original L1425] --dsw-font-markdown-code-block-font-weight:400;
+[original L1425] --dsw-font-markdown-code-block-line-height:calc(19px + var(--dsh-code-font-delta));
+[original L1425] --dsw-font-markdown-code-block-font-size:var(--dsh-code-font-size,11px);
+[original L1425] --dsw-font-markdown-code-block-font-style:normal;
+[original L1425] --dsw-font-markdown-code-block-small:var(--dsh-code-font-size,11px) / calc(16px + var(--dsh-code-font-delta)) var(--ds-font-family-code);
+[original L1425] --dsw-font-markdown-code-block-small-font-family:var(--ds-font-family-code);
+[original L1425] --dsw-font-markdown-code-block-small-font-weight:400;
+[original L1425] --dsw-font-markdown-code-block-small-line-height:calc(16px + var(--dsh-code-font-delta));
+[original L1425] --dsw-font-markdown-code-block-small-font-size:var(--dsh-code-font-size,11px);
+[original L1425] --dsw-font-markdown-code-block-small-font-style:normal;
+[original L1425] --dsw-font-xl-24:600 24px/32px var(--dsw-font-family);
+[original L1425] --dsw-font-xl-24-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-xl-24-font-weight:600;
+[original L1425] --dsw-font-xl-24-line-height:32px;
+[original L1425] --dsw-font-xl-24-font-size:24px;
+[original L1425] --dsw-font-xl-24-font-style:normal;
+[original L1425] --dsw-font-l-20:500 20px/28px var(--dsw-font-family);
+[original L1425] --dsw-font-l-20-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-l-20-font-weight:500;
+[original L1425] --dsw-font-l-20-line-height:28px;
+[original L1425] --dsw-font-l-20-font-size:20px;
+[original L1425] --dsw-font-l-20-font-style:normal;
+[original L1425] --dsw-font-m-18:500 16px/28px var(--dsw-font-family);
+[original L1425] --dsw-font-m-18-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-m-18-font-weight:500;
+[original L1425] --dsw-font-m-18-line-height:28px;
+[original L1425] --dsw-font-m-18-font-size:16px;
+[original L1425] --dsw-font-m-18-font-style:normal;
+[original L1425] --dsw-font-base-16:16px/24px var(--dsw-font-family);
+[original L1425] --dsw-font-base-16-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-base-16-font-weight:400;
+[original L1425] --dsw-font-base-16-line-height:24px;
+[original L1425] --dsw-font-base-16-font-size:16px;
+[original L1425] --dsw-font-base-16-font-style:normal;
+[original L1425] --dsw-font-base-strong-16:500 16px/24px var(--dsw-font-family);
+[original L1425] --dsw-font-base-strong-16-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-base-strong-16-font-weight:500;
+[original L1425] --dsw-font-base-strong-16-line-height:24px;
+[original L1425] --dsw-font-base-strong-16-font-size:16px;
+[original L1425] --dsw-font-base-strong-16-font-style:normal;
+[original L1425] --dsw-font-s-14:14px/22px var(--dsw-font-family);
+[original L1425] --dsw-font-s-14-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-s-14-font-weight:400;
+[original L1425] --dsw-font-s-14-line-height:22px;
+[original L1425] --dsw-font-s-14-font-size:14px;
+[original L1425] --dsw-font-s-14-font-style:normal;
+[original L1425] --dsw-font-s-strong-14:500 14px/22px var(--dsw-font-family);
+[original L1425] --dsw-font-s-strong-14-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-s-strong-14-font-weight:500;
+[original L1425] --dsw-font-s-strong-14-line-height:22px;
+[original L1425] --dsw-font-s-strong-14-font-size:14px;
+[original L1425] --dsw-font-s-strong-14-font-style:normal;
+[original L1425] --dsw-font-xs-13:13px/20px var(--dsw-font-family);
+[original L1425] --dsw-font-xs-13-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-xs-13-font-weight:400;
+[original L1425] --dsw-font-xs-13-line-height:20px;
+[original L1425] --dsw-font-xs-13-font-size:13px;
+[original L1425] --dsw-font-xs-13-font-style:normal;
+[original L1425] --dsw-font-xs-strong-13:500 13px/20px var(--dsw-font-family);
+[original L1425] --dsw-font-xs-strong-13-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-xs-strong-13-font-weight:500;
+[original L1425] --dsw-font-xs-strong-13-line-height:20px;
+[original L1425] --dsw-font-xs-strong-13-font-size:13px;
+[original L1425] --dsw-font-xs-strong-13-font-style:normal;
+[original L1425] --dsw-font-xxs-12:12px/18px var(--dsw-font-family);
+[original L1425] --dsw-font-xxs-12-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-xxs-12-font-weight:400;
+[original L1425] --dsw-font-xxs-12-line-height:18px;
+[original L1425] --dsw-font-xxs-12-font-size:12px;
+[original L1425] --dsw-font-xxs-12-font-style:normal;
+[original L1425] --dsw-font-xxs-strong-12:500 12px/18px var(--dsw-font-family);
+[original L1425] --dsw-font-xxs-strong-12-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-xxs-strong-12-font-weight:500;
+[original L1425] --dsw-font-xxs-strong-12-line-height:18px;
+[original L1425] --dsw-font-xxs-strong-12-font-size:12px;
+[original L1425] --dsw-font-xxs-strong-12-font-style:normal;
+[original L1425] --dsw-font-xxxs-11:11px/14px var(--dsw-font-family);
+[original L1425] --dsw-font-xxxs-11-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-xxxs-11-font-weight:400;
+[original L1425] --dsw-font-xxxs-11-line-height:14px;
+[original L1425] --dsw-font-xxxs-11-font-size:11px;
+[original L1425] --dsw-font-xxxs-11-font-style:normal;
+[original L1425] --dsw-font-xxxs-strong-11:500 11px/14px var(--dsw-font-family);
+[original L1425] --dsw-font-xxxs-strong-11-font-family:var(--dsw-font-family);
+[original L1425] --dsw-font-xxxs-strong-11-font-weight:500;
+[original L1425] --dsw-font-xxxs-strong-11-line-height:14px;
+[original L1425] --dsw-font-xxxs-strong-11-font-size:11px;
+[original L1425] --dsw-font-xxxs-strong-11-font-style:normal}
+[original L1425] ";
+[original L1426] 		//#endregion
+[original L1427] 		//#region \0dsh-inline-css:D:\develop\dsh-harness-windows-x64\packages\client\ui-theme\src\styles\shiki.css.mjs
+[original L1428] 		var shiki_css_default = ":root{
+[original L1428] --shiki-foreground:var(--dsw-alias-label-primary);
+[original L1428] --shiki-background:var(--dsw-alias-markdown-code-block);
+[original L1428] --shiki-token-constant:#1c7ed6;
+[original L1428] --shiki-token-string:#2f9e44;
+[original L1428] --shiki-token-comment:#868e96;
+[original L1428] --shiki-token-keyword:#d6336c;
+[original L1428] --shiki-token-parameter:#e8590c;
+[original L1428] --shiki-token-function:#6741d9;
+[original L1428] --shiki-token-string-expression:#2b8a3e;
+[original L1428] --shiki-token-punctuation:#495057;
+[original L1428] --shiki-token-link:#1971c2}
+[original L1428] body[data-ds-dark-theme]{
+[original L1428] --shiki-token-constant:#4dabf7;
+[original L1428] --shiki-token-string:#69db7c;
+[original L1428] --shiki-token-comment:#adb5bd;
+[original L1428] --shiki-token-keyword:#faa2c1;
+[original L1428] --shiki-token-parameter:#ffa94d;
+[original L1428] --shiki-token-function:#b197fc;
+[original L1428] --shiki-token-string-expression:#8ce99a;
+[original L1428] --shiki-token-punctuation:#ced4da;
+[original L1428] --shiki-token-link:#74c0fc}
+[original L1428] ";
+[original L1429] 		//#endregion
+[original L1430] 		//#region lib/types/client/styles.js
+[original L1431] 		const PLUGIN_ID = "@deepseek-ai/dsh-client-ui-theme";
+[original L1432] 		const STYLES = [
+[original L1433] 			["base.css", base_css_default],
+[original L1434] 			["corner-shape.css", corner_shape_css_default],
+[original L1435] 			["design-platform.css", design_platform_css_default],
+[original L1436] 			["focus.css", focus_css_default],
+[original L1437] 			["onboarding.css", onboarding_css_default],
+[original L1438] 			["scrollbar.css", scrollbar_css_default],
+[original L1439] 			["gradient-shadow-text.css", gradient_shadow_text_css_default],
+[original L1440] 			["shiki.css", shiki_css_default]
+[original L1441] 		];
+[original L1442] 		/**
+[original L1443] 		* Mount the global theme sheets for exactly the owning plugin lifetime.
+[original L1444] 		* @param ctx - Owning plugin context.
+[original L1445] 		*/
+[original L1446] 		function installThemeStyles(ctx) {
+[original L1447] 			if (typeof document === "undefined") return;
+[original L1448] 			for (const [name, css] of STYLES) ctx.effect(() => {
+[original L1449] 				const tag = document.createElement("style");
+[original L1450] 				tag.dataset.plugin = PLUGIN_ID;
+[original L1451] 				tag.dataset.pluginCss = `${
+[original L1451] PLUGIN_ID}
+[original L1451] /${
+[original L1451] name}
+[original L1451] `;
+[original L1452] 				tag.textContent = css;
+[original L1453] 				document.head.appendChild(tag);
+[original L1454] 				return () => {
+[original L1455] 					tag.remove();
+[original L1456] 				}
+[original L1456] ;
+[original L1457] 			}
+[original L1457] , `ui-theme: ${
+[original L1457] name}
+[original L1457]  stylesheet`);
+[original L1458] 		}
+[original L1459] 		//#endregion
+[original L1460] 		//#region lib/types/client/locales.js
+[original L1461] 		/** `settings.theme` namespace dictionaries (the Appearance and font settings rows' copy). */
+[original L1462] 		/** Simplified Chinese dictionary (the key-set source of truth). */
+[original L1463] 		const zh = {
+[original L1464] 			"appearance.title": "外观",
+[original L1465] 			"appearance.light": "浅色",
+[original L1466] 			"appearance.dark": "深色",
+[original L1467] 			"appearance.system": "跟随系统",
+[original L1468] 			"fontSize.text.title": "字号大小",
+[original L1469] 			"fontSize.text.description": "仅影响会话内容的字号",
+[original L1470] 			"fontSize.text.increase": "增大字号",
+[original L1471] 			"fontSize.text.decrease": "减小字号",
+[original L1472] 			"fontSize.code.title": "代码字号",
+[original L1473] 			"fontSize.code.description": "用于代码块、行内代码与工具输出",
+[original L1474] 			"fontSize.code.increase": "增大代码字号",
+[original L1475] 			"fontSize.code.decrease": "减小代码字号",
+[original L1476] 			"fontSize.terminal.title": "终端字号",
+[original L1477] 			"fontSize.terminal.description": "用于侧栏终端",
+[original L1478] 			"fontSize.terminal.increase": "增大终端字号",
+[original L1479] 			"fontSize.terminal.decrease": "减小终端字号",
+[original L1480] 			"fontSize.unit": "px",
+[original L1481] 			"fontFamily.text.title": "正文字体",
+[original L1482] 			"fontFamily.text.description": "用于界面与会话正文。多个字体用逗号分隔，留空使用默认字体",
+[original L1483] 			"fontFamily.code.title": "代码字体",
+[original L1484] 			"fontFamily.code.description": "用于代码块、行内代码与工具输出。多个字体用逗号分隔，留空使用默认字体",
+[original L1485] 			"fontFamily.terminal.title": "终端字体",
+[original L1486] 			"fontFamily.terminal.description": "用于侧栏终端。多个字体用逗号分隔，留空使用默认字体",
+[original L1487] 			"fontFamily.placeholder": "默认",
+[original L1488] 			"fontSize.more": "更多字体设置"
+[original L1489] 		}
+[original L1489] ;
+[original L1490] 		/** English dictionary, checked complete against the zh key set. */
+[original L1491] 		const en = {
+[original L1492] 			"appearance.title": "Appearance",
+[original L1493] 			"appearance.light": "Light",
+[original L1494] 			"appearance.dark": "Dark",
+[original L1495] 			"appearance.system": "System",
+[original L1496] 			"fontSize.text.title": "Font size",
+[original L1497] 			"fontSize.text.description": "Only affects conversation content",
+[original L1498] 			"fontSize.text.increase": "Increase font size",
+[original L1499] 			"fontSize.text.decrease": "Decrease font size",
+[original L1500] 			"fontSize.code.title": "Code font size",
+[original L1501] 			"fontSize.code.description": "Used for code blocks, inline code, and tool output",
+[original L1502] 			"fontSize.code.increase": "Increase code font size",
+[original L1503] 			"fontSize.code.decrease": "Decrease code font size",
+[original L1504] 			"fontSize.terminal.title": "Terminal font size",
+[original L1505] 			"fontSize.terminal.description": "Used for the sidebar terminal",
+[original L1506] 			"fontSize.terminal.increase": "Increase terminal font size",
+[original L1507] 			"fontSize.terminal.decrease": "Decrease terminal font size",
+[original L1508] 			"fontSize.unit": "px",
+[original L1509] 			"fontFamily.text.title": "Text font",
+[original L1510] 			"fontFamily.text.description": "Used for the interface and conversation text. Separate fonts with commas;
+[original L1510]  leave empty for the default",
+[original L1511] 			"fontFamily.code.title": "Code font",
+[original L1512] 			"fontFamily.code.description": "Used for code blocks, inline code, and tool output. Separate fonts with commas;
+[original L1512]  leave empty for the default",
+[original L1513] 			"fontFamily.terminal.title": "Terminal font",
+[original L1514] 			"fontFamily.terminal.description": "Used for the sidebar terminal. Separate fonts with commas;
+[original L1514]  leave empty for the default",
+[original L1515] 			"fontFamily.placeholder": "Default",
+[original L1516] 			"fontSize.more": "More font settings"
+[original L1517] 		}
+[original L1517] ;
+[original L1518] 		//#endregion
+[original L1519] 		//#region lib/types/client/index.js
+[original L1520] 		/** Namespace owning this feature's settings-row copy. */
+[original L1521] 		const SETTINGS_NS = "settings.theme";
+[original L1522] 		const BUILTIN_THEMES = Object.freeze([Object.freeze({
+[original L1523] 			id: "light",
+[original L1524] 			colorScheme: "light",
+[original L1525] 			tokens: Object.freeze({
+[original L1525] }
+[original L1525] )
+[original L1526] 		}
+[original L1526] ), Object.freeze({
+[original L1527] 			id: "dark",
+[original L1528] 			colorScheme: "dark",
+[original L1529] 			tokens: Object.freeze({
+[original L1529] }
+[original L1529] )
+[original L1530] 		}
+[original L1530] )]);
+[original L1531] 		const BUILTIN_INSPECT_TOKENS = Object.freeze([
+[original L1532] 			{
+[original L1533] 				name: "--dsw-alias-bg-base",
+[original L1534] 				description: "Application base background.",
+[original L1535] 				valueType: "CSS color",
+[original L1536] 				requiresLightAndDark: true,
+[original L1537] 				cssVariable: "--dsw-alias-bg-base"
+[original L1538] 			}
+[original L1538] ,
+[original L1539] 			{
+[original L1540] 				name: "--dsw-alias-bg-layer-1",
+[original L1541] 				description: "Primary raised surface background.",
+[original L1542] 				valueType: "CSS color",
+[original L1543] 				requiresLightAndDark: true,
+[original L1544] 				cssVariable: "--dsw-alias-bg-layer-1"
+[original L1545] 			}
+[original L1545] ,
+[original L1546] 			{
+[original L1547] 				name: "--dsw-alias-bg-layer-2",
+[original L1548] 				description: "Secondary nested surface background.",
+[original L1549] 				valueType: "CSS color",
+[original L1550] 				requiresLightAndDark: true,
+[original L1551] 				cssVariable: "--dsw-alias-bg-layer-2"
+[original L1552] 			}
+[original L1552] ,
+[original L1553] 			{
+[original L1554] 				name: "--dsw-alias-bg-overlay",
+[original L1555] 				description: "Overlay and popover background.",
+[original L1556] 				valueType: "CSS color",
+[original L1557] 				requiresLightAndDark: true,
+[original L1558] 				cssVariable: "--dsw-alias-bg-overlay"
+[original L1559] 			}
+[original L1559] ,
+[original L1560] 			{
+[original L1561] 				name: "--dsw-alias-border-l1",
+[original L1562] 				description: "Primary subtle border.",
+[original L1563] 				valueType: "CSS color",
+[original L1564] 				requiresLightAndDark: true,
+[original L1565] 				cssVariable: "--dsw-alias-border-l1"
+[original L1566] 			}
+[original L1566] ,
+[original L1567] 			{
+[original L1568] 				name: "--dsw-alias-border-l2",
+[original L1569] 				description: "Secondary stronger border.",
+[original L1570] 				valueType: "CSS color",
+[original L1571] 				requiresLightAndDark: true,
+[original L1572] 				cssVariable: "--dsw-alias-border-l2"
+[original L1573] 			}
+[original L1573] ,
+[original L1574] 			{
+[original L1575] 				name: "--dsw-alias-brand-primary",
+[original L1576] 				description: "Primary brand accent.",
+[original L1577] 				valueType: "CSS color",
+[original L1578] 				requiresLightAndDark: true,
+[original L1579] 				cssVariable: "--dsw-alias-brand-primary"
+[original L1580] 			}
+[original L1580] ,
+[original L1581] 			{
+[original L1582] 				name: "--dsw-alias-label-primary",
+[original L1583] 				description: "Primary text color.",
+[original L1584] 				valueType: "CSS color",
+[original L1585] 				requiresLightAndDark: true,
+[original L1586] 				cssVariable: "--dsw-alias-label-primary"
+[original L1587] 			}
+[original L1587] ,
+[original L1588] 			{
+[original L1589] 				name: "--dsw-alias-label-secondary",
+[original L1590] 				description: "Secondary text color.",
+[original L1591] 				valueType: "CSS color",
+[original L1592] 				requiresLightAndDark: true,
+[original L1593] 				cssVariable: "--dsw-alias-label-secondary"
+[original L1594] 			}
+[original L1594] ,
+[original L1595] 			{
+[original L1596] 				name: "--dsw-alias-state-error-primary",
+[original L1597] 				description: "Primary error state color.",
+[original L1598] 				valueType: "CSS color",
+[original L1599] 				requiresLightAndDark: true,
+[original L1600] 				cssVariable: "--dsw-alias-state-error-primary"
+[original L1601] 			}
+[original L1601] ,
+[original L1602] 			{
+[original L1603] 				name: "--dsw-alias-state-idle-primary",
+[original L1604] 				description: "Primary inactive state color.",
+[original L1605] 				valueType: "CSS color",
+[original L1606] 				requiresLightAndDark: true,
+[original L1607] 				cssVariable: "--dsw-alias-state-idle-primary"
+[original L1608] 			}
+[original L1608] ,
+[original L1609] 			{
+[original L1610] 				name: "--dsw-alias-state-success-primary",
+[original L1611] 				description: "Primary success state color.",
+[original L1612] 				valueType: "CSS color",
+[original L1613] 				requiresLightAndDark: true,
+[original L1614] 				cssVariable: "--dsw-alias-state-success-primary"
+[original L1615] 			}
+[original L1615] ,
+[original L1616] 			{
+[original L1617] 				name: "--dsw-alias-state-warn-primary",
+[original L1618] 				description: "Primary warning state color.",
+[original L1619] 				valueType: "CSS color",
+[original L1620] 				requiresLightAndDark: true,
+[original L1621] 				cssVariable: "--dsw-alias-state-warn-primary"
+[original L1622] 			}
+[original L1622] ,
+[original L1623] 			{
+[original L1624] 				name: "--dsw-specific-sidebar-fill",
+[original L1625] 				description: "Sidebar column and title-row background.",
+[original L1626] 				valueType: "CSS color",
+[original L1627] 				requiresLightAndDark: true,
+[original L1628] 				cssVariable: "--dsw-specific-sidebar-fill"
+[original L1629] 			}
+[original L1630] 		]);
+[original L1631] 		/**
+[original L1632] 		* Theme registry and preference owner. `light`/`dark` are built in (the base
+[original L1633] 		* stylesheets carry both palettes);
+[original L1633]  third-party themes register alias-layer
+[original L1634] 		* overrides. Reads go through {
+[original L1634] @link getTheme}
+[original L1634] ;
+[original L1634]  preference writes only
+[original L1635] 		* through {
+[original L1635] @link setTheme}
+[original L1635] ;
+[original L1635]  continuous sync only through the `theme/change`
+[original L1636] 		* event. {
+[original L1636] @link overrideTokens}
+[original L1636]  stacks partial token layers over the active
+[original L1637] 		* theme without touching the registry.
+[original L1638] 		* The service holds the `prefers-color-scheme` media query (environment
+[original L1639] 		* sensing, not presentation) and re-emits when the OS scheme flips while the
+[original L1640] 		* preference is `system`.
+[original L1641] 		*/
+[original L1642] 		var ThemeRuntime = class {
+[original L1643] 			ctx;
+[original L1644] 			host;
+[original L1645] 			themes = [...BUILTIN_THEMES];
+[original L1646] 			preference;
+[original L1647] 			fontSizes = bootstrapFontSizes();
+[original L1648] 			fontFamilies = bootstrapFontFamilies();
+[original L1649] 			revision = 0;
+[original L1650] 			/** Own settings writes not yet settled;
+[original L1650]  adoption waits for zero so a Host echo of an earlier write cannot revert a later local change. */
+[original L1651] 			pendingWrites = 0;
+[original L1652] 			snapshot;
+[original L1653] 			media;
+[original L1654] 			/** Override layers by source;
+[original L1654]  seq (monotonic) is the stacking order. */
+[original L1655] 			overrides = /* @__PURE__ */ new Map();
+[original L1656] 			overrideSeq = 0;
+[original L1657] 			/**
+[original L1658] 			* @param ctx - owning context (change events are emitted on it;
+[original L1658]  the
+[original L1659] 			* media-query and scope listeners are released through ctx.effect on dispose).
+[original L1660] 			* @param host - durable preference scope owned by the same plugin.
+[original L1661] 			*/
+[original L1662] 			constructor(ctx, host) {
+[original L1663] 				this.ctx = ctx;
+[original L1664] 				this.host = host;
+[original L1665] 				this.preference = DEFAULT_PREFERENCE;
+[original L1666] 				this.media = typeof matchMedia === "undefined" ? void 0 : matchMedia("(prefers-color-scheme: dark)");
+[original L1667] 				this.snapshot = this.buildSnapshot();
+[original L1668] 				if (this.media !== void 0) {
+[original L1669] 					const media = this.media;
+[original L1670] 					const onChange = () => {
+[original L1671] 						if (this.preference !== "system") return;
+[original L1672] 						this.publish();
+[original L1673] 					}
+[original L1673] ;
+[original L1674] 					ctx.effect(() => {
+[original L1675] 						media.addEventListener("change", onChange);
+[original L1676] 						return () => {
+[original L1677] 							media.removeEventListener("change", onChange);
+[original L1678] 						}
+[original L1678] ;
+[original L1679] 					}
+[original L1679] , "ui-theme: prefers-color-scheme listener");
+[original L1680] 				}
+[original L1681] 				ctx.effect(() => host.subscribe(() => {
+[original L1682] 					this.adopt();
+[original L1683] 				}
+[original L1683] ), "ui-theme: settings scope adoption");
+[original L1684] 				this.adopt();
+[original L1685] 				installFontSizeShortcuts(ctx, (delta) => {
+[original L1686] 					this.adjustFontSizes(delta);
+[original L1687] 				}
+[original L1687] );
+[original L1688] 			}
+[original L1689] 			/**
+[original L1690] 			* Read the current immutable theme snapshot.
+[original L1691] 			* @returns the current snapshot (stable reference until the next change).
+[original L1692] 			*/
+[original L1693] 			getTheme() {
+[original L1694] 				return this.snapshot;
+[original L1695] 			}
+[original L1696] 			/**
+[original L1697] 			* Export the current token directory without reading DOM or computed styles.
+[original L1698] 			* @returns stable JSON-safe token descriptions, including registered and override-only names.
+[original L1699] 			*/
+[original L1700] 			exportInspectTokens() {
+[original L1701] 				const tokens = new Map(BUILTIN_INSPECT_TOKENS.map((token) => [token.name, token]));
+[original L1702] 				for (const theme of this.themes) for (const name of Object.keys(theme.tokens)) if (!tokens.has(name)) tokens.set(name, dynamicToken(name));
+[original L1703] 				for (const layer of this.overrides.values()) for (const name of Object.keys(layer.tokens)) if (!tokens.has(name)) tokens.set(name, dynamicToken(name));
+[original L1704] 				return [...tokens.values()].map((token) => ({
+[original L1704]  ...token }
+[original L1704] )).sort((left, right) => left.name.localeCompare(right.name));
+[original L1705] 			}
+[original L1706] 			/**
+[original L1707] 			* Switch the theme preference — the only user preference write entry.
+[original L1708] 			* Built-in preferences are written through the settings scope and every
+[original L1709] 			* accepted value emits `theme/change`.
+[original L1710] 			* @param id - a registered theme id or `system`;
+[original L1710]  unknown ids throw.
+[original L1711] 			*/
+[original L1712] 			setTheme(id) {
+[original L1713] 				if (id !== "system" && !this.themes.some((t) => t.id === id)) throw new Error(`theme "${
+[original L1713] id}
+[original L1713] " is not registered`);
+[original L1714] 				if (this.preference === id) return;
+[original L1715] 				this.preference = id;
+[original L1716] 				if (isThemePreference(id)) this.write(() => this.host.set(THEME_PREFERENCE_FIELD, id));
+[original L1717] 				this.publish();
+[original L1718] 			}
+[original L1719] 			/**
+[original L1720] 			* Change one role's font size. Accepted
+[original L1721] 			* values are written through the settings scope and emit `theme/change`.
+[original L1722] 			* @param role - font role.
+[original L1723] 			* @param px - integer px within the role's `FONT_SIZE_SPECS` range;
+[original L1723]  out-of-range or fractional values throw.
+[original L1724] 			*/
+[original L1725] 			setFontSize(role, px) {
+[original L1726] 				const spec = FONT_SIZE_SPECS[role];
+[original L1727] 				if (!isFontSize(role, px)) throw new Error(`${
+[original L1727] role}
+[original L1727]  font size ${
+[original L1727] px}
+[original L1727]  is outside ${
+[original L1727] spec.min}
+[original L1727] ..${
+[original L1727] spec.max}
+[original L1727] `);
+[original L1728] 				if (this.fontSizes[role] === px) return;
+[original L1729] 				this.fontSizes = Object.freeze({
+[original L1730] 					...this.fontSizes,
+[original L1731] 					[role]: px
+[original L1732] 				}
+[original L1732] );
+[original L1733] 				this.write(() => this.host.set(spec.field, px));
+[original L1734] 				this.publish();
+[original L1735] 			}
+[original L1736] 			/**
+[original L1737] 			* Step all font sizes within their own ranges and save changed fields in one mutation.
+[original L1738] 			* Emits one `theme/change`;
+[original L1738]  no write or event occurs when every role is at its limit.
+[original L1739] 			* @param delta - one pixel to add or remove from each role's current size.
+[original L1740] 			*/
+[original L1741] 			adjustFontSizes(delta) {
+[original L1742] 				const fontSizes = {
+[original L1742]  ...this.fontSizes }
+[original L1742] ;
+[original L1743] 				const fields = {
+[original L1743] }
+[original L1743] ;
+[original L1744] 				for (const role of FONT_ROLES) {
+[original L1745] 					const {
+[original L1745]  field, min, max }
+[original L1745]  = FONT_SIZE_SPECS[role];
+[original L1746] 					const px = Math.max(min, Math.min(max, fontSizes[role] + delta));
+[original L1747] 					if (px === fontSizes[role]) continue;
+[original L1748] 					fontSizes[role] = px;
+[original L1749] 					fields[field] = px;
+[original L1750] 				}
+[original L1751] 				const ops = Object.entries(fields).map(([field, value]) => ({
+[original L1752] 					op: "set",
+[original L1753] 					path: [field],
+[original L1754] 					value
+[original L1755] 				}
+[original L1755] ));
+[original L1756] 				if (ops.length === 0) return;
+[original L1757] 				this.fontSizes = Object.freeze(fontSizes);
+[original L1758] 				this.write(() => this.host.mutate(ops));
+[original L1759] 				this.publish();
+[original L1760] 			}
+[original L1761] 			/**
+[original L1762] 			* Change one role's font list — the only font-family write entry. The value
+[original L1763] 			* is normalized, written through the settings scope, and emits `theme/change`
+[original L1764] 			* when the normalized list differs.
+[original L1765] 			* @param role - font role.
+[original L1766] 			* @param value - comma-separated family names;
+[original L1766]  a value without names restores the built-in stack.
+[original L1767] 			*/
+[original L1768] 			setFontFamily(role, value) {
+[original L1769] 				const list = normalizeFontFamily(value);
+[original L1770] 				if (this.fontFamilies[role] === list) return;
+[original L1771] 				this.fontFamilies = Object.freeze({
+[original L1772] 					...this.fontFamilies,
+[original L1773] 					[role]: list
+[original L1774] 				}
+[original L1774] );
+[original L1775] 				this.write(() => this.host.set(FONT_FAMILY_FIELDS[role], list));
+[original L1776] 				this.publish();
+[original L1777] 			}
+[original L1778] 			/** Queue one settings write, then adopt the durable section once no own write remains. */
+[original L1779] 			write(operation) {
+[original L1780] 				this.pendingWrites += 1;
+[original L1781] 				operation().finally(() => {
+[original L1782] 					this.pendingWrites -= 1;
+[original L1783] 					this.adopt();
+[original L1784] 				}
+[original L1784] );
+[original L1785] 			}
+[original L1786] 			/** Adopt the scope's accepted durable preference without writing it back. */
+[original L1787] 			adopt() {
+[original L1788] 				if (this.pendingWrites > 0) return;
+[original L1789] 				const section = this.host.getSnapshot().value;
+[original L1790] 				if (section === void 0) return;
+[original L1791] 				const fontFamilies = durableFontFamilies(section);
+[original L1792] 				const fontSizes = sectionFontSizes(section);
+[original L1793] 				if (this.preference === section.preference && FONT_ROLES.every((role) => this.fontSizes[role] === fontSizes[role] && this.fontFamilies[role] === fontFamilies[role])) return;
+[original L1794] 				this.preference = section.preference;
+[original L1795] 				this.fontSizes = fontSizes;
+[original L1796] 				this.fontFamilies = fontFamilies;
+[original L1797] 				this.publish();
+[original L1798] 			}
+[original L1799] 			/**
+[original L1800] 			* Register a theme. Duplicate id throws (single occupant per id;
+[original L1800]  the
+[original L1801] 			* built-in pair counts;
+[original L1801]  `system` is a preference, not a registrable id).
+[original L1802] 			* @param definition - theme id, colorScheme, and alias-token overrides.
+[original L1803] 			* @returns disposer. Disposing the theme backing the active preference
+[original L1804] 			* resets the preference to the default so the UI never keeps tokens of an
+[original L1805] 			* unregistered theme.
+[original L1806] 			*/
+[original L1807] 			register(definition) {
+[original L1808] 				if (definition.id === "system") throw new Error("\"system\" is a preference, not a registrable theme id");
+[original L1809] 				if (this.themes.some((t) => t.id === definition.id)) throw new Error(`theme "${
+[original L1809] definition.id}
+[original L1809] " is already registered`);
+[original L1810] 				this.themes = [...this.themes, definition];
+[original L1811] 				this.publish();
+[original L1812] 				return () => {
+[original L1813] 					if (!this.themes.some((t) => t.id === definition.id)) return;
+[original L1814] 					this.themes = this.themes.filter((t) => t.id !== definition.id);
+[original L1815] 					if (this.preference === definition.id) this.preference = DEFAULT_PREFERENCE;
+[original L1816] 					this.publish();
+[original L1817] 				}
+[original L1817] ;
+[original L1818] 			}
+[original L1819] 			/**
+[original L1820] 			* Stack a token override layer on top of the active theme — the token-level
+[original L1821] 			* analogue of slot shading: the base theme stays untouched, layers compose
+[original L1822] 			* in seq order with later layers winning per-token, and removing a layer
+[original L1823] 			* restores whatever it covered. Calling again with the same source replaces
+[original L1824] 			* that source's whole layer and restacks it on top (effect re-registration
+[original L1825] 			* semantics). Emits `theme/change` with the recomposed snapshot.
+[original L1826] 			* @param source - layer identity;
+[original L1826]  one layer per source (dynamic packages
+[original L1827] 			* pass their package id — the façade pins it, so it also names the layer's
+[original L1828] 			* origin for inspection).
+[original L1829] 			* @param tokens - token-name → `{
+[original L1829]  light, dark }
+[original L1829] ` value pairs. Validated at
+[original L1830] 			* runtime (model-authored callers reach this boundary with untyped JS);
+[original L1831] 			* a bare string value throws a teaching error.
+[original L1832] 			* @returns disposer removing exactly the layer this call created;
+[original L1832]  a no-op
+[original L1833] 			* once the source has re-overridden (the newer layer is not torn down).
+[original L1834] 			*/
+[original L1835] 			overrideTokens(source, tokens) {
+[original L1836] 				const layer = {
+[original L1837] 					seq: this.overrideSeq++,
+[original L1838] 					tokens: validateOverrides(source, tokens)
+[original L1839] 				}
+[original L1839] ;
+[original L1840] 				this.overrides.set(source, layer);
+[original L1841] 				this.publish();
+[original L1842] 				return () => {
+[original L1843] 					if (this.overrides.get(source) !== layer) return;
+[original L1844] 					this.overrides.delete(source);
+[original L1845] 					this.publish();
+[original L1846] 				}
+[original L1846] ;
+[original L1847] 			}
+[original L1848] 			buildSnapshot() {
+[original L1849] 				const resolvedId = this.preference === "system" ? this.media?.matches === true ? "dark" : "light" : this.preference;
+[original L1850] 				const active = this.themes.find((t) => t.id === resolvedId);
+[original L1851] 				/* v8 ignore next 2 -- needs a registry without light/dark, which register()/dispose() cannot produce */
+[original L1852] 				if (active === void 0) throw new Error(`theme registry lost "${
+[original L1852] resolvedId}
+[original L1852] "`);
+[original L1853] 				return Object.freeze({
+[original L1854] 					preference: this.preference,
+[original L1855] 					fontSizes: this.fontSizes,
+[original L1856] 					fontFamilies: this.fontFamilies,
+[original L1857] 					active: this.composeActive(active),
+[original L1858] 					themes: Object.freeze([...this.themes]),
+[original L1859] 					revision: this.revision
+[original L1860] 				}
+[original L1860] );
+[original L1861] 			}
+[original L1862] 			/**
+[original L1863] 			* Fold the override layers into the active definition: seq order, later
+[original L1864] 			* layers win per-token, each value picked for the active color scheme (the
+[original L1865] 			* presenter consumes the composed snapshot and needs no override awareness).
+[original L1866] 			* Without layers the registered definition passes through by identity.
+[original L1867] 			*/
+[original L1868] 			composeActive(active) {
+[original L1869] 				if (this.overrides.size === 0) return active;
+[original L1870] 				const tokens = {
+[original L1870]  ...active.tokens }
+[original L1870] ;
+[original L1871] 				for (const layer of [...this.overrides.values()].sort((a, b) => a.seq - b.seq)) for (const [name, modes] of Object.entries(layer.tokens)) tokens[name] = modes[active.colorScheme];
+[original L1872] 				return Object.freeze({
+[original L1873] 					...active,
+[original L1874] 					tokens: Object.freeze(tokens)
+[original L1875] 				}
+[original L1875] );
+[original L1876] 			}
+[original L1877] 			publish() {
+[original L1878] 				this.revision += 1;
+[original L1879] 				this.snapshot = this.buildSnapshot();
+[original L1880] 				this.ctx.emit("theme/change", this.snapshot);
+[original L1881] 			}
+[original L1882] 		}
+[original L1882] ;
+[original L1883] 		/**
+[original L1884] 		* Read the font sizes the Host boot script wrote on `body` before any plugin
+[original L1885] 		* ran, so the initial snapshot matches first paint and ui-layout's presenter
+[original L1886] 		* does not flash the schema defaults while the settings read is in flight.
+[original L1887] 		* Non-browser runs, mounts without the boot script, and out-of-range values
+[original L1888] 		* fall back to each role's default;
+[original L1888]  the durable settings adoption still lands afterwards.
+[original L1889] 		*/
+[original L1890] 		function bootstrapFontSizes() {
+[original L1891] 			/* v8 ignore next -- needs a documentless run (node e2e booting the client tree), not constructible under jsdom */
+[original L1892] 			if (typeof document === "undefined") return DEFAULT_FONT_SIZES;
+[original L1893] 			const read = (role) => {
+[original L1894] 				const parsed = Number.parseInt(document.body.style.getPropertyValue(FONT_SIZE_SPECS[role].variable), 10);
+[original L1895] 				return isFontSize(role, parsed) ? parsed : FONT_SIZE_SPECS[role].default;
+[original L1896] 			}
+[original L1896] ;
+[original L1897] 			return Object.freeze({
+[original L1898] 				text: read("text"),
+[original L1899] 				code: read("code"),
+[original L1900] 				terminal: read("terminal")
+[original L1901] 			}
+[original L1901] );
+[original L1902] 		}
+[original L1903] 		/** Font lists the Host boot script wrote on `body`, read for the same first-paint reason as {
+[original L1903] @link bootstrapFontSizes}
+[original L1903] . */
+[original L1904] 		function bootstrapFontFamilies() {
+[original L1905] 			/* v8 ignore next -- needs a documentless run (node e2e booting the client tree), not constructible under jsdom */
+[original L1906] 			if (typeof document === "undefined") return Object.freeze({
+[original L1907] 				text: "",
+[original L1908] 				code: "",
+[original L1909] 				terminal: ""
+[original L1910] 			}
+[original L1910] );
+[original L1911] 			const style = document.body.style;
+[original L1912] 			return Object.freeze({
+[original L1913] 				text: normalizeFontFamily(style.getPropertyValue(fontFamilyVariable("text"))),
+[original L1914] 				code: normalizeFontFamily(style.getPropertyValue(fontFamilyVariable("code"))),
+[original L1915] 				terminal: normalizeFontFamily(style.getPropertyValue(fontFamilyVariable("terminal")))
+[original L1916] 			}
+[original L1916] );
+[original L1917] 		}
+[original L1918] 		/** Normalized font lists from one accepted settings section (hand-edited documents may hold raw input). */
+[original L1919] 		function durableFontFamilies(section) {
+[original L1920] 			return Object.freeze({
+[original L1921] 				text: normalizeFontFamily(section.textFontFamily),
+[original L1922] 				code: normalizeFontFamily(section.codeFontFamily),
+[original L1923] 				terminal: normalizeFontFamily(section.terminalFontFamily)
+[original L1924] 			}
+[original L1924] );
+[original L1925] 		}
+[original L1926] 		/**
+[original L1927] 		* Runtime shape check for one override layer (model-authored callers pass
+[original L1928] 		* untyped JS through the dynamic-package façade, so the static type cannot
+[original L1929] 		* enforce the pair shape there). Returns a defensive per-token copy so later
+[original L1930] 		* caller mutation cannot reach the stored layer.
+[original L1931] 		*/ function validateOverrides(source, tokens) {
+[original L1932] 			const validated = {
+[original L1932] }
+[original L1932] ;
+[original L1933] 			for (const [name, value] of Object.entries(tokens)) {
+[original L1934] 				if (typeof value === "string") throw new TypeError(`theme override "${
+[original L1934] name}
+[original L1934] " from "${
+[original L1934] source}
+[original L1934] " is a bare string — pass {
+[original L1934]  light: ${
+[original L1934] JSON.stringify(value)}
+[original L1934] , dark: ${
+[original L1934] JSON.stringify(value)}
+[original L1934]  }
+[original L1934]  (repeat the value when it is the same in both palettes);
+[original L1934]  a single value goes illegible when the user switches color scheme`);
+[original L1935] 				if (typeof value !== "object" || value === null || typeof value.light !== "string" || typeof value.dark !== "string") throw new TypeError(`theme override "${
+[original L1935] name}
+[original L1935] " from "${
+[original L1935] source}
+[original L1935] " must map to a {
+[original L1935]  light, dark }
+[original L1935]  pair of strings — one value per color scheme`);
+[original L1936] 				const modes = value;
+[original L1937] 				validated[name] = {
+[original L1938] 					light: modes.light,
+[original L1939] 					dark: modes.dark
+[original L1940] 				}
+[original L1940] ;
+[original L1941] 			}
+[original L1942] 			return validated;
+[original L1943] 		}
+[original L1944] 		function dynamicToken(name) {
+[original L1945] 			return {
+[original L1946] 				name,
+[original L1947] 				description: "Theme token registered by the current Client composition.",
+[original L1948] 				valueType: "CSS value",
+[original L1949] 				requiresLightAndDark: true,
+[original L1950] 				...name.startsWith("--") ? {
+[original L1950]  cssVariable: name }
+[original L1950]  : {
+[original L1950] }
+[original L1951] 			}
+[original L1951] ;
+[original L1952] 		}
+[original L1953] 		/** Register desktop font-size keys when keyboard and locale services are available. */
+[original L1954] 		function installFontSizeShortcuts(ctx, adjust) {
+[original L1955] 			ctx.inject(["shortcuts", "locale"], (scope) => {
+[original L1956] 				if (scope.shortcuts.runtime !== "desktop") return;
+[original L1957] 				const t = scope.locale.bind(SETTINGS_NS);
+[original L1958] 				const combinations = [];
+[original L1959] 				for (const [direction, code, delta] of [[
+[original L1960] 					"increase",
+[original L1961] 					"Equal",
+[original L1962] 					1
+[original L1963] 				], [
+[original L1964] 					"decrease",
+[original L1965] 					"Minus",
+[original L1966] 					-1
+[original L1967] 				]]) {
+[original L1968] 					const binding = {
+[original L1969] 						code,
+[original L1970] 						modifiers: ["primary"]
+[original L1971] 					}
+[original L1971] ;
+[original L1972] 					const bindings = direction === "increase" ? [binding, {
+[original L1973] 						code,
+[original L1974] 						modifiers: ["primary", "shift"]
+[original L1975] 					}
+[original L1975] ] : [binding];
+[original L1976] 					for (const candidate of bindings) combinations.push({
+[original L1977] 						binding: scope.shortcuts.describeBinding(candidate).binding,
+[original L1978] 						delta
+[original L1979] 					}
+[original L1979] );
+[original L1980] 					scope.effect(() => scope.shortcuts.registerFixed({
+[original L1981] 						id: `fontSize.${
+[original L1981] direction}
+[original L1981] `,
+[original L1982] 						label: () => t(`fontSize.text.${
+[original L1982] direction}
+[original L1982] `),
+[original L1983] 						keys: scope.shortcuts.describeBinding(binding).keys,
+[original L1984] 						bindings,
+[original L1985] 						group: "application"
+[original L1986] 					}
+[original L1986] ), `ui-theme: ${
+[original L1986] direction}
+[original L1986]  font size reference`);
+[original L1987] 				}
+[original L1988] 				scope.effect(() => scope.shortcuts.observeFixedInput((input) => {
+[original L1989] 					if (input.type === "reset") return;
+[original L1990] 					const {
+[original L1990]  gesture, context }
+[original L1990]  = input;
+[original L1991] 					if (gesture.composing || gesture.defaultPrevented || gesture.repeat || context.region === "terminal") return;
+[original L1992] 					const matched = combinations.find(({
+[original L1992]  binding }
+[original L1992] ) => binding.code === gesture.code && [
+[original L1993] 						"control",
+[original L1994] 						"alt",
+[original L1995] 						"shift",
+[original L1996] 						"meta"
+[original L1997] 					].every((modifier) => gesture[modifier] === binding.modifiers.includes(modifier)));
+[original L1998] 					if (matched === void 0) return;
+[original L1999] 					input.consume();
+[original L2000] 					adjust(matched.delta);
+[original L2001] 				}
+[original L2001] ), "ui-theme: font size input");
+[original L2002] 			}
+[original L2002] );
+[original L2003] 		}
+[original L2004] 		/**
+[original L2005] 		* Required services: settings transport plus slots/locale for the Appearance
+[original L2006] 		* row. `remote` carries the forwarded settings invalidation that
+[original L2007] 		* `ctx.configForms.get(entryId)` subscribes to on this context.
+[original L2008] 		*/
+[original L2009] 		const inject = [
+[original L2010] 			"slots",
+[original L2011] 			"locale",
+[original L2012] 			"remote",
+[original L2013] 			"configForms"
+[original L2014] 		];
+[original L2015] 		/**
+[original L2016] 		* Client plugin body: provide the theme service and register the
+[original L2017] 		* feature-owned Appearance and font settings rows into the General section's item
+[original L2018] 		* slot (a feature owns its settings surface). Desktop font-size shortcuts share
+[original L2019] 		* all three font-size settings when the keyboard service is available.
+[original L2020] 		* @param ctx - client cordis context.
+[original L2021] 		*/
+[original L2022] 		function apply(ctx) {
+[original L2023] 			installThemeStyles(ctx);
+[original L2024] 			ctx.effect(() => ctx.locale.register(SETTINGS_NS, {
+[original L2025] 				zh,
+[original L2026] 				en
+[original L2027] 			}
+[original L2027] ), "ui-theme: settings row dictionaries");
+[original L2028] 			const theme = new ThemeRuntime(ctx, ctx.configForms.get(THEME_SETTINGS_NAMESPACE));
+[original L2029] 			ctx.provide("theme", theme);
+[original L2030] 			const store = createAppearanceRowStore();
+[original L2031] 			let bound;
+[original L2032] 			const fontStore = createFontRowStore();
+[original L2033] 			let fontBound;
+[original L2034] 			const sync = (snapshot) => {
+[original L2035] 				bound?.sync(snapshot.preference, snapshot.revision);
+[original L2036] 				fontBound?.sync(snapshot.fontSizes, snapshot.fontFamilies, snapshot.revision);
+[original L2037] 			}
+[original L2037] ;
+[original L2038] 			ctx.on("theme/change", sync);
+[original L2039] 			const injected = (actions) => {
+[original L2040] 				bound = actions;
+[original L2041] 				sync(theme.getTheme());
+[original L2042] 				return {
+[original L2042]  setTheme: (id) => {
+[original L2043] 					theme.setTheme(id);
+[original L2044] 				}
+[original L2044]  }
+[original L2044] ;
+[original L2045] 			}
+[original L2045] ;
+[original L2046] 			ctx.slots.inject("settings.general.item", () => ctx.slots.register({
+[original L2047] 				name: "settings.general.item",
+[original L2048] 				id: "appearance",
+[original L2049] 				order: 10,
+[original L2050] 				store,
+[original L2051] 				locale: SETTINGS_NS,
+[original L2052] 				inject: injected
+[original L2053] 			}
+[original L2053] , AppearanceRow));
+[original L2054] 			ctx.slots.inject("settings.general.item", () => ctx.slots.register({
+[original L2055] 				name: "settings.general.item",
+[original L2056] 				id: "font-size",
+[original L2057] 				order: 11,
+[original L2058] 				store: fontStore,
+[original L2059] 				locale: SETTINGS_NS,
+[original L2060] 				inject: (actions) => {
+[original L2061] 					fontBound = actions;
+[original L2062] 					sync(theme.getTheme());
+[original L2063] 					return {
+[original L2064] 						setFontFamily: (role, value) => {
+[original L2065] 							theme.setFontFamily(role, value);
+[original L2066] 						}
+[original L2066] ,
+[original L2067] 						setFontSize: (role, px) => {
+[original L2068] 							theme.setFontSize(role, px);
+[original L2069] 						}
+[original L2070] 					}
+[original L2070] ;
+[original L2071] 				}
+[original L2072] 			}
+[original L2072] , FontSettingsGroup));
+[original L2073] 		}
+[original L2074] 		//#endregion
+[original L2075] 		exports.SETTINGS_NS = SETTINGS_NS;
+[original L2076] 		exports.ThemeRuntime = ThemeRuntime;
+[original L2077] 		exports.apply = apply;
+[original L2078] 		exports.inject = inject;
+[original L2079] 		return module.exports;
+[original L2080] 	}
+[original L2081] }
+[original L2081] );
+[original L2083] //# sourceMappingURL=client.js.map
