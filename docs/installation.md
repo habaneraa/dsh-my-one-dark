@@ -1,0 +1,41 @@
+# 安装与更新
+
+## Desktop 界面
+
+1. 停用其他修改颜色的插件，避免主题覆盖冲突；旧插件有残留时完整重启 Desktop。
+2. 在 **插件 → 添加插件 / 安装第三方插件** 中，输入项目目录或离线归档的 Windows 绝对路径。
+3. 启用主题，并在 **设置 → 通用 → 外观** 中选择深色。
+4. 按管理器提示重启，再依照[人工验收清单](./qa.md)检查效果。
+
+目录安装需要保持项目路径稳定。主题不修改字体；字体设置请使用 DSH 自带设置。
+
+## Desktop 内置 CLI
+
+使用 Desktop 随附的 CLI，不要另用 `npx @deepseek-ai/dsh` 管理 Desktop profile。在项目根目录执行：
+
+```powershell
+$dsh = "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd"
+& $dsh --version
+# 目录安装：
+& $dsh plugin --profile desktop add (Get-Location).Path
+# 或安装离线包（二选一）：
+& $dsh plugin --profile desktop add (Resolve-Path .\dist\local-dsh-onedark-pro-darker-1.1.0.tgz).Path
+```
+
+安装位置不同时调整 CLI 路径。同名包只保留一个来源，不要手改 profile 或创建目录链接；更换来源后按管理器提示重启。
+
+## 更新何时生效
+
+- **目录安装：**修改源码后先构建，再重载插件或重启 Desktop，使其读取新的[客户端入口](../client.js)。不保证自动热更新。
+- **归档安装：**构建、打包后重新安装更新的[离线包](../dist/local-dsh-onedark-pro-darker-1.1.0.tgz)，再按提示重启。
+- 构建和打包只生成文件，不会自动安装、重载或证明运行中页面已更新。命令见[开发文档](./development.md)。
+
+## 停用与卸载
+
+在插件页停用会释放主题自己的颜色覆盖和样式，不改变字体、字号或深浅色偏好。卸载也可退出 Desktop 后执行：
+
+```powershell
+& $dsh plugin --profile desktop remove @local/dsh-onedark-pro-darker
+```
+
+需要回滚时停用本主题，再启用原外观插件；有残留时完整重启。安装来源变更作用于整个 profile。

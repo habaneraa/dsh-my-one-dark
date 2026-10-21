@@ -47,7 +47,10 @@ export async function verify() {
     if (!/_card\{[^}]*background:var\(--dsw-specific-input-major\)/.test(conversation) || !conversation.includes('"data-composer-card": true')) throw new Error('Composer input surface could not be verified');
     if (!/"header", \{\s*className: clsx\(ConversationRoot_module_css_default.header,[\s\S]*?"data-conversation-header-leading": ""/.test(conversation)) throw new Error('Conversation header hook could not be verified');
     if (!right.includes('"data-sidebar-right-panel"') || !layout.includes('"data-rightbar-col"')) throw new Error('Right sidebar region hook is missing');
-    report.regionSurfaceCheck = 'Windows titlebar/sidebar-fill, composer/input-major, conversation header and right-panel hook passed';
+    // Closed dock content is hidden/translated, but its absolute wrapper retains width.
+    // A wrapper background would therefore remain visible over the conversation.
+    if (!/_panel\{[^}]*pointer-events:none[^}]*position:absolute/.test(right) || !right.includes('"data-sidebar-right-open": expanded || void 0')) throw new Error('Right panel retained-wrapper lifecycle changed; review surface scoping');
+    report.regionSurfaceCheck = 'Windows titlebar/sidebar-fill, composer/input-major, conversation header, right-panel hook and retained-wrapper lifecycle passed';
     const assets = (await listAsarEntries(archive)).filter(path => path.startsWith(base + 'dsh-web-frontend/dist/assets/vendor-') && path.endsWith('.js'));
     let generator;
     for (const path of assets) {

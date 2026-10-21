@@ -52,7 +52,7 @@ test('every color literal is present in the design references; no invented palet
 });
 
 test('all source Markdown and syntax colors are preserved by role', () => {
-  const expected = { selection:'#67769660', selectedThread:'#2c313a', selectedThreadText:'#d7dae0', heading:'#e06c75', quote:'#5c6370', strong:'#d19a66', emphasis:'#c678dd', inlineCode:'#98c379', codeBackground:'#2c313c', codeBorder:'#3e4452', codeForeground:'#abb2bf', comment:'#7f848e', keyword:'#c678dd', string:'#98c379', number:'#d19a66', literal:'#d19a66', function:'#61afef', builtIn:'#56b6c2', class:'#e5c07b', type:'#e5c07b', property:'#e06c75', attribute:'#d19a66', languageVariable:'#e5c07b', variable:'#e06c75', mention:'#61afef', link:'#c678dd', marker:'#e5c07b' };
+  const expected = { selection:'#67769660', selectedThread:'#2c313a', selectedThreadText:'#d7dae0', heading:'#e06c75', quote:'#5c6370', strong:'#d19a66', emphasis:'#c678dd', inlineCode:'#98c379', codeBackground:'#2c313c', codeBorder:'#3e4452', codeForeground:'#abb2bf', comment:'#7f848e', keyword:'#c678dd', string:'#98c379', number:'#d19a66', literal:'#d19a66', function:'#61afef', builtIn:'#56b6c2', class:'#e5c07b', type:'#e5c07b', property:'#e06c75', attribute:'#d19a66', languageVariable:'#e5c07b', variable:'#e06c75', mention:'#61afef', link:'#61afef', marker:'#e5c07b' };
   for (const [key, value] of Object.entries(expected)) assert.equal(PALETTE[key], value, key);
 });
 
@@ -77,10 +77,33 @@ test('surface hierarchy follows upstream workbench roles without flattening cont
 
 test('region backgrounds use verified hooks, scoped to dark mode without hashed classes', () => {
   assert.ok(THEME_CSS.includes('body[data-ds-dark-theme] header:has(> [data-conversation-header-leading]) { background-color: var(--odpd-chrome); }'));
-  assert.ok(THEME_CSS.includes('body[data-ds-dark-theme] [data-sidebar-right-panel] { --dsw-alias-bg-base: var(--odpd-chrome); background-color: var(--odpd-chrome); }'));
+  assert.ok(THEME_CSS.includes('body[data-ds-dark-theme] [data-sidebar-right-panel] { --dsw-alias-bg-base: var(--odpd-chrome); }'));
   assert.ok(THEME_CSS.includes('body[data-ds-dark-theme] [data-rightbar-col] { background-color: var(--odpd-chrome); }'));
   assert.ok(!/BynINW|Dc7zOa|RlGAzG/.test(THEME_CSS), 'must not depend on build hashes');
   assert.ok(!/body\[data-ds-dark-theme\] header \{/.test(THEME_CSS), 'must not recolor arbitrary tool/Markdown headers');
+});
+
+test('retained right panel wrapper never paints over chat in closed, open, or floating states', () => {
+  const rules = [...THEME_CSS.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
+  const panelRules = rules.filter(([, selector]) => selector.includes('[data-sidebar-right-panel]'));
+  assert.equal(panelRules.length, 1, 'no state-dependent wrapper paint that would snap during transitions');
+  for (const [, , declarations] of panelRules) {
+    const properties = declarations.split(';').map(value => value.trim()).filter(Boolean).map(value => value.split(':')[0].trim());
+    assert.deepEqual(properties, ['--dsw-alias-bg-base'], 'retained absolute wrapper must remain transparent and preserve native visibility/geometry');
+  }
+  for (const [, selector, declarations] of rules.filter(([, selector]) => /data-sidebar-right|data-rightbar-col|data-dockkit/.test(selector))) {
+    assert.ok(!/(?:^|;)\s*(?:display|visibility|opacity|transform|translate|pointer-events|position|inset|width|height|overflow|z-index)\s*:/.test(declarations), selector + ' must not change the native panel lifecycle');
+  }
+});
+
+test('links use the Codex accent, not the ChatGPT-only purple rule', async () => {
+  const reference = JSON.parse((await text('reference/OneDark-Pro-Darker.codex-theme-v1')).trim().slice('codex-theme-v1:'.length));
+  assert.equal(reference.theme.accent, '#61afef');
+  assert.equal(PALETTE.link, reference.theme.accent);
+  assert.equal(NATIVE_TOKENS['--dsw-alias-link'], '#61afef');
+  assert.equal(NATIVE_TOKENS['--shiki-token-link'], '#61afef');
+  assert.ok(THEME_CSS.includes('a[href] { color: var(--odpd-link) !important; }'));
+  assert.equal(PALETTE.keyword, '#c678dd', 'purple remains a syntax/skill role, not the link color');
 });
 
 test('generator-only diff variables use exact source addition/removal semantics', () => {
@@ -218,6 +241,19 @@ test('Host imports with no npm dependencies and does not persist preferences', a
 });
 
 test('generated artifacts match their sources', async () => { await build({ check: true }); });
+
+test('README stays within 50 lines and links to packaged documentation', async () => {
+  const readme = await text('README.md');
+  const lines = readme.replace(/\r\n/g, '\n').replace(/\n$/, '').split('\n').length;
+  assert.ok(lines <= 50, `README has ${lines} lines; move detailed guidance into docs/`);
+  const pkg = JSON.parse(await text('package.json'));
+  for (const name of ['installation', 'development', 'design-mapping', 'qa']) {
+    const path = `docs/${name}.md`;
+    assert.ok(readme.includes(`./${path}`), path + ' missing from README navigation');
+    assert.ok(pkg.files.includes(path), path + ' missing from package');
+    assert.ok((await text(path)).startsWith('# '), path + ' lacks a heading');
+  }
+});
 
 test('manifest and icon exports carry complete localized display resources', async () => {
   const pkg = JSON.parse(await text('package.json'));

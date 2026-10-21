@@ -15,7 +15,8 @@ export const PALETTE = Object.freeze({
   string: '#98c379', number: '#d19a66', literal: '#d19a66',
   function: '#61afef', builtIn: '#56b6c2', class: '#e5c07b', type: '#e5c07b',
   property: '#e06c75', attribute: '#d19a66', languageVariable: '#e5c07b', variable: '#e06c75',
-  mention: '#61afef', link: '#c678dd', marker: '#e5c07b',
+  // Codex defines links through its accent; theme.js's purple a[href] rule targets ChatGPT web, not Codex.
+  mention: '#61afef', link: '#61afef', marker: '#e5c07b',
 });
 
 /** Native mappings: recessed chrome/widgets and inputs follow upstream workbench roles. */

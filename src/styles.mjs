@@ -13,10 +13,12 @@ export const THEME_CSS = [
   // Windows frame/titlebar already consume sidebar-fill; no hashed titlebar selector needed.
   // This direct-child hook identifies the resident conversation header, not tool/card headers.
   rule(`${DARK} header:has(> [data-conversation-header-leading])`, 'background-color: var(--odpd-chrome);'),
-  // Right dock panes and browser roots consume bg-base: rebind only inside the auxiliary panel.
+  // The absolute panel stays mounted at full width when collapsed; only its dock children
+  // slide/hide. NEVER paint this wrapper (even when open: that would break the slide animation).
+  // Rebind the token only: actual dock/browser surfaces own their visibility and background.
   // Dedicated document-preview surfaces keep their separate alias; iframe content is independent.
   rule(`${DARK} [data-rightbar-col]`, 'background-color: var(--odpd-chrome);'),
-  rule(`${DARK} [data-sidebar-right-panel]`, '--dsw-alias-bg-base: var(--odpd-chrome); background-color: var(--odpd-chrome);'),
+  rule(`${DARK} [data-sidebar-right-panel]`, '--dsw-alias-bg-base: var(--odpd-chrome);'),
   rule(`${DARK} [data-row-key^="session:"][aria-selected="true"]`, 'background-color: var(--odpd-selected-thread) !important;'),
   rule(`${DARK} [data-row-key^="session:"][aria-selected="true"] > [class*="_title"]`, 'color: var(--odpd-selected-thread-text) !important;'),
   rule(`${DARK} [role="treeitem"][aria-selected="true"][class*="_searchResultRow"]`, 'background-color: var(--odpd-selected-thread) !important;'),
