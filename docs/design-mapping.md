@@ -55,6 +55,8 @@
 
 2026-10-21 按用户要求补充原版 One Dark Pro Darker 的表面语义：正文保持 #23272e，导航/窗口 chrome/菜单使用 #1e2227，composer 使用 #1d1f23，消息气泡使用 #2c313c。原版 titleBar 本身仍是 #23272e；这里有意将 DSH 窗口栏与 tabsBackground/侧栏统一，形成比正文稍深的框架，不宣称是 VS Code 的逐区域原样复制。菜单用实色替代宿主半透明中性灰，避免透底产生偏色。layer-2/3 仍取 #2c313a，保留浮起卡片、对话框和选中态与内凹框架的区别；边框、弱文字以及 Markdown/语法高亮保持原设计。布局、模糊、终端 ANSI、圆角、动效保留宿主逻辑。
 
+设置弹窗单独修正：宿主面板以 `--dsw-alias-bg-layer-2` 自绘，而导航选中项使用 `--dsw-specific-sidebar-nav-item-active`；本项目原先把两者都映射为 `#2c313a`，导致选中/聚焦框背景与整块面板重复，只剩描边可见。按上游 `editorWidget.background` / `sideBar.background`，面板取 `#1e2227`；导航选中项保留 `list.activeSelectionBackground` `#2c313a`。规则限定在稳定属性 `[data-shortcut-modal="settings"]`，不改全局 layer-2，也不依赖哈希类名；宿主依据为 `dsh-client-ui-settings-general` 中的面板 `background:var(--dsw-alias-bg-layer-2)` 与 `.active{background:var(--dsw-specific-sidebar-nav-item-active)}`。
+
 ## 区域背景的结构证据
 
 - Windows 窗口框架与顶部伪元素直接使用 `--dsw-specific-sidebar-fill`，见[布局实现:73](../reference/dsh-0.2.1-rc.2/research-sources/dsh/node_modules/@deepseek-ai/dsh-client-ui-layout/lib/client.js#L73)。无须覆盖窗口几何或生成类名。

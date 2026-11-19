@@ -16,7 +16,7 @@ export async function verify() {
     sourceColors: Object.keys(PALETTE).length, nativeTokens: Object.keys(NATIVE_TOKENS).length,
     highlighterExtensions: Object.keys(HIGHLIGHTER_EXTENSIONS).length,
     fontAndPreferenceWrites: false,
-    nativeTokenCheck: 'not-run', highlighterExtensionCheck: 'not-run', selectorCheck: 'not-run', regionSurfaceCheck: 'not-run',
+    nativeTokenCheck: 'not-run', highlighterExtensionCheck: 'not-run', selectorCheck: 'not-run', regionSurfaceCheck: 'not-run', settingsSurfaceCheck: 'not-run',
     browserVerification: 'not-performed', profileInstallation: 'not-performed', referenceSha256: {},
   };
   for (const name of ['OneDark-Pro-Darker.codex-theme-v1', 'theme.js', 'one-dark-pro-darker-surfaces.json']) {
@@ -51,6 +51,11 @@ export async function verify() {
     // A wrapper background would therefore remain visible over the conversation.
     if (!/_panel\{[^}]*pointer-events:none[^}]*position:absolute/.test(right) || !right.includes('"data-sidebar-right-open": expanded || void 0')) throw new Error('Right panel retained-wrapper lifecycle changed; review surface scoping');
     report.regionSurfaceCheck = 'Windows titlebar/sidebar-fill, composer/input-major, conversation header, right-panel hook and retained-wrapper lifecycle passed';
+    const settings = await readAsarEntry(archive, base + 'dsh-client-ui-settings-general/lib/client.js');
+    if (!settings.includes('"data-shortcut-modal": "settings"')) throw new Error('Settings modal hook changed; review the panel surface rule');
+    if (!settings.includes('background:var(--dsw-specific-sidebar-nav-item-active)')) throw new Error('Settings nav selection no longer consumes the sidebar nav token');
+    if (!settings.includes('background:var(--dsw-alias-bg-layer-2)')) throw new Error('Settings panel no longer consumes the layer-2 surface');
+    report.settingsSurfaceCheck = 'settings panel/layer-2 and nav selection token remain distinct; data-shortcut-modal hook present';
     const assets = (await listAsarEntries(archive)).filter(path => path.startsWith(base + 'dsh-web-frontend/dist/assets/vendor-') && path.endsWith('.js'));
     let generator;
     for (const path of assets) {

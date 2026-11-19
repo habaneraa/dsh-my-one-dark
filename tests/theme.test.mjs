@@ -61,6 +61,7 @@ test('surface hierarchy follows upstream workbench roles without flattening cont
   assert.equal(PALETTE.surface, colors['editor.background']);
   assert.equal(PALETTE.chrome, colors['sideBar.background']);
   assert.equal(PALETTE.chrome, colors['editorGroupHeader.tabsBackground']);
+  assert.equal(PALETTE.chrome, colors['editorWidget.background']);
   assert.equal(PALETTE.input, colors['input.background']);
   assert.equal(PALETTE.input, colors['agentsChatInput.background']);
   assert.equal(PALETTE.bubble, colors['chat.requestBackground']);
@@ -81,6 +82,12 @@ test('region backgrounds use verified hooks, scoped to dark mode without hashed 
   assert.ok(THEME_CSS.includes('body[data-ds-dark-theme] [data-rightbar-col] { background-color: var(--odpd-chrome); }'));
   assert.ok(!/BynINW|Dc7zOa|RlGAzG/.test(THEME_CSS), 'must not depend on build hashes');
   assert.ok(!/body\[data-ds-dark-theme\] header \{/.test(THEME_CSS), 'must not recolor arbitrary tool/Markdown headers');
+});
+
+test('settings modal surface stays distinct from the selected nav row', () => {
+  assert.ok(THEME_CSS.includes('body[data-ds-dark-theme] [data-shortcut-modal="settings"] { background-color: var(--odpd-chrome); }'));
+  assert.equal(NATIVE_TOKENS['--dsw-specific-sidebar-nav-item-active'], PALETTE.selectedThread);
+  assert.notEqual(PALETTE.chrome, PALETTE.selectedThread, 'panel fill must not repeat the selected row fill');
 });
 
 test('retained right panel wrapper never paints over chat in closed, open, or floating states', () => {

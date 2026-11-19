@@ -19,6 +19,10 @@ export const THEME_CSS = [
   // Dedicated document-preview surfaces keep their separate alias; iframe content is independent.
   rule(`${DARK} [data-rightbar-col]`, 'background-color: var(--odpd-chrome);'),
   rule(`${DARK} [data-sidebar-right-panel]`, '--dsw-alias-bg-base: var(--odpd-chrome);'),
+  // The settings modal fills its own panel from layer-2. Upstream gives widgets/sidebars
+  // #1e2227, while list selection is #2c313a; without this split the selected nav row and
+  // the panel share one fill and the focus box reads as a repeated background.
+  rule(`${DARK} [data-shortcut-modal="settings"]`, 'background-color: var(--odpd-chrome);'),
   rule(`${DARK} [data-row-key^="session:"][aria-selected="true"]`, 'background-color: var(--odpd-selected-thread) !important;'),
   rule(`${DARK} [data-row-key^="session:"][aria-selected="true"] > [class*="_title"]`, 'color: var(--odpd-selected-thread-text) !important;'),
   rule(`${DARK} [role="treeitem"][aria-selected="true"][class*="_searchResultRow"]`, 'background-color: var(--odpd-selected-thread) !important;'),
