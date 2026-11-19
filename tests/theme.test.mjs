@@ -88,6 +88,8 @@ test('settings modal surface stays distinct from the selected nav row', () => {
   assert.ok(THEME_CSS.includes('body[data-ds-dark-theme] [data-shortcut-modal="settings"] { background-color: var(--odpd-chrome); }'));
   assert.equal(NATIVE_TOKENS['--dsw-specific-sidebar-nav-item-active'], PALETTE.selectedThread);
   assert.notEqual(PALETTE.chrome, PALETTE.selectedThread, 'panel fill must not repeat the selected row fill');
+  assert.ok(!('--dsw-specific-sidebar-nav-item-hover' in TOKEN_PAIRS), 'removed host token');
+  assert.ok(!('--dsw-alias-interactive-bg-hover' in TOKEN_PAIRS), 'leave shared hover styling to the host');
 });
 
 test('retained right panel wrapper never paints over chat in closed, open, or floating states', () => {
@@ -231,13 +233,28 @@ test('stylesheet ownership touches only its own style resource', () => {
   stop(); assert.equal(node.removed,true);
 });
 
-test('factory registration has no eagerly applied browser side effects', async () => {
+test('generated Client mounts lazily and releases its own dark layer and stylesheet', async () => {
   let loaded;
-  const context = vm.createContext({ window: { __ModuleLoader__: { load(value) { loaded = value; } } } });
+  const context = vm.createContext({ queueMicrotask, window: { __ModuleLoader__: { load(value) { loaded = value; } } } });
   vm.runInContext(await text('client.js'), context);
   assert.equal(loaded.id, PACKAGE_ID);
-  const plugin = loaded.factory();
-  assert.deepEqual(Array.from(plugin.inject), ['theme']); assert.equal(typeof plugin.apply, 'function');
+  const plugin = loaded.factory(); // No document available before apply.
+  assert.deepEqual(Array.from(plugin.inject), ['theme']);
+
+  const styles = new Set();
+  const node = { setAttribute(name, value) { this[name] = value; }, remove() { styles.delete(this); } };
+  context.document = { createElement: () => node, head: { appendChild: style => styles.add(style) } };
+  const ctx = harness();
+  const disposers = [];
+  ctx.effect = effect => disposers.push(effect());
+  plugin.apply(ctx);
+  assert.deepEqual([...styles], [node]);
+  assert.equal(node.textContent, THEME_CSS);
+  assert.equal(ctx.snapshot().active.tokens['--dsw-alias-bg-base'], PALETTE.surface);
+  for (const dispose of disposers.reverse()) dispose();
+  assert.equal(ctx.layers.size, 0);
+  assert.equal(ctx.listeners.size, 0);
+  assert.equal(styles.size, 0);
 });
 
 test('Host imports with no npm dependencies and does not persist preferences', async () => {

@@ -7,12 +7,21 @@ import { THEME_CSS } from '../src/styles.mjs';
 import { readAsarEntry, listAsarEntries } from './asar.mjs';
 import { build, root } from './build.mjs';
 
-export async function verify() {
+export function parseArchiveArg(args) {
+  if (!args.length) return undefined;
+  if (args.length !== 2 || args[0] !== '--dsh-asar' || !args[1] || args[1].startsWith('--')) {
+    throw new Error('Expected --dsh-asar <path to app.asar>');
+  }
+  return args[1];
+}
+
+export async function verify({ archive } = {}) {
   await build({ check: true });
   const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
   const report = {
     package: pkg.name, version: pkg.version,
-    validation: 'offline source/manifest/token validation; not a live or pixel-level test',
+    validation: archive ? 'source and packaged DSH contract checks; not a live or visual test' : 'source-only checks; no DSH host inspected',
+    targetDshVersion: pkg.engines.dsh,
     sourceColors: Object.keys(PALETTE).length, nativeTokens: Object.keys(NATIVE_TOKENS).length,
     highlighterExtensions: Object.keys(HIGHLIGHTER_EXTENSIONS).length,
     fontAndPreferenceWrites: false,
@@ -27,56 +36,68 @@ export async function verify() {
   for (const [role, value] of Object.entries(PALETTE)) if (!referenceColors.has(value)) throw new Error('Unattributed palette color: ' + role);
   const used = [...THEME_CSS.matchAll(/var\((--odpd-[\w-]+)\)/g)].map(m => m[1]);
   for (const name of used) if (!Object.keys(PALETTE).some(role => '--odpd-' + role.replace(/[A-Z]/g, c => '-' + c.toLowerCase()) === name)) throw new Error('Undefined custom variable: ' + name);
-  const flag = process.argv.indexOf('--dsh-asar');
-  const archive = flag >= 0 ? process.argv[flag + 1] : process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, 'Programs', 'DeepSeek Harness', 'resources', 'app.asar') : undefined;
-  if (archive && await stat(archive).then(s => s.isFile()).catch(() => false)) {
+  if (archive) {
+    if (!await stat(archive).then(s => s.isFile(), () => false)) throw new Error('Expected an existing DSH ASAR file: ' + archive);
+    const host = JSON.parse(await readAsarEntry(archive, 'dsh/package.json'));
+    if (host.name !== '@deepseek-ai/dsh-desktop-runtime' || host.version !== pkg.engines.dsh) {
+      throw new Error(`Expected DSH ${pkg.engines.dsh}; found ${host.name} ${host.version}`);
+    }
     const base = 'dsh/node_modules/@deepseek-ai/';
-    const theme = await readAsarEntry(archive, base + 'dsh-client-ui-theme/lib/client.js');
+    const client = name => readAsarEntry(archive, base + `dsh-client-ui-${name}/lib/client.js`);
+    const theme = await client('theme');
+    for (const marker of ['data-ds-dark-theme', 'getTheme()', 'overrideTokens(', 'theme/change']) {
+      if (!theme.includes(marker)) throw new Error('Missing theme runtime marker: ' + marker);
+    }
     const declared = new Set([...theme.matchAll(/(--[a-zA-Z0-9_-]+)\s*:/g)].map(m => m[1]));
     const missing = Object.keys(NATIVE_TOKENS).filter(name => !declared.has(name));
     if (missing.length) throw new Error('Native token not declared by installed DSH: ' + missing.join(', '));
-    const version = JSON.parse(await readAsarEntry(archive, base + 'dsh-client-ui-theme/package.json')).version;
-    const workspace = await readAsarEntry(archive, base + 'dsh-client-ui-workspace/lib/client.js');
-    const skill = await readAsarEntry(archive, base + 'dsh-client-ui-skill/lib/client.js');
+    const workspace = await client('workspace');
+    const skill = await client('skill');
     for (const marker of ['data-row-key', 'aria-selected', 'searchResultRow', 'searchResultTitle']) if (!workspace.includes(marker)) throw new Error('Missing workspace selector marker: ' + marker);
     for (const marker of ['data-tool', 'skill']) if (!skill.includes(marker)) throw new Error('Missing skill marker: ' + marker);
-    const layout = await readAsarEntry(archive, base + 'dsh-client-ui-layout/lib/client.js');
-    const conversation = await readAsarEntry(archive, base + 'dsh-client-ui-conversation/lib/client.js');
-    const right = await readAsarEntry(archive, base + 'dsh-client-ui-sidebar-right/lib/client.js');
-    if (!/\[data-windows-titlebar\] \.\w+_frame:before\{[^}]*background:var\(--dsw-specific-sidebar-fill\)/.test(layout)) throw new Error('Windows frame/titlebar no longer consumes sidebar-fill');
-    if (!/_card\{[^}]*background:var\(--dsw-specific-input-major\)/.test(conversation) || !conversation.includes('"data-composer-card": true')) throw new Error('Composer input surface could not be verified');
-    if (!/"header", \{\s*className: clsx\(ConversationRoot_module_css_default.header,[\s\S]*?"data-conversation-header-leading": ""/.test(conversation)) throw new Error('Conversation header hook could not be verified');
-    if (!right.includes('"data-sidebar-right-panel"') || !layout.includes('"data-rightbar-col"')) throw new Error('Right sidebar region hook is missing');
+    const layout = await client('layout');
+    const conversation = await client('conversation');
+    const right = await client('sidebar-right');
+    if (!/\[data-windows-titlebar\] \.[\w-]+_frame:before\{[^}]*background:var\(--dsw-specific-sidebar-fill\)/.test(layout)) throw new Error('Windows frame/titlebar no longer consumes sidebar-fill');
+    if (!/_card\{[^}]*background:var\(--dsw-specific-input-major\)/.test(conversation) || !/"data-composer-card":\s*true\b/.test(conversation)) throw new Error('Composer input surface could not be verified');
+    if (!/`header`,\s*\{className:\s*clsx\(ConversationRoot_module_css_default\.header,[^{}]*children:\s*\[[^{}]*`div`,\s*\{[^{}]*"data-conversation-header-leading":/.test(conversation)) throw new Error('Conversation header direct-child hook could not be verified');
+    if (!/"data-sidebar-right-panel":/.test(right) || !/"data-rightbar-col":\s*true\b/.test(layout)) throw new Error('Right sidebar region hook is missing');
     // Closed dock content is hidden/translated, but its absolute wrapper retains width.
     // A wrapper background would therefore remain visible over the conversation.
-    if (!/_panel\{[^}]*pointer-events:none[^}]*position:absolute/.test(right) || !right.includes('"data-sidebar-right-open": expanded || void 0')) throw new Error('Right panel retained-wrapper lifecycle changed; review surface scoping');
-    report.regionSurfaceCheck = 'Windows titlebar/sidebar-fill, composer/input-major, conversation header, right-panel hook and retained-wrapper lifecycle passed';
-    const settings = await readAsarEntry(archive, base + 'dsh-client-ui-settings-general/lib/client.js');
-    if (!settings.includes('"data-shortcut-modal": "settings"')) throw new Error('Settings modal hook changed; review the panel surface rule');
-    if (!settings.includes('background:var(--dsw-specific-sidebar-nav-item-active)')) throw new Error('Settings nav selection no longer consumes the sidebar nav token');
-    if (!settings.includes('background:var(--dsw-alias-bg-layer-2)')) throw new Error('Settings panel no longer consumes the layer-2 surface');
-    report.settingsSurfaceCheck = 'settings panel/layer-2 and nav selection token remain distinct; data-shortcut-modal hook present';
-    const assets = (await listAsarEntries(archive)).filter(path => path.startsWith(base + 'dsh-web-frontend/dist/assets/vendor-') && path.endsWith('.js'));
+    if (!/_panel\{[^}]*pointer-events:none[^}]*position:absolute/.test(right) || !/"data-sidebar-right-open":\s*expanded\s*\|\|\s*void 0/.test(right)) throw new Error('Right panel retained-wrapper lifecycle changed; review surface scoping');
+    report.regionSurfaceCheck = 'Windows frame, composer card, conversation header and retained right dock passed';
+    const settings = await client('settings-general');
+    if (!/"data-shortcut-modal":\s*`settings`/.test(settings)) throw new Error('Settings modal hook changed; review the panel surface rule');
+    if (!/_navCell\.[\w-]+_active\{[^}]*background:var\(--dsw-specific-sidebar-nav-item-active\)/.test(settings)) throw new Error('Settings selection token could not be verified');
+    if (!/_navCell:hover\{[^}]*background-color:var\(--dsw-alias-interactive-bg-hover\)/.test(settings)) throw new Error('Settings hover token could not be verified');
+    if (!/_panel\{[^}]*background:var\(--dsw-alias-bg-layer-2\)/.test(settings)) throw new Error('Settings panel no longer consumes the layer-2 surface');
+    report.settingsSurfaceCheck = 'settings panel hook, layer-2 fill, selected navigation and host hover passed';
+    const assets = (await listAsarEntries(archive)).filter(path => path.startsWith(base + 'dsh-web-frontend/dist/assets/') && path.endsWith('.js'));
+    const entry = assets.find(path => /\/index-[^/]+\.js$/.test(path));
+    if (!entry) throw new Error('Missing DSH Web renderer entry');
+    const renderer = await readAsarEntry(archive, entry);
+    for (const marker of ['_markdown_', '_fileMention_', 'md-code-block', 'data-code-block-banner', 'data-code-block-content', 'data-ref-chip']) {
+      if (!renderer.includes(marker)) throw new Error('Missing DSH renderer marker: ' + marker);
+    }
     let generator;
-    for (const path of assets) {
+    for (const path of assets.filter(path => /\/vendor-[^/]+\.js$/.test(path))) {
       const source = await readAsarEntry(archive, path);
       if (source.includes('markup.inserted') && source.includes('markup.deleted') && Object.keys(HIGHLIGHTER_EXTENSIONS).every(name => source.includes(name.slice('--shiki-'.length)))) {
         generator = path; break;
       }
     }
     if (!generator) throw new Error('Installed highlighter does not prove support for diff extension variables');
-    report.dshVersion = version;
+    report.dshVersion = host.version;
     report.nativeTokenCheck = 'passed';
     report.highlighterExtensionCheck = 'passed';
     report.highlighterConsumerEvidence = generator;
-    report.selectorCheck = 'workspace and skill markers passed; Markdown manually traced in installed renderer';
-  } else {
-    if (flag >= 0) throw new Error('Supplied --dsh-asar does not exist');
-    report.hostCheckNote = 'No installed Windows ASAR found; use --dsh-asar <path> for host token validation.';
+    report.selectorCheck = 'workspace, skill, Markdown, code block and reference chip markers passed';
   }
   await mkdir(resolve(root, 'dist'), { recursive: true });
   await writeFile(resolve(root, 'dist/verification.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report, null, 2));
   return report;
 }
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await verify();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await verify({ archive: parseArchiveArg(process.argv.slice(2)) });
+}

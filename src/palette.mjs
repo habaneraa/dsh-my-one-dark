@@ -33,7 +33,7 @@ export const NATIVE_TOKENS = Object.freeze({
   '--dsw-menu-surface-fill': PALETTE.chrome,
   '--dsw-alias-menu-group-header-fill': PALETTE.chrome,
   '--dsw-alias-tooltip-bg': PALETTE.chrome,
-  '--dsw-specific-sidebar-nav-item-hover': PALETTE.selectedThread,
+  // Settings hover uses the host-wide interactive alias; preserve it for unselected rows.
   '--dsw-specific-sidebar-nav-item-active': PALETTE.selectedThread,
   '--dsw-specific-sidebar-nav-item-active-accent': PALETTE.selectedThread,
   '--dsw-alias-label-primary': PALETTE.ink,

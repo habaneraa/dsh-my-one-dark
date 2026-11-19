@@ -1,5 +1,5 @@
-// DSH 0.2.1-rc.2 selectors, checked against the installed workspace/Markdown renderers.
-// CSS-module semantic prefixes are the only fallback where DSH publishes no data hook.
+// DSH Desktop 0.2.2-rc.5. Use data hooks where possible, and CSS-module
+// semantic class fragments only where the host provides no data hook.
 export const MARKDOWN = 'div:is([class^="_markdown_"], [class*=" _markdown_"])';
 const DARK = 'body[data-ds-dark-theme]';
 const md = DARK + ' ' + MARKDOWN;

@@ -54,10 +54,6 @@ window.__ModuleLoader__.load({
     "light": "#1e2227",
     "dark": "#1e2227"
   },
-  "--dsw-specific-sidebar-nav-item-hover": {
-    "light": "#2c313a",
-    "dark": "#2c313a"
-  },
   "--dsw-specific-sidebar-nav-item-active": {
     "light": "#2c313a",
     "dark": "#2c313a"

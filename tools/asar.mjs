@@ -4,10 +4,18 @@ async function openArchive(archive) {
   const file = await open(archive, 'r');
   try {
     const header = Buffer.alloc(16);
-    await file.read(header, 0, 16, 0);
-    const json = Buffer.alloc(header.readUInt32LE(12));
-    await file.read(json, 0, json.length, 16);
-    return { file, index: JSON.parse(json.toString()), dataOffset: 8 + header.readUInt32LE(4) };
+    const { bytesRead } = await file.read(header, 0, header.length, 0);
+    const dataOffset = 8 + header.readUInt32LE(4);
+    const jsonLength = header.readUInt32LE(12);
+    if (bytesRead !== header.length || header.readUInt32LE(0) !== 4 ||
+        dataOffset > (await file.stat()).size || jsonLength === 0 || jsonLength > dataOffset - header.length) {
+      throw new Error('Invalid ASAR header: ' + archive);
+    }
+    const json = Buffer.alloc(jsonLength);
+    if ((await file.read(json, 0, json.length, header.length)).bytesRead !== json.length) {
+      throw new Error('Truncated ASAR index: ' + archive);
+    }
+    return { file, index: JSON.parse(json.toString()), dataOffset };
   } catch (error) { await file.close(); throw error; }
 }
 export async function readAsarEntry(archive, name) {

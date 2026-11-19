@@ -22,7 +22,7 @@
     "tests/theme.test.mjs",
     "reference/OneDark-Pro-Darker.codex-theme-v1", "reference/theme.js", "reference/one-dark-pro-darker-surfaces.json"
   ],
-  "engines": { "dsh": ">=0.2.1-rc.2 <0.3.0" },
+  "engines": { "dsh": "0.2.2-rc.5" },
   "scripts": {
     "build": "node tools/build.mjs",
     "test": "node tests/theme.test.mjs",
