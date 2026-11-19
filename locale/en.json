@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "One Dark Pro Darker · Source Design",
-    "description": "Adapts the supplied Codex theme and theme.js colors to DSH dark appearance, Markdown and syntax highlighting. Preserves DSH typography and layout. Disable other appearance plugins first."
+    "title": "One Dark Pro Darker",
+    "description": "One Dark Pro Darker port for DSH, with layered surfaces, Markdown colors, and syntax highlighting. Only active in dark mode."
   }
 }

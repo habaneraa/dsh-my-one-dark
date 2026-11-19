@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "One Dark Pro Darker · 原设计移植",
-    "description": "按提供的 Codex 主题和 theme.js 原始色值移植深色外观、Markdown 与语法高亮；保留 DSH 字体和布局。启用前请关闭其他外观插件。"
+    "title": "One Dark Pro Darker",
+    "description": "面向 DSH 的 One Dark Pro Darker 移植版，包含分层界面配色、Markdown 和语法高亮。仅在深色模式生效。"
   }
 }

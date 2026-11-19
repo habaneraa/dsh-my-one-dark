@@ -2,11 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-import { PACKAGE_ID, PALETTE, SOURCE, NATIVE_TOKENS, TOKEN_PAIRS } from '../src/palette.mjs';
+import { PACKAGE_ID, PALETTE, NATIVE_TOKENS, TOKEN_PAIRS } from '../src/palette.mjs';
 import { THEME_CSS } from '../src/styles.mjs';
 import { installColorLayer, installStyles } from '../src/runtime.mjs';
 import { build } from '../tools/build.mjs';
 const text = name => readFile(new URL('../' + name, import.meta.url), 'utf8');
+const upstream = async () => JSON.parse(await text('reference/one-dark-pro-darker.json'));
 
 function harness(scheme = 'dark') {
   const listeners = new Set();
@@ -33,31 +34,43 @@ function harness(scheme = 'dark') {
   };
 }
 
-test('Codex reference fields and palette match exact source values', async () => {
-  const reference = JSON.parse((await text('reference/OneDark-Pro-Darker.codex-theme-v1')).trim().slice('codex-theme-v1:'.length));
-  assert.equal(reference.variant, SOURCE.variant);
-  assert.equal(reference.codeThemeId, SOURCE.codeThemeId);
-  for (const key of ['contrast', 'opaqueWindows', 'fonts']) assert.deepEqual(reference.theme[key], SOURCE[key]);
-  for (const key of ['surface', 'accent', 'ink']) assert.equal(PALETTE[key], reference.theme[key]);
-  for (const [key, color] of Object.entries(reference.theme.semanticColors)) assert.equal(PALETTE[key], color);
+test('selection, text and code surfaces follow pinned One Dark Pro workbench colors', async () => {
+  const { source, colors } = await upstream();
+  assert.match(source, /^https:\/\/github\.com\/Binaryify\/OneDark-Pro\/blob\/[0-9a-f]{40}\/themes\/OneDark-Pro-darker\.json$/);
+  assert.equal(PALETTE.ink, colors['editor.foreground']);
+  assert.equal(PALETTE.accent, colors['agentsChatInput.focusBorder']);
+  assert.equal(PALETTE.selection, colors['editor.selectionBackground']);
+  assert.equal(PALETTE.selectedThread, colors['list.activeSelectionBackground']);
+  assert.equal(PALETTE.selectedThreadText, colors['list.activeSelectionForeground']);
+  assert.equal(PALETTE.codeBackground, colors['editor.lineHighlightBackground']);
+  assert.equal(PALETTE.codeForeground, colors['editor.foreground']);
+  assert.equal(PALETTE.codeBorder, colors['panel.border']);
 });
 
-test('every color literal is present in the design references; no invented palette', async () => {
-  const sources = await text('reference/OneDark-Pro-Darker.codex-theme-v1') + await text('reference/theme.js') + await text('reference/one-dark-pro-darker-surfaces.json');
-  const colors = new Set(sources.match(/#[\da-f]{6}(?:[\da-f]{2})?\b/gi).map(c => c.toLowerCase()));
+test('every color literal is present in the upstream design reference', async () => {
+  const reference = await upstream();
+  const colors = new Set([...Object.values(reference.colors), ...Object.values(reference.scopes)]);
   for (const [key, value] of Object.entries(PALETTE)) assert.ok(colors.has(value), key + ' lacks source provenance');
   for (const value of Object.values(NATIVE_TOKENS)) {
     for (const color of value.match(/#[\da-f]{6}(?:[\da-f]{2})?\b/gi) ?? []) assert.ok(colors.has(color.toLowerCase()), value + ' lacks provenance');
   }
 });
 
-test('all source Markdown and syntax colors are preserved by role', () => {
-  const expected = { selection:'#67769660', selectedThread:'#2c313a', selectedThreadText:'#d7dae0', heading:'#e06c75', quote:'#5c6370', strong:'#d19a66', emphasis:'#c678dd', inlineCode:'#98c379', codeBackground:'#2c313c', codeBorder:'#3e4452', codeForeground:'#abb2bf', comment:'#7f848e', keyword:'#c678dd', string:'#98c379', number:'#d19a66', literal:'#d19a66', function:'#61afef', builtIn:'#56b6c2', class:'#e5c07b', type:'#e5c07b', property:'#e06c75', attribute:'#d19a66', languageVariable:'#e5c07b', variable:'#e06c75', mention:'#61afef', link:'#61afef', marker:'#e5c07b' };
-  for (const [key, value] of Object.entries(expected)) assert.equal(PALETTE[key], value, key);
+test('Markdown and syntax colors follow upstream TextMate scopes', async () => {
+  const { scopes } = await upstream();
+  const roles = {
+    heading: 'markup.heading', quote: 'markup.quote.markdown', strong: 'markup.bold',
+    emphasis: 'markup.italic', inlineCode: 'markup.inline.raw.markdown', marker: 'punctuation.definition.list.begin.markdown',
+    comment: 'comment', keyword: 'keyword', string: 'string', number: 'constant.numeric', literal: 'constant',
+    function: 'entity.name.function', builtIn: 'support.function', class: 'entity.name.type.class', type: 'entity.name.type',
+    property: 'meta.property.object', attribute: 'entity.other.attribute-name', languageVariable: 'variable.language',
+    variable: 'variable', diffAdded: 'markup.inserted.diff', diffRemoved: 'markup.deleted.diff', skill: 'keyword',
+  };
+  for (const [role, scope] of Object.entries(roles)) assert.equal(PALETTE[role], scopes[scope], role);
 });
 
 test('surface hierarchy follows upstream workbench roles without flattening content into chrome', async () => {
-  const { colors } = JSON.parse(await text('reference/one-dark-pro-darker-surfaces.json'));
+  const { colors } = await upstream();
   assert.equal(PALETTE.surface, colors['editor.background']);
   assert.equal(PALETTE.chrome, colors['sideBar.background']);
   assert.equal(PALETTE.chrome, colors['editorGroupHeader.tabsBackground']);
@@ -105,12 +118,13 @@ test('retained right panel wrapper never paints over chat in closed, open, or fl
   }
 });
 
-test('links use the Codex accent, not the ChatGPT-only purple rule', async () => {
-  const reference = JSON.parse((await text('reference/OneDark-Pro-Darker.codex-theme-v1')).trim().slice('codex-theme-v1:'.length));
-  assert.equal(reference.theme.accent, '#61afef');
-  assert.equal(PALETTE.link, reference.theme.accent);
-  assert.equal(NATIVE_TOKENS['--dsw-alias-link'], '#61afef');
-  assert.equal(NATIVE_TOKENS['--shiki-token-link'], '#61afef');
+test('rendered links and mentions use the upstream UI link color', async () => {
+  const { colors } = await upstream();
+  const link = colors['textLink.foreground'];
+  assert.equal(PALETTE.link, link);
+  assert.equal(PALETTE.mention, link);
+  assert.equal(NATIVE_TOKENS['--dsw-alias-link'], link);
+  assert.equal(NATIVE_TOKENS['--shiki-token-link'], link);
   assert.ok(THEME_CSS.includes('a[href] { color: var(--odpd-link) !important; }'));
   assert.equal(PALETTE.keyword, '#c678dd', 'purple remains a syntax/skill role, not the link color');
 });
@@ -132,7 +146,7 @@ test('native token payload uses required pairs and never changes typography', ()
   assert.equal(NATIVE_TOKENS['--shiki-token-comment'], '#7f848e');
 });
 
-test('styles target DSH dark marker and verified semantic hooks, not Codex-only roots', () => {
+test('styles target the DSH dark marker and verified semantic hooks', () => {
   assert.ok(THEME_CSS.includes('body[data-ds-dark-theme]'));
   assert.ok(THEME_CSS.includes('[data-row-key^="session:"][aria-selected="true"]'));
   assert.ok(THEME_CSS.includes('.md-code-block'));
@@ -281,7 +295,9 @@ test('README stays within 50 lines and links to packaged documentation', async (
 
 test('manifest and icon exports carry complete localized display resources', async () => {
   const pkg = JSON.parse(await text('package.json'));
-  assert.equal(pkg.name, PACKAGE_ID); assert.equal(pkg.private, true);
+  assert.equal(pkg.name, PACKAGE_ID);
+  assert.equal(pkg.license, 'MIT');
+  assert.notEqual(pkg.private, true);
   assert.equal(pkg.exports['./client'], './client.js'); assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml');
   assert.equal(pkg.scripts.postinstall, undefined); assert.equal(pkg.dependencies, undefined);
   for (const locale of ['en','zh']) { const json = JSON.parse(await text('locale/' + locale + '.json')); assert.ok(json.meta.title); assert.ok(json.meta.description); }

@@ -1,0 +1,43 @@
+{
+  "source": "https://github.com/Binaryify/OneDark-Pro/blob/6f711d1c8d0b57e08beacf1ed6ed22a63e574dcd/themes/OneDark-Pro-darker.json",
+  "colors": {
+    "editor.background": "#23272e",
+    "sideBar.background": "#1e2227",
+    "editorGroupHeader.tabsBackground": "#1e2227",
+    "editorWidget.background": "#1e2227",
+    "input.background": "#1d1f23",
+    "agentsChatInput.background": "#1d1f23",
+    "chat.requestBackground": "#2c313c",
+    "editor.lineHighlightBackground": "#2c313c",
+    "editor.foreground": "#abb2bf",
+    "panel.border": "#3e4452",
+    "list.activeSelectionBackground": "#2c313a",
+    "list.activeSelectionForeground": "#d7dae0",
+    "editor.selectionBackground": "#67769660",
+    "textLink.foreground": "#61afef",
+    "agentsChatInput.focusBorder": "#61afef"
+  },
+  "scopes": {
+    "markup.heading": "#e06c75",
+    "markup.quote.markdown": "#5c6370",
+    "markup.bold": "#d19a66",
+    "markup.italic": "#c678dd",
+    "markup.inline.raw.markdown": "#98c379",
+    "punctuation.definition.list.begin.markdown": "#e5c07b",
+    "comment": "#7f848e",
+    "keyword": "#c678dd",
+    "string": "#98c379",
+    "constant.numeric": "#d19a66",
+    "constant": "#d19a66",
+    "entity.name.function": "#61afef",
+    "support.function": "#56b6c2",
+    "entity.name.type.class": "#e5c07b",
+    "entity.name.type": "#e5c07b",
+    "meta.property.object": "#e06c75",
+    "entity.other.attribute-name": "#d19a66",
+    "variable.language": "#e5c07b",
+    "variable": "#e06c75",
+    "markup.inserted.diff": "#98c379",
+    "markup.deleted.diff": "#e06c75"
+  }
+}

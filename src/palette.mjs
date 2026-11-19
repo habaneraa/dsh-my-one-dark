@@ -1,9 +1,5 @@
-/** Exact source colors: Codex/theme.js plus upstream One Dark Pro Darker surface roles. */
+/** One Dark Pro Darker workbench and TextMate colors, mapped to DSH roles. */
 export const PACKAGE_ID = '@local/dsh-onedark-pro-darker';
-export const SOURCE = Object.freeze({
-  codeThemeId: 'one', variant: 'dark', contrast: 60,
-  opaqueWindows: false, fonts: Object.freeze({ ui: null, code: null }),
-});
 export const PALETTE = Object.freeze({
   surface: '#23272e', chrome: '#1e2227', input: '#1d1f23', bubble: '#2c313c',
   accent: '#61afef', ink: '#abb2bf',
@@ -15,7 +11,7 @@ export const PALETTE = Object.freeze({
   string: '#98c379', number: '#d19a66', literal: '#d19a66',
   function: '#61afef', builtIn: '#56b6c2', class: '#e5c07b', type: '#e5c07b',
   property: '#e06c75', attribute: '#d19a66', languageVariable: '#e5c07b', variable: '#e06c75',
-  // Codex defines links through its accent; theme.js's purple a[href] rule targets ChatGPT web, not Codex.
+  // Rendered links use upstream textLink.foreground, not Markdown source URL syntax.
   mention: '#61afef', link: '#61afef', marker: '#e5c07b',
 });
 

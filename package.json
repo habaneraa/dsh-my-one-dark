@@ -1,10 +1,9 @@
 {
   "name": "@local/dsh-onedark-pro-darker",
   "version": "1.1.0",
-  "private": true,
   "type": "module",
-  "description": "One Dark Pro Darker surface hierarchy with supplied Codex Markdown styling for DSH Desktop 0.2.1-rc.2.",
-  "license": "UNLICENSED",
+  "description": "A port of One Dark Pro Darker for DSH Desktop 0.2.2-rc.5.",
+  "license": "MIT",
   "icon": "./icon.svg",
   "exports": {
     ".": "./index.js",
@@ -15,12 +14,8 @@
   },
   "files": [
     "index.js", "client.js", "cordis.patch.yml", "icon.svg",
-    "locale/*.json", "README.md", "THIRD-PARTY-NOTICES.md",
-    "docs/installation.md", "docs/development.md", "docs/design-mapping.md", "docs/qa.md",
-    "src/palette.mjs", "src/runtime.mjs", "src/styles.mjs",
-    "tools/asar.mjs", "tools/build.mjs", "tools/check.mjs", "tools/pack.mjs", "tools/verify.mjs",
-    "tests/theme.test.mjs",
-    "reference/OneDark-Pro-Darker.codex-theme-v1", "reference/theme.js", "reference/one-dark-pro-darker-surfaces.json"
+    "locale/en.json", "locale/zh.json", "README.md", "CHANGELOG.md", "LICENSE", "THIRD-PARTY-NOTICES.md",
+    "docs/installation.md", "docs/development.md", "docs/design-mapping.md", "docs/qa.md"
   ],
   "engines": { "dsh": "0.2.2-rc.5" },
   "scripts": {

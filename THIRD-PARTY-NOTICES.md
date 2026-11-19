@@ -1,21 +1,36 @@
-# Sources, attribution, and redistribution
+# Third-party notices
 
-This is a private local plugin (`private: true`, `license: UNLICENSED`). It is not an assertion of ownership of the supplied reference files, palette, or upstream One Dark design. No fonts or other binary assets are bundled. The icon is original SVG artwork created for this package.
+This project is licensed under [MIT](./LICENSE). The icon is original SVG artwork, and no fonts are bundled.
 
-## User-supplied references
+## One Dark Pro Darker
 
-- `/home/ff/dev/codex-enhance/assets/OneDark-Pro-Darker.codex-theme-v1`
-- `/home/ff/dev/codex-enhance/assets/theme.js` (VERSION 12)
+This project ports the workbench and TextMate colors of [One Dark Pro Darker](https://github.com/Binaryify/OneDark-Pro/blob/6f711d1c8d0b57e08beacf1ed6ed22a63e574dcd/themes/OneDark-Pro-darker.json) by Binaryify. A pinned excerpt is kept in the source repository's `reference/` directory. The [upstream license](https://github.com/Binaryify/OneDark-Pro/blob/master/LICENSE.txt) follows:
 
-Text snapshots are in `reference/`. Their redistribution license was not supplied. Keep the package private unless you verify permission for these resources and the relevant upstream theme.
-
-## Upstream One Dark Pro surface palette
-
-Source: https://github.com/Binaryify/OneDark-Pro/blob/master/themes/OneDark-Pro-darker.json (Binaryify / OneDark-Pro). Relevant workbench color entries retrieved on 2026-10-21 are retained in [the surface excerpt](./reference/one-dark-pro-darker-surfaces.json); this is not a complete upstream theme or license snapshot. This local adaptation uses the upstream sidebar/tab/widget, input, and request background colors in addition to the supplied Codex references.
+> The MIT License (MIT)
+>
+> Copyright (c) 2013-2022 Binaryify
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in
+> all copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+> THE SOFTWARE.
 
 ## DSH conventions
 
-The bundle manifest, lazy client-factory format, and theme service calls follow the installed DSH 0.2.1-rc.2 documentation/template and actual ThemeRuntime contract. DSH is not modified or redistributed with this plugin.
+The bundle manifest, lazy client-factory format, and theme service calls target DSH Desktop `0.2.2-rc.5`. DSH is not modified or redistributed with this plugin. Target compatibility must be verified against that release's actual installation; this attribution is not evidence of a completed host or visual check.
 
 ## Community appearance reference
 

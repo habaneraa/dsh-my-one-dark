@@ -28,11 +28,12 @@ export async function verify({ archive } = {}) {
     nativeTokenCheck: 'not-run', highlighterExtensionCheck: 'not-run', selectorCheck: 'not-run', regionSurfaceCheck: 'not-run', settingsSurfaceCheck: 'not-run',
     browserVerification: 'not-performed', profileInstallation: 'not-performed', referenceSha256: {},
   };
-  for (const name of ['OneDark-Pro-Darker.codex-theme-v1', 'theme.js', 'one-dark-pro-darker-surfaces.json']) {
-    report.referenceSha256[name] = createHash('sha256').update(await readFile(join(root, 'reference', name))).digest('hex');
-  }
-  const refs = (await readFile(join(root, 'reference/OneDark-Pro-Darker.codex-theme-v1'), 'utf8')) + await readFile(join(root, 'reference/theme.js'), 'utf8') + await readFile(join(root, 'reference/one-dark-pro-darker-surfaces.json'), 'utf8');
-  const referenceColors = new Set((refs.match(/#[\da-f]{6}(?:[\da-f]{2})?\b/gi) ?? []).map(c => c.toLowerCase()));
+  const referenceName = 'one-dark-pro-darker.json';
+  const reference = await readFile(join(root, 'reference', referenceName), 'utf8');
+  const { source, colors, scopes } = JSON.parse(reference);
+  report.paletteSource = source;
+  report.referenceSha256[referenceName] = createHash('sha256').update(reference).digest('hex');
+  const referenceColors = new Set([...Object.values(colors), ...Object.values(scopes)]);
   for (const [role, value] of Object.entries(PALETTE)) if (!referenceColors.has(value)) throw new Error('Unattributed palette color: ' + role);
   const used = [...THEME_CSS.matchAll(/var\((--odpd-[\w-]+)\)/g)].map(m => m[1]);
   for (const name of used) if (!Object.keys(PALETTE).some(role => '--odpd-' + role.replace(/[A-Z]/g, c => '-' + c.toLowerCase()) === name)) throw new Error('Undefined custom variable: ' + name);
