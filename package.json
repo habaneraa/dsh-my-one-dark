@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-onedark-pro-darker",
-  "version": "1.1.0",
+  "version": "1.2.1",
   "type": "module",
   "description": "A port of One Dark Pro Darker for DSH Desktop 0.2.2-rc.5.",
   "license": "MIT",
@@ -23,7 +23,8 @@
     "test": "node tests/theme.test.mjs",
     "verify": "node tools/verify.mjs",
     "check": "node tools/check.mjs",
-    "pack:local": "node tools/pack.mjs"
+    "pack:local": "node tools/pack.mjs",
+    "release:check": "node tools/check.mjs --release"
   },
   "dsh": {
     "manifestVersion": 1,

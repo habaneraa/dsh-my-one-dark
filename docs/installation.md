@@ -1,5 +1,7 @@
 # 安装与更新
 
+仅支持 DSH Desktop `0.2.2-rc.5`。可安装已通过宿主检查的离线归档，也可从开源仓库构建；见[开发与验证](./development.md)。
+
 ## Desktop 界面
 
 1. 停用其他修改颜色的插件，避免主题覆盖冲突；旧插件有残留时完整重启 Desktop。
@@ -18,17 +20,17 @@ $dsh = "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\ds
 & $dsh --version
 # 目录安装：
 & $dsh plugin --profile desktop add (Get-Location).Path
-# 或安装离线包（二选一）：
-& $dsh plugin --profile desktop add (Resolve-Path .\dist\local-dsh-onedark-pro-darker-1.1.0.tgz).Path
+# 或安装发布检查生成的离线包（二选一）：
+$archive = (Get-Content -Raw .\dist\package-contents.json | ConvertFrom-Json).filename
+& $dsh plugin --profile desktop add (Resolve-Path ".\dist\$archive").Path
 ```
 
 安装位置不同时调整 CLI 路径。同名包只保留一个来源，不要手改 profile 或创建目录链接；更换来源后按管理器提示重启。
 
 ## 更新何时生效
 
-- **目录安装：**修改源码后先构建，再重载插件或重启 Desktop，使其读取新的[客户端入口](../client.js)。不保证自动热更新。
-- **归档安装：**构建、打包后重新安装更新的[离线包](../dist/local-dsh-onedark-pro-darker-1.1.0.tgz)，再按提示重启。
-- 构建和打包只生成文件，不会自动安装、重载或证明运行中页面已更新。命令见[开发文档](./development.md)。
+- **目录安装：**修改源码后按开发文档完成构建，再重载插件或重启 Desktop，使其读取新的客户端入口。不保证自动热更新。
+- **归档安装：**重新运行发布检查，安装新归档后按提示重启。生成归档不会自动安装或重载。
 
 ## 停用与卸载
 

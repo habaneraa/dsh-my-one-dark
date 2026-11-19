@@ -22,7 +22,8 @@ function tarHeader(name, length) {
 export async function pack() {
   await build({ check: true });
   const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
-  const files = ['package.json', ...pkg.files.flatMap(name => name === 'locale/*.json' ? ['locale/en.json', 'locale/zh.json'] : [name])].sort();
+  const files = ['package.json', ...pkg.files].sort();
+  if (new Set(files).size !== files.length) throw new Error('Duplicate package path');
   const blocks = [];
   for (const name of files) {
     if (name.includes('..') || name.startsWith('/')) throw new Error('Unsafe package path: ' + name);

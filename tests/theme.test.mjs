@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { posix } from 'node:path';
 import vm from 'node:vm';
 import { PACKAGE_ID, PALETTE, NATIVE_TOKENS, TOKEN_PAIRS } from '../src/palette.mjs';
 import { THEME_CSS } from '../src/styles.mjs';
@@ -290,6 +291,27 @@ test('README stays within 50 lines and links to packaged documentation', async (
     assert.ok(readme.includes(`./${path}`), path + ' missing from README navigation');
     assert.ok(pkg.files.includes(path), path + ' missing from package');
     assert.ok((await text(path)).startsWith('# '), path + ' lacks a heading');
+  }
+});
+
+test('release includes the MIT license, upstream notices, and working document links', async () => {
+  const pkg = JSON.parse(await text('package.json'));
+  const included = new Set(pkg.files);
+  assert.equal(pkg.files.length, included.size, 'no duplicate package paths');
+  assert.ok(!pkg.files.some(name => /^(?:src|tools|tests|reference)\//.test(name)), 'development files belong in the source repo');
+  for (const name of ['client.js', 'index.js', 'cordis.patch.yml', 'icon.svg', 'locale/en.json', 'locale/zh.json', 'README.md', 'CHANGELOG.md', 'LICENSE', 'THIRD-PARTY-NOTICES.md']) {
+    assert.ok(included.has(name), name + ' missing from release');
+  }
+  assert.ok((await text('CHANGELOG.md')).split('\n').includes(`## ${pkg.version}`), 'release version missing from changelog');
+  assert.match(await text('LICENSE'), /^MIT License\n/);
+  assert.match(await text('THIRD-PARTY-NOTICES.md'), /Copyright \(c\) 2013-2022 Binaryify/);
+  for (const name of pkg.files.filter(path => path.endsWith('.md'))) {
+    for (const [, href] of (await text(name)).matchAll(/\]\(([^\s)]+)\)/g)) {
+      const [path] = href.split('#');
+      if (!path || /^[a-z][\w+.-]*:/i.test(path)) continue;
+      const target = posix.normalize(posix.join(posix.dirname(name), path));
+      assert.ok(included.has(target), `${name} links to unpackaged file ${target}`);
+    }
   }
 });
 

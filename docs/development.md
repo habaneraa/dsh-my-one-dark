@@ -1,39 +1,27 @@
 # 开发与验证
 
-需要 Node.js，建议 22+；无运行时依赖，不需要先执行 `npm install`。以下命令在项目根目录运行：
+需要 Node.js 22+，无需安装 npm 依赖。在项目根目录执行：
 
 ```powershell
-node tools/build.mjs       # 从 src 生成 Host/Client 入口
-node tools/check.mjs       # 构建、语法、单元测试和本机 DSH 兼容性检查
-node tools/pack.mjs        # 生成可复现离线包及文件/哈希清单
+npm run build   # 从 src/ 重新生成 Host 和 Client 入口
+npm run check   # 检查生成产物、语法与测试，不改源码或 profile
 ```
 
-也可使用 `npm run build`、`npm run check`、`npm run pack:local`。
-
-## 代码入口
-
-| 入口 | 职责 |
-| --- | --- |
-| [palette](../src/palette.mjs) | 原始色值、语义角色和主题 token |
-| [styles](../src/styles.mjs) | DSH 区域与 Markdown 的 CSS 适配 |
-| [runtime](../src/runtime.mjs) | 深浅色切换、覆盖层与资源释放 |
-| [build](../tools/build.mjs) | 生成零依赖入口；不要手改生成文件 |
-| [tests](../tests/theme.test.mjs) | 色值、选择器、生命周期与回归检查 |
-
-修改源码后先运行检查，再按[安装来源](./installation.md#更新何时生效)重载或重新安装。打包不等于安装，也不代表运行中的插件已经加载新代码。
-
-## 兼容性与验证边界
-
-参考 DSH `0.2.1-rc.2`；升级宿主后需要重新校验。检查其他安装位置：
+本地发布仅面向 DSH Desktop `0.2.2-rc.5`。用该版本的真实安装包执行发布检查：
 
 ```powershell
-node tools/verify.mjs --dsh-asar "D:\Apps\DeepSeek Harness\resources\app.asar"
+$asar = "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\app.asar"
+npm run release:check -- --dsh-asar "$asar"
 ```
 
-- [校验报告](../dist/verification.json)区分静态检查、安装与浏览器验证；静态通过不等于视觉正确。
-- [打包清单](../dist/package-contents.json)记录归档内容和 SHA-256；参考哈希针对仓库内快照。
-- 安装后使用[人工验收清单](./qa.md)，尤其检查右侧面板开关、浮窗、浅色模式和停用恢复。
-- Shiki 分类与原始 Highlight.js 规则不完全对应，窗口材质也无已核实的等价 API；不承诺跨应用像素级复刻。
-- 代码块额外添加 1px 边框以呈现来源边框色；其余几何、字体和布局保留宿主。
+检查通过后会在 `dist/` 生成归档、`package-contents.json`（文件清单、字节数与 SHA-256）和 `verification.json`（本次校验范围）。`npm run pack:local` 只打包，不校验宿主，不应用于发布。
 
-完整色值、选择器证据和适配限制见[设计映射](./design-mapping.md)；原始设计和宿主研究见[参考资料](../reference/README.md)。来源许可见[第三方声明](../THIRD-PARTY-NOTICES.md)，未核实再分发许可前不要发布到 npm 或公开插件市场。
+## 代码与发布内容
+
+源码、构建工具、测试和配色参考在开源仓库维护。安装归档仅包含运行入口、manifest/patch、locale、图标，以及 README、变更记录、MIT 许可、第三方声明和使用文档。
+
+## 兼容性与证据边界
+
+唯一目标宿主为 DSH Desktop `0.2.2-rc.5`；不声明兼容其他版本。实际 `app.asar` 的宿主检查应由发布门禁记录版本及结果。`npm run check` 仅说明离线源码检查结果；手动安装/运行、浏览器检查和截图验收是彼此独立的证据，未执行就明确标为未执行。
+
+安装后按[人工验收清单](./qa.md)检查。色值及已知映射限制见[设计映射](./design-mapping.md)，来源和再分发限制见[第三方声明](../THIRD-PARTY-NOTICES.md)。
