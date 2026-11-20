@@ -73,7 +73,17 @@ export async function verify({ archive } = {}) {
     if (!/_navCell:hover\{[^}]*background-color:var\(--dsw-alias-interactive-bg-hover\)/.test(settings)) throw new Error('Settings hover token could not be verified');
     if (!/_panel\{[^}]*background:var\(--dsw-alias-bg-layer-2\)/.test(settings)) throw new Error('Settings panel no longer consumes the layer-2 surface');
     report.settingsSurfaceCheck = 'settings panel hook, layer-2 fill, selected navigation and host hover passed';
-    const assets = (await listAsarEntries(archive)).filter(path => path.startsWith(base + 'dsh-web-frontend/dist/assets/') && path.endsWith('.js'));
+    const assets = (await listAsarEntries(archive)).filter(path => path.startsWith(base + 'dsh-web-frontend/dist/assets/'));
+    const stylesheet = assets.find(path => /\/index-[^/]+\.css$/.test(path));
+    if (!stylesheet) throw new Error('Missing DSH Web renderer stylesheet');
+    const rendererCss = await readAsarEntry(archive, stylesheet);
+    if (!/\._markdown_[\w-]+ blockquote\{[^}]*border-left:[^;{}]*var\(--dsw-alias-label-caption\)/.test(rendererCss)) {
+      throw new Error('Markdown quote border consumer changed');
+    }
+    if (!/--dsw-alias-button-primary-fill:\s*var\(--dsw-alias-brand-primary\)/.test(theme) ||
+        !/\._primary_[\w-]+:hover:not\(:disabled\)\{[^}]*background:var\(--dsw-alias-button-primary-hover\)/.test(rendererCss)) {
+      throw new Error('Native button fill/hover contract changed');
+    }
     const entry = assets.find(path => /\/index-[^/]+\.js$/.test(path));
     if (!entry) throw new Error('Missing DSH Web renderer entry');
     const renderer = await readAsarEntry(archive, entry);
@@ -92,7 +102,7 @@ export async function verify({ archive } = {}) {
     report.nativeTokenCheck = 'passed';
     report.highlighterExtensionCheck = 'passed';
     report.highlighterConsumerEvidence = generator;
-    report.selectorCheck = 'workspace, skill, Markdown, code block and reference chip markers passed';
+    report.selectorCheck = 'workspace, skill, Markdown quotes, code block, reference chips and native primary button consumers passed';
   }
   await mkdir(resolve(root, 'dist'), { recursive: true });
   await writeFile(resolve(root, 'dist/verification.json'), JSON.stringify(report, null, 2) + '\n');

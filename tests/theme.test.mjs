@@ -9,6 +9,15 @@ import { installColorLayer, installStyles } from '../src/runtime.mjs';
 import { build } from '../tools/build.mjs';
 const text = name => readFile(new URL('../' + name, import.meta.url), 'utf8');
 const upstream = async () => JSON.parse(await text('reference/one-dark-pro-darker.json'));
+const rgb = hex => hex.slice(1).match(/../g).map(byte => parseInt(byte, 16) / 255);
+const mix = (a, b, weight) => rgb(a).map((channel, i) => channel * weight + rgb(b)[i] * (1 - weight));
+const luminance = channels => channels
+  .map(channel => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
+  .reduce((sum, channel, i) => sum + channel * [0.2126, 0.7152, 0.0722][i], 0);
+const contrast = (foreground, background) => {
+  const a = luminance(foreground), b = luminance(background);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+};
 
 function harness(scheme = 'dark') {
   const listeners = new Set();
@@ -60,7 +69,7 @@ test('every color literal is present in the upstream design reference', async ()
 test('Markdown and syntax colors follow upstream TextMate scopes', async () => {
   const { scopes } = await upstream();
   const roles = {
-    heading: 'markup.heading', quote: 'markup.quote.markdown', strong: 'markup.bold',
+    heading: 'markup.heading', strong: 'markup.bold',
     emphasis: 'markup.italic', inlineCode: 'markup.inline.raw.markdown', marker: 'punctuation.definition.list.begin.markdown',
     comment: 'comment', keyword: 'keyword', string: 'string', number: 'constant.numeric', literal: 'constant',
     function: 'entity.name.function', builtIn: 'support.function', class: 'entity.name.type.class', type: 'entity.name.type',
@@ -87,7 +96,35 @@ test('surface hierarchy follows upstream workbench roles without flattening cont
   assert.notEqual(PALETTE.input, PALETTE.chrome);
   assert.notEqual(PALETTE.input, PALETTE.bubble);
   assert.equal(NATIVE_TOKENS['--dsw-alias-bg-layer-2'], PALETTE.selectedThread);
-  assert.equal(NATIVE_TOKENS['--dsw-alias-bg-layer-3'], PALETTE.selectedThread);
+  assert.equal(NATIVE_TOKENS['--dsw-alias-bg-layer-3'], colors['list.focusBackground']);
+  assert.ok(luminance(rgb(PALETTE.raisedSurface)) > luminance(rgb(PALETTE.selectedThread)));
+  for (const level of [1, 2, 3, 4]) assert.ok(!(`--dsw-alias-border-l${level}` in TOKEN_PAIRS), 'preserve native border strengths');
+});
+
+test('secondary text, rendered quotes and code comments stay readable on their surfaces', async () => {
+  const { colors } = await upstream();
+  const { ink, mutedInk, surface, raisedSurface, codeBackground, comment, quoteBackground, quoteBorder } = PALETTE;
+  assert.equal(mutedInk, colors['statusBar.foreground']);
+  assert.equal(quoteBackground, colors['textBlockQuote.background']);
+  assert.equal(quoteBorder, colors['textBlockQuote.border']);
+  assert.equal(NATIVE_TOKENS['--dsw-alias-label-secondary'], `color-mix(in srgb, ${ink}, ${mutedInk})`);
+  assert.equal(NATIVE_TOKENS['--dsw-alias-label-tertiary'], mutedInk);
+  assert.equal(NATIVE_TOKENS['--dsw-alias-label-caption'], mutedInk);
+  assert.equal(NATIVE_TOKENS['--shiki-token-comment'], `color-mix(in srgb, ${mutedInk} 70%, ${comment})`);
+  for (const fill of [surface, raisedSurface, quoteBackground]) assert.ok(contrast(rgb(mutedInk), rgb(fill)) >= 4.5);
+  assert.ok(contrast(mix(mutedInk, comment, 0.7), rgb(codeBackground)) >= 4.5);
+  assert.ok(THEME_CSS.includes('blockquote { color: var(--odpd-muted-ink); background-color: var(--odpd-quote-background); border-left-color: var(--odpd-quote-border); }'));
+});
+
+test('native primary buttons distinguish hover without taking over send or keyboard focus', () => {
+  const { accent, surface } = PALETTE;
+  assert.equal(NATIVE_TOKENS['--dsw-alias-brand-primary'], accent);
+  assert.equal(NATIVE_TOKENS['--dsw-alias-button-primary-hover'], `color-mix(in srgb, ${accent} 85%, ${surface})`);
+  assert.ok(contrast(rgb(accent), mix(accent, surface, 0.85)) > 1.2);
+  assert.ok(contrast(rgb('#0f1115'), mix(accent, surface, 0.85)) >= 4.5, 'host primary button ink');
+  for (const name of ['--dsw-alias-button-info-fill', '--dsw-alias-button-info-hover', '--dsw-focus-ring-color']) {
+    assert.ok(!(name in TOKEN_PAIRS), name);
+  }
 });
 
 test('region backgrounds use verified hooks, scoped to dark mode without hashed classes', () => {
@@ -144,7 +181,6 @@ test('native token payload uses required pairs and never changes typography', ()
   }
   assert.equal(NATIVE_TOKENS['--dsw-specific-sidebar-fill'], '#1e2227');
   assert.equal(NATIVE_TOKENS['--shiki-background'], '#2c313c');
-  assert.equal(NATIVE_TOKENS['--shiki-token-comment'], '#7f848e');
 });
 
 test('styles target the DSH dark marker and verified semantic hooks', () => {

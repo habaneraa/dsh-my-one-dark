@@ -23,8 +23,8 @@ window.__ModuleLoader__.load({
     "dark": "#2c313a"
   },
   "--dsw-alias-bg-layer-3": {
-    "light": "#2c313a",
-    "dark": "#2c313a"
+    "light": "#323842",
+    "dark": "#323842"
   },
   "--dsw-specific-sidebar-fill": {
     "light": "#1e2227",
@@ -67,32 +67,16 @@ window.__ModuleLoader__.load({
     "dark": "#abb2bf"
   },
   "--dsw-alias-label-secondary": {
-    "light": "#abb2bf",
-    "dark": "#abb2bf"
+    "light": "color-mix(in srgb, #abb2bf, #9da5b4)",
+    "dark": "color-mix(in srgb, #abb2bf, #9da5b4)"
   },
   "--dsw-alias-label-tertiary": {
-    "light": "#7f848e",
-    "dark": "#7f848e"
+    "light": "#9da5b4",
+    "dark": "#9da5b4"
   },
   "--dsw-alias-label-caption": {
-    "light": "#7f848e",
-    "dark": "#7f848e"
-  },
-  "--dsw-alias-border-l1": {
-    "light": "#3e4452",
-    "dark": "#3e4452"
-  },
-  "--dsw-alias-border-l2": {
-    "light": "#3e4452",
-    "dark": "#3e4452"
-  },
-  "--dsw-alias-border-l3": {
-    "light": "#3e4452",
-    "dark": "#3e4452"
-  },
-  "--dsw-alias-border-l4": {
-    "light": "#3e4452",
-    "dark": "#3e4452"
+    "light": "#9da5b4",
+    "dark": "#9da5b4"
   },
   "--dsw-alias-state-business-primary": {
     "light": "#61afef",
@@ -107,8 +91,8 @@ window.__ModuleLoader__.load({
     "dark": "#61afef"
   },
   "--dsw-alias-button-primary-hover": {
-    "light": "#61afef",
-    "dark": "#61afef"
+    "light": "color-mix(in srgb, #61afef 85%, #23272e)",
+    "dark": "color-mix(in srgb, #61afef 85%, #23272e)"
   },
   "--dsw-alias-button-elevated-fill": {
     "light": "#2c313a",
@@ -199,8 +183,8 @@ window.__ModuleLoader__.load({
     "dark": "#2c313c"
   },
   "--shiki-token-comment": {
-    "light": "#7f848e",
-    "dark": "#7f848e"
+    "light": "color-mix(in srgb, #9da5b4 70%, #7f848e)",
+    "dark": "color-mix(in srgb, #9da5b4 70%, #7f848e)"
   },
   "--shiki-token-string": {
     "light": "#98c379",
@@ -266,6 +250,10 @@ window.__ModuleLoader__.load({
     "light": "#abb2bf",
     "dark": "#abb2bf"
   },
+  "--odpd-muted-ink": {
+    "light": "#9da5b4",
+    "dark": "#9da5b4"
+  },
   "--odpd-diff-added": {
     "light": "#98c379",
     "dark": "#98c379"
@@ -290,13 +278,21 @@ window.__ModuleLoader__.load({
     "light": "#d7dae0",
     "dark": "#d7dae0"
   },
+  "--odpd-raised-surface": {
+    "light": "#323842",
+    "dark": "#323842"
+  },
   "--odpd-heading": {
     "light": "#e06c75",
     "dark": "#e06c75"
   },
-  "--odpd-quote": {
-    "light": "#5c6370",
-    "dark": "#5c6370"
+  "--odpd-quote-background": {
+    "light": "#2e3440",
+    "dark": "#2e3440"
+  },
+  "--odpd-quote-border": {
+    "light": "#4b5362",
+    "dark": "#4b5362"
   },
   "--odpd-strong": {
     "light": "#d19a66",
@@ -387,7 +383,7 @@ window.__ModuleLoader__.load({
     "dark": "#e5c07b"
   }
 };
-    const css = "/* One Dark Pro Darker: source literals live in the owned --odpd-* token layer. */\nbody[data-ds-dark-theme] { color-scheme: dark; --color-background-text-selection: var(--odpd-selection); }\nbody[data-ds-dark-theme] ::selection { background-color: var(--odpd-selection) !important; }\nbody[data-ds-dark-theme] header:has(> [data-conversation-header-leading]) { background-color: var(--odpd-chrome); }\nbody[data-ds-dark-theme] [data-rightbar-col] { background-color: var(--odpd-chrome); }\nbody[data-ds-dark-theme] [data-sidebar-right-panel] { --dsw-alias-bg-base: var(--odpd-chrome); }\nbody[data-ds-dark-theme] [data-shortcut-modal=\"settings\"] { background-color: var(--odpd-chrome); }\nbody[data-ds-dark-theme] [data-row-key^=\"session:\"][aria-selected=\"true\"] { background-color: var(--odpd-selected-thread) !important; }\nbody[data-ds-dark-theme] [data-row-key^=\"session:\"][aria-selected=\"true\"] > [class*=\"_title\"] { color: var(--odpd-selected-thread-text) !important; }\nbody[data-ds-dark-theme] [role=\"treeitem\"][aria-selected=\"true\"][class*=\"_searchResultRow\"] { background-color: var(--odpd-selected-thread) !important; }\nbody[data-ds-dark-theme] [role=\"treeitem\"][aria-selected=\"true\"] [class*=\"_searchResultTitle\"] { color: var(--odpd-selected-thread-text) !important; }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) :is(h1, h2, h3, h4, h5, h6) { color: var(--odpd-heading) !important; }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) blockquote { color: var(--odpd-quote) !important; }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) :is(strong, b) { color: var(--odpd-strong) !important; }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) :is(em, i) { color: var(--odpd-emphasis) !important; }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) :not(pre) > code { color: var(--odpd-inline-code) !important; }\nbody[data-ds-dark-theme] .md-code-block { background-color: var(--odpd-code-background) !important; border: 1px solid var(--odpd-code-border) !important; }\nbody[data-ds-dark-theme] .md-code-block [data-code-block-banner] { background-color: var(--odpd-code-background) !important; border-color: var(--odpd-code-border) !important; }\nbody[data-ds-dark-theme] .md-code-block [data-code-block-content] { background-color: var(--odpd-code-background) !important; }\nbody[data-ds-dark-theme] .md-code-block pre, body[data-ds-dark-theme] .md-code-block pre > code { color: var(--odpd-code-foreground) !important; background-color: var(--odpd-code-background) !important; }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) a[href] { color: var(--odpd-link) !important; }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) :is([class^=\"_fileMention_\"], [class*=\" _fileMention_\"]) { color: var(--odpd-mention) !important; }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) a[href] [data-ref-chip] { color: var(--odpd-mention) !important; }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) li::marker { color: var(--odpd-marker) !important; }\nbody[data-ds-dark-theme] :is([data-ref-chip=\"file\"], [data-ref-chip=\"folder\"]) { color: var(--odpd-mention) !important; }\nbody[data-ds-dark-theme] [data-ref-chip=\"skill\"] { color: var(--odpd-skill) !important; }\n";
+    const css = "/* One Dark Pro Darker: source literals live in the owned --odpd-* token layer. */\nbody[data-ds-dark-theme] { color-scheme: dark; --color-background-text-selection: var(--odpd-selection); }\nbody[data-ds-dark-theme] ::selection { background-color: var(--odpd-selection) !important; }\nbody[data-ds-dark-theme] header:has(> [data-conversation-header-leading]) { background-color: var(--odpd-chrome); }\nbody[data-ds-dark-theme] [data-rightbar-col] { background-color: var(--odpd-chrome); }\nbody[data-ds-dark-theme] [data-sidebar-right-panel] { --dsw-alias-bg-base: var(--odpd-chrome); }\nbody[data-ds-dark-theme] [data-shortcut-modal=\"settings\"] { background-color: var(--odpd-chrome); }\nbody[data-ds-dark-theme] [data-row-key^=\"session:\"][aria-selected=\"true\"] { background-color: var(--odpd-selected-thread) !important; }\nbody[data-ds-dark-theme] [data-row-key^=\"session:\"][aria-selected=\"true\"] > [class*=\"_title\"] { color: var(--odpd-selected-thread-text) !important; }\nbody[data-ds-dark-theme] [role=\"treeitem\"][aria-selected=\"true\"][class*=\"_searchResultRow\"] { background-color: var(--odpd-selected-thread) !important; }\nbody[data-ds-dark-theme] [role=\"treeitem\"][aria-selected=\"true\"] [class*=\"_searchResultTitle\"] { color: var(--odpd-selected-thread-text) !important; }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) :is(h1, h2, h3, h4, h5, h6) { color: var(--odpd-heading) !important; }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) blockquote { color: var(--odpd-muted-ink); background-color: var(--odpd-quote-background); border-left-color: var(--odpd-quote-border); }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) :is(strong, b) { color: var(--odpd-strong) !important; }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) :is(em, i) { color: var(--odpd-emphasis) !important; }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) :not(pre) > code { color: var(--odpd-inline-code) !important; }\nbody[data-ds-dark-theme] .md-code-block { background-color: var(--odpd-code-background) !important; border: 1px solid var(--odpd-code-border) !important; }\nbody[data-ds-dark-theme] .md-code-block [data-code-block-banner] { background-color: var(--odpd-code-background) !important; border-color: var(--odpd-code-border) !important; }\nbody[data-ds-dark-theme] .md-code-block [data-code-block-content] { background-color: var(--odpd-code-background) !important; }\nbody[data-ds-dark-theme] .md-code-block pre, body[data-ds-dark-theme] .md-code-block pre > code { color: var(--odpd-code-foreground) !important; background-color: var(--odpd-code-background) !important; }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) a[href] { color: var(--odpd-link) !important; }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) :is([class^=\"_fileMention_\"], [class*=\" _fileMention_\"]) { color: var(--odpd-mention) !important; }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) a[href] [data-ref-chip] { color: var(--odpd-mention) !important; }\nbody[data-ds-dark-theme] div:is([class^=\"_markdown_\"], [class*=\" _markdown_\"]) li::marker { color: var(--odpd-marker) !important; }\nbody[data-ds-dark-theme] :is([data-ref-chip=\"file\"], [data-ref-chip=\"folder\"]) { color: var(--odpd-mention) !important; }\nbody[data-ds-dark-theme] [data-ref-chip=\"skill\"] { color: var(--odpd-skill) !important; }\n";
     /** Coalesce mode changes outside the synchronous theme/change dispatch.
      * Otherwise a nested publish can present snapshot B before an outer stale A reaches ui-layout.
      */

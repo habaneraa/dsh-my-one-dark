@@ -28,7 +28,8 @@ export const THEME_CSS = [
   rule(`${DARK} [role="treeitem"][aria-selected="true"][class*="_searchResultRow"]`, 'background-color: var(--odpd-selected-thread) !important;'),
   rule(`${DARK} [role="treeitem"][aria-selected="true"] [class*="_searchResultTitle"]`, 'color: var(--odpd-selected-thread-text) !important;'),
   rule(`${md} :is(h1, h2, h3, h4, h5, h6)`, 'color: var(--odpd-heading) !important;'),
-  rule(`${md} blockquote`, 'color: var(--odpd-quote) !important;'),
+  // TextMate's quiet quote ink is too low-contrast for rendered paragraphs.
+  rule(`${md} blockquote`, 'color: var(--odpd-muted-ink); background-color: var(--odpd-quote-background); border-left-color: var(--odpd-quote-border);'),
   rule(`${md} :is(strong, b)`, 'color: var(--odpd-strong) !important;'),
   rule(`${md} :is(em, i)`, 'color: var(--odpd-emphasis) !important;'),
   rule(`${md} :not(pre) > code`, 'color: var(--odpd-inline-code) !important;'),
