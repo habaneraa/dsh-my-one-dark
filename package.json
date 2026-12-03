@@ -1,8 +1,8 @@
 {
   "name": "@local/dsh-onedark-pro-darker",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "type": "module",
-  "description": "A port of One Dark Pro Darker for DSH Desktop 0.2.2-rc.5.",
+  "description": "A port of One Dark Pro Darker for DeepSeek Harness.",
   "license": "MIT",
   "icon": "./icon.svg",
   "exports": {
@@ -17,7 +17,7 @@
     "locale/en.json", "locale/zh.json", "README.md", "CHANGELOG.md", "LICENSE", "THIRD-PARTY-NOTICES.md",
     "docs/installation.md", "docs/development.md", "docs/design-mapping.md", "docs/qa.md"
   ],
-  "engines": { "dsh": "0.2.2-rc.5" },
+  "engines": { "dsh": ">=0.2.3-alpha.3" },
   "scripts": {
     "build": "node tools/build.mjs",
     "test": "node tests/theme.test.mjs",

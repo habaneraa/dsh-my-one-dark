@@ -7,7 +7,7 @@ import { parseArchiveArg, verify } from './verify.mjs';
 const args = process.argv.slice(2);
 const release = args[0] === '--release';
 const archive = parseArchiveArg(release ? args.slice(1) : args);
-if (release && !archive) throw new Error('Release checks require --dsh-asar <path to app.asar>');
+if (release && !archive) throw new Error('Release checks require --dsh-asar <path> or --dsh-dir <installed CLI directory>');
 for (const args of [
   ['--check', join(root, 'index.js')],
   ['--check', join(root, 'client.js')],
@@ -22,5 +22,5 @@ for (const args of [
 await verify({ archive });
 if (release) await pack();
 console.log(archive
-  ? 'Source and DSH ASAR checks passed. Installation and visual QA were not performed.'
+  ? 'Source and DSH installation checks passed. Installation and visual QA were not performed.'
   : 'Offline source checks passed. No DSH host inspected.');

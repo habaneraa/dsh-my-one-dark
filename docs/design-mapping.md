@@ -2,7 +2,7 @@
 
 ## 目标与证据
 
-唯一兼容目标为 **DSH Desktop `0.2.2-rc.5`**。发布前用真实 `app.asar` 运行[发布检查](./development.md)；视觉行为按[人工验收清单](./qa.md)核对。
+要求 **DSH `>=0.2.3-alpha.3`**。发布前用实际安装运行[发布检查](./development.md)；视觉行为按[人工验收清单](./qa.md)核对。
 
 配色直接移植自 Binaryify 的 [One Dark Pro Darker](https://github.com/Binaryify/OneDark-Pro/blob/6f711d1c8d0b57e08beacf1ed6ed22a63e574dcd/themes/OneDark-Pro-darker.json)。源码仓库的 `reference/one-dark-pro-darker.json` 固定记录所用的工作台颜色和 TextMate scope；上游版权及许可见[第三方声明](../THIRD-PARTY-NOTICES.md)。
 

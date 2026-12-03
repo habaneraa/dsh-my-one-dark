@@ -1,4 +1,4 @@
-import { readFile, mkdir, writeFile, stat } from 'node:fs/promises';
+import { readFile, mkdir, writeFile, stat, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -9,10 +9,32 @@ import { build, root } from './build.mjs';
 
 export function parseArchiveArg(args) {
   if (!args.length) return undefined;
-  if (args.length !== 2 || args[0] !== '--dsh-asar' || !args[1] || args[1].startsWith('--')) {
-    throw new Error('Expected --dsh-asar <path to app.asar>');
+  if (args.length !== 2 || !['--dsh-asar', '--dsh-dir'].includes(args[0]) || !args[1] || args[1].startsWith('--')) {
+    throw new Error('Expected --dsh-asar <path> or --dsh-dir <installed CLI directory>');
   }
-  return args[1];
+  return { path: resolve(args[1]), directory: args[0] === '--dsh-dir' };
+}
+
+// The manifest uses a single inclusive minimum, including a prerelease.
+export function meetsMinimum(version, range) {
+  const parse = value => {
+    const match = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/.exec(value);
+    if (!match) throw new Error('Invalid DSH version: ' + value);
+    return [match.slice(1, 4).map(Number), match[4]?.split('.')];
+  };
+  if (!range.startsWith('>=')) throw new Error('Expected a DSH minimum version range');
+  const [actual, pre] = parse(version), [minimum, minPre] = parse(range.slice(2));
+  if (pre && (!minPre || actual.some((value, i) => value !== minimum[i]))) return false;
+  for (let i = 0; i < 3; i++) if (actual[i] !== minimum[i]) return actual[i] > minimum[i];
+  if (!pre || !minPre) return !pre || !!minPre;
+  for (let i = 0; i < Math.max(pre.length, minPre.length); i++) {
+    if (pre[i] === undefined) return false;
+    if (minPre[i] === undefined) return true;
+    if (pre[i] === minPre[i]) continue;
+    const a = /^\d+$/.test(pre[i]), b = /^\d+$/.test(minPre[i]);
+    return a && b ? Number(pre[i]) > Number(minPre[i]) : a !== b ? !a : pre[i] > minPre[i];
+  }
+  return true;
 }
 
 export async function verify({ archive } = {}) {
@@ -20,7 +42,7 @@ export async function verify({ archive } = {}) {
   const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
   const report = {
     package: pkg.name, version: pkg.version,
-    validation: archive ? 'source and packaged DSH contract checks; not a live or visual test' : 'source-only checks; no DSH host inspected',
+    validation: archive ? 'source and installed DSH contract checks; not a live or visual test' : 'source-only checks; no DSH host inspected',
     targetDshVersion: pkg.engines.dsh,
     sourceColors: Object.keys(PALETTE).length, nativeTokens: Object.keys(NATIVE_TOKENS).length,
     highlighterExtensions: Object.keys(HIGHLIGHTER_EXTENSIONS).length,
@@ -38,13 +60,14 @@ export async function verify({ archive } = {}) {
   const used = [...THEME_CSS.matchAll(/var\((--odpd-[\w-]+)\)/g)].map(m => m[1]);
   for (const name of used) if (!Object.keys(PALETTE).some(role => '--odpd-' + role.replace(/[A-Z]/g, c => '-' + c.toLowerCase()) === name)) throw new Error('Undefined custom variable: ' + name);
   if (archive) {
-    if (!await stat(archive).then(s => s.isFile(), () => false)) throw new Error('Expected an existing DSH ASAR file: ' + archive);
-    const host = JSON.parse(await readAsarEntry(archive, 'dsh/package.json'));
-    if (host.name !== '@deepseek-ai/dsh-desktop-runtime' || host.version !== pkg.engines.dsh) {
+    if (!await stat(archive.path).then(s => archive.directory ? s.isDirectory() : s.isFile(), () => false)) throw new Error('Expected an existing DSH installation: ' + archive.path);
+    const readHost = path => archive.directory ? readFile(join(archive.path, path.replace(/^dsh\//, '')), 'utf8') : readAsarEntry(archive.path, path);
+    const host = JSON.parse(await readHost('dsh/package.json'));
+    if (host.name !== (archive.directory ? '@deepseek-ai/dsh' : '@deepseek-ai/dsh-desktop-runtime') || !meetsMinimum(host.version, pkg.engines.dsh)) {
       throw new Error(`Expected DSH ${pkg.engines.dsh}; found ${host.name} ${host.version}`);
     }
     const base = 'dsh/node_modules/@deepseek-ai/';
-    const client = name => readAsarEntry(archive, base + `dsh-client-ui-${name}/lib/client.js`);
+    const client = name => readHost(base + `dsh-client-ui-${name}/lib/client.js`);
     const theme = await client('theme');
     for (const marker of ['data-ds-dark-theme', 'getTheme()', 'overrideTokens(', 'theme/change']) {
       if (!theme.includes(marker)) throw new Error('Missing theme runtime marker: ' + marker);
@@ -73,29 +96,30 @@ export async function verify({ archive } = {}) {
     if (!/_navCell:hover\{[^}]*background-color:var\(--dsw-alias-interactive-bg-hover\)/.test(settings)) throw new Error('Settings hover token could not be verified');
     if (!/_panel\{[^}]*background:var\(--dsw-alias-bg-layer-2\)/.test(settings)) throw new Error('Settings panel no longer consumes the layer-2 surface');
     report.settingsSurfaceCheck = 'settings panel hook, layer-2 fill, selected navigation and host hover passed';
-    const assets = (await listAsarEntries(archive)).filter(path => path.startsWith(base + 'dsh-web-frontend/dist/assets/'));
+    const assetDir = base + 'dsh-web-frontend/dist/assets/';
+    const assets = archive.directory ? (await readdir(join(archive.path, assetDir.replace(/^dsh\//, '')))).map(name => assetDir + name) : (await listAsarEntries(archive.path)).filter(path => path.startsWith(assetDir));
     const stylesheet = assets.find(path => /\/index-[^/]+\.css$/.test(path));
     if (!stylesheet) throw new Error('Missing DSH Web renderer stylesheet');
-    const rendererCss = await readAsarEntry(archive, stylesheet);
-    if (!/\._markdown_[\w-]+ blockquote\{[^}]*border-left:[^;{}]*var\(--dsw-alias-label-caption\)/.test(rendererCss)) {
+    const rendererCss = await readHost(stylesheet) + await client('primitives');
+    if (!/\.[\w-]+_markdown blockquote\{[^}]*border-left:[^;{}]*var\(--dsw-alias-label-caption\)/.test(rendererCss)) {
       throw new Error('Markdown quote border consumer changed');
     }
     if (!/--dsw-alias-button-primary-fill:\s*var\(--dsw-alias-brand-primary\)/.test(theme) ||
-        !/\._primary_[\w-]+:hover:not\(:disabled\)\{[^}]*background:var\(--dsw-alias-button-primary-hover\)/.test(rendererCss)) {
+        !/\.[\w-]+_primary:hover:not\(:disabled\)\{[^}]*background:var\(--dsw-alias-button-primary-hover\)/.test(rendererCss)) {
       throw new Error('Native button fill/hover contract changed');
     }
     const entry = assets.find(path => /\/index-[^/]+\.js$/.test(path));
     if (!entry) throw new Error('Missing DSH Web renderer entry');
-    const renderer = await readAsarEntry(archive, entry);
-    for (const marker of ['_markdown_', '_fileMention_', 'md-code-block', 'data-code-block-banner', 'data-code-block-content', 'data-ref-chip']) {
-      if (!renderer.includes(marker)) throw new Error('Missing DSH renderer marker: ' + marker);
+    for (const marker of ['_markdown', '_fileMention', 'md-code-block', 'data-code-block-banner', 'data-code-block-content', 'data-ref-chip']) {
+      if (!rendererCss.includes(marker)) throw new Error('Missing DSH renderer marker: ' + marker);
     }
-    let generator;
+    const provesDiff = source => source.includes('markup.inserted') && source.includes('markup.deleted') &&
+      Object.keys(HIGHLIGHTER_EXTENSIONS).every(name => source.includes(name.slice('--shiki-'.length)));
+    const primitivesPath = base + 'dsh-client-ui-primitives/lib/client.js';
+    let generator = provesDiff(rendererCss) ? primitivesPath : undefined;
     for (const path of assets.filter(path => /\/vendor-[^/]+\.js$/.test(path))) {
-      const source = await readAsarEntry(archive, path);
-      if (source.includes('markup.inserted') && source.includes('markup.deleted') && Object.keys(HIGHLIGHTER_EXTENSIONS).every(name => source.includes(name.slice('--shiki-'.length)))) {
-        generator = path; break;
-      }
+      const source = await readHost(path);
+      if (provesDiff(source)) { generator = path; break; }
     }
     if (!generator) throw new Error('Installed highlighter does not prove support for diff extension variables');
     report.dshVersion = host.version;

@@ -7,7 +7,13 @@ import { PACKAGE_ID, PALETTE, NATIVE_TOKENS, TOKEN_PAIRS } from '../src/palette.
 import { THEME_CSS } from '../src/styles.mjs';
 import { installColorLayer, installStyles } from '../src/runtime.mjs';
 import { build } from '../tools/build.mjs';
+import { meetsMinimum } from '../tools/verify.mjs';
 const text = name => readFile(new URL('../' + name, import.meta.url), 'utf8');
+test('DSH version gate follows semver prerelease rules', () => {
+  const range = '>=0.2.3-alpha.3';
+  for (const version of ['0.2.3-alpha.3', '0.2.3-alpha.4', '0.2.3', '0.2.4']) assert.ok(meetsMinimum(version, range), version);
+  for (const version of ['0.2.2', '0.2.3-alpha.2', '0.2.4-alpha.1']) assert.ok(!meetsMinimum(version, range), version);
+});
 const upstream = async () => JSON.parse(await text('reference/one-dark-pro-darker.json'));
 const rgb = hex => hex.slice(1).match(/../g).map(byte => parseInt(byte, 16) / 255);
 const mix = (a, b, weight) => rgb(a).map((channel, i) => channel * weight + rgb(b)[i] * (1 - weight));
