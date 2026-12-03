@@ -1,6 +1,6 @@
-// DSH Desktop 0.2.2-rc.5. Use data hooks where possible, and CSS-module
+// Use data hooks where possible, and CSS-module
 // semantic class fragments only where the host provides no data hook.
-export const MARKDOWN = 'div:is([class^="_markdown_"], [class*=" _markdown_"])';
+export const MARKDOWN = 'div:is([class$="_markdown"], [class*="_markdown "])';
 const DARK = 'body[data-ds-dark-theme]';
 const md = DARK + ' ' + MARKDOWN;
 const rule = (selector, declarations) => `${selector} { ${declarations} }`;
@@ -40,7 +40,7 @@ export const THEME_CSS = [
   rule(`${DARK} .md-code-block pre, ${DARK} .md-code-block pre > code`, 'color: var(--odpd-code-foreground) !important; background-color: var(--odpd-code-background) !important;'),
   // Do not set span colors globally: Shiki's per-token inline variable references must survive.
   rule(`${md} a[href]`, 'color: var(--odpd-link) !important;'),
-  rule(`${md} :is([class^="_fileMention_"], [class*=" _fileMention_"])`, 'color: var(--odpd-mention) !important;'),
+  rule(`${md} :is([class$="_fileMention"], [class*="_fileMention "])`, 'color: var(--odpd-mention) !important;'),
   rule(`${md} a[href] [data-ref-chip]`, 'color: var(--odpd-mention) !important;'),
   rule(`${md} li::marker`, 'color: var(--odpd-marker) !important;'),
   rule(`${DARK} :is([data-ref-chip="file"], [data-ref-chip="folder"])`, 'color: var(--odpd-mention) !important;'),

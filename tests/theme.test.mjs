@@ -191,6 +191,8 @@ test('native token payload uses required pairs and never changes typography', ()
 
 test('styles target the DSH dark marker and verified semantic hooks', () => {
   assert.ok(THEME_CSS.includes('body[data-ds-dark-theme]'));
+  assert.ok(THEME_CSS.includes('[class$="_markdown"]'));
+  assert.ok(THEME_CSS.includes('[class$="_fileMention"]'));
   assert.ok(THEME_CSS.includes('[data-row-key^="session:"][aria-selected="true"]'));
   assert.ok(THEME_CSS.includes('.md-code-block'));
   assert.ok(THEME_CSS.includes('[data-code-block-banner]'));
