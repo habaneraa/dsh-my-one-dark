@@ -50,6 +50,13 @@ function harness(scheme = 'dark') {
   };
 }
 
+function withCapturedMicrotasks(run) {
+  const original = globalThis.queueMicrotask;
+  const pending = [];
+  globalThis.queueMicrotask = task => pending.push(task);
+  try { return run(pending); } finally { globalThis.queueMicrotask = original; }
+}
+
 test('selection, text and code surfaces follow pinned One Dark Pro workbench colors', async () => {
   const { source, colors } = await upstream();
   assert.match(source, /^https:\/\/github\.com\/Binaryify\/OneDark-Pro\/blob\/[0-9a-f]{40}\/themes\/OneDark-Pro-darker\.json$/);
@@ -272,6 +279,80 @@ test('disposal cancels an already queued mode change', async () => {
   assert.equal(ctx.layers.size, 0); assert.equal(ctx.listeners.size, 0);
 });
 
+test('a failed initial mount releases its theme listener', () => {
+  const ctx = harness('dark');
+  ctx.theme.overrideTokens = () => { throw new Error('override rejected'); };
+  assert.throws(() => installColorLayer(ctx, PACKAGE_ID, TOKEN_PAIRS), /override rejected/);
+  assert.equal(ctx.layers.size, 0); assert.equal(ctx.listeners.size, 0);
+});
+
+test('a failed layer install stays retryable on the next theme/change', () => {
+  withCapturedMicrotasks(pending => {
+    const ctx = harness('light'); const stop = installColorLayer(ctx, PACKAGE_ID, TOKEN_PAIRS);
+    const override = ctx.theme.overrideTokens.bind(ctx.theme);
+    let fail = true;
+    ctx.theme.overrideTokens = (...args) => {
+      if (fail) { fail = false; throw new Error('override rejected'); }
+      return override(...args);
+    };
+    ctx.setScheme('dark');
+    assert.throws(() => pending.shift()(), /override rejected/);
+    assert.equal(ctx.layers.size, 0); assert.equal(ctx.listeners.size, 1);
+    ctx.setScheme('dark');
+    pending.shift()();
+    assert.equal(ctx.layers.size, 1);
+    pending.shift()?.(); // Drain the reentrant publish from the successful override.
+    stop();
+    assert.equal(ctx.layers.size, 0);
+  });
+});
+
+test('a failed layer removal keeps ownership for a retry', () => {
+  withCapturedMicrotasks(pending => {
+    const ctx = harness('dark');
+    const override = ctx.theme.overrideTokens.bind(ctx.theme);
+    let fail = true;
+    ctx.theme.overrideTokens = (source, pairs) => {
+      const remove = override(source, pairs);
+      return () => {
+        if (fail) { fail = false; throw new Error('removal rejected'); }
+        remove();
+      };
+    };
+    const stop = installColorLayer(ctx, PACKAGE_ID, TOKEN_PAIRS);
+    pending.shift()?.(); // Drain the reentrant publish from the initial override.
+    assert.equal(ctx.layers.size, 1);
+    ctx.setScheme('light');
+    assert.throws(() => pending.shift()(), /removal rejected/);
+    assert.equal(ctx.layers.size, 1);
+    ctx.setScheme('light');
+    pending.shift()();
+    assert.equal(ctx.layers.size, 0);
+    stop();
+  });
+});
+
+test('switching back to dark restores a layer removed before a listener throws', () => {
+  withCapturedMicrotasks(pending => {
+    const ctx = harness('dark'); const stop = installColorLayer(ctx, PACKAGE_ID, TOKEN_PAIRS);
+    pending.shift()(); // Drain the initial override publish.
+    const unlisten = ctx.on('theme/change', snapshot => {
+      if (snapshot.active.colorScheme === 'light' && !ctx.layers.has(PACKAGE_ID)) {
+        throw new Error('listener failed after removal');
+      }
+    });
+    ctx.setScheme('light');
+    assert.throws(() => pending.shift()(), /listener failed after removal/);
+    assert.equal(ctx.layers.size, 0);
+    ctx.setScheme('dark');
+    pending.shift()();
+    assert.equal(ctx.layers.size, 1);
+    unlisten();
+    stop();
+    assert.equal(ctx.layers.size, 0);
+  });
+});
+
 test('unloading restores underlying layer and preserves later owners', () => {
   const ctx = harness();
   ctx.theme.overrideTokens('before', { '--dsw-alias-bg-base': { light: '#111111', dark: '#111111' } });
@@ -303,6 +384,10 @@ test('stylesheet ownership touches only its own style resource', () => {
   const stop = installStyles(document, PACKAGE_ID, THEME_CSS);
   assert.equal(appended, node); assert.equal(node['data-dsh-theme'], PACKAGE_ID); assert.equal(node.textContent, THEME_CSS);
   stop(); assert.equal(node.removed,true);
+});
+
+test('stylesheet installation rejects a document without a head', () => {
+  assert.throws(() => installStyles(undefined, PACKAGE_ID, THEME_CSS), /document\.head is unavailable/);
 });
 
 test('generated Client mounts lazily and releases its own dark layer and stylesheet', async () => {

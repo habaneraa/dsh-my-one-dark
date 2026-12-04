@@ -3,20 +3,21 @@
  */
 export function installColorLayer(ctx, source, pairs) {
   let alive = true;
-  let dark = false;
+  let mounted = false;
   let queued = false;
   let removeLayer;
   const sync = snapshot => {
     if (!alive) return;
-    const nextDark = snapshot.active.colorScheme === 'dark';
-    if (nextDark === dark) return;
-    dark = nextDark;
-    if (dark) {
+    if (snapshot.active.colorScheme === 'dark') {
+      if (mounted) return;
       removeLayer = ctx.theme.overrideTokens(source, pairs);
-    } else {
-      const remove = removeLayer;
+      mounted = true;
+    } else if (removeLayer) {
+      // A theme/change listener can throw after DSH removes the layer. Keep the
+      // disposer for light-mode retries, but reinstall on the next dark switch.
+      mounted = false;
+      removeLayer();
       removeLayer = undefined;
-      remove?.();
     }
   };
   const schedule = () => {
