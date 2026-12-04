@@ -1,18 +1,35 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { posix } from 'node:path';
+import { posix, resolve } from 'node:path';
 import vm from 'node:vm';
 import { PACKAGE_ID, PALETTE, NATIVE_TOKENS, TOKEN_PAIRS } from '../src/palette.mjs';
 import { THEME_CSS } from '../src/styles.mjs';
 import { installColorLayer, installStyles } from '../src/runtime.mjs';
 import { build } from '../tools/build.mjs';
-import { meetsMinimum, verifyMarkdownSelectors } from '../tools/verify.mjs';
+import { meetsMinimum, parseArchiveArg, verifyMarkdownSelectors } from '../tools/verify.mjs';
 const text = name => readFile(new URL('../' + name, import.meta.url), 'utf8');
-test('DSH version gate follows semver prerelease rules', () => {
+test('DSH version gate includes prereleases in the minimum range', () => {
   const range = '>=0.2.3-alpha.3';
-  for (const version of ['0.2.3-alpha.3', '0.2.3-alpha.4', '0.2.3', '0.2.4']) assert.ok(meetsMinimum(version, range), version);
-  for (const version of ['0.2.2', '0.2.3-alpha.2', '0.2.4-alpha.1']) assert.ok(!meetsMinimum(version, range), version);
+  for (const version of [
+    '0.2.3-alpha.3', '0.2.3-alpha.3.0', '0.2.3-alpha.4', '0.2.3-alpha.10',
+    '0.2.3-alpha.beta', '0.2.3-beta', '0.2.3', '0.2.3+build',
+    '0.2.4-alpha.1', '0.2.4', '0.3.0-alpha', '1.0.0-alpha', '1.0.0',
+  ]) assert.ok(meetsMinimum(version, range), version);
+  for (const version of [
+    '0.2.2', '0.2.2-alpha.1', '0.2.3-alpha', '0.2.3-alpha.2',
+  ]) assert.ok(!meetsMinimum(version, range), version);
+  assert.ok(!meetsMinimum('0.2.3-rc.1', '>=0.2.3'));
+  assert.ok(meetsMinimum('0.2.4-alpha.1', '>=0.2.3'));
+  assert.throws(() => meetsMinimum('0.2.3', '^0.2.3'), /minimum version range/);
+});
+test('release archive arguments reject malformed input', () => {
+  assert.equal(parseArchiveArg([]), undefined);
+  assert.deepEqual(parseArchiveArg(['--dsh-dir', '.']), { path: resolve('.'), directory: true });
+  assert.deepEqual(parseArchiveArg(['--dsh-asar', 'app.asar']), { path: resolve('app.asar'), directory: false });
+  for (const args of [['--dsh-dir'], ['--dsh-asar'], ['--other', 'x'], ['--dsh-dir', '--release']]) {
+    assert.throws(() => parseArchiveArg(args), /Expected --dsh-asar/);
+  }
 });
 const upstream = async () => JSON.parse(await text('reference/one-dark-pro-darker.json'));
 const rgb = hex => hex.slice(1).match(/../g).map(byte => parseInt(byte, 16) / 255);

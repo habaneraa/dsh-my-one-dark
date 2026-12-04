@@ -23,10 +23,13 @@ export function meetsMinimum(version, range) {
     return [match.slice(1, 4).map(Number), match[4]?.split('.')];
   };
   if (!range.startsWith('>=')) throw new Error('Expected a DSH minimum version range');
-  const [actual, pre] = parse(version), [minimum, minPre] = parse(range.slice(2));
-  if (pre && (!minPre || actual.some((value, i) => value !== minimum[i]))) return false;
+  const [actual, pre] = parse(version);
+  const [minimum, minPre] = parse(range.slice(2));
+  // DSH checks ranges with includePrerelease: true, so compare precedence directly.
   for (let i = 0; i < 3; i++) if (actual[i] !== minimum[i]) return actual[i] > minimum[i];
-  if (!pre || !minPre) return !pre || !!minPre;
+  if (!pre) return true;
+  if (!minPre) return false;
+  // Same tuple and both prereleases: compare dot-separated identifiers per semver.
   for (let i = 0; i < Math.max(pre.length, minPre.length); i++) {
     if (pre[i] === undefined) return false;
     if (minPre[i] === undefined) return true;
