@@ -7,7 +7,7 @@ import { PACKAGE_ID, PALETTE, NATIVE_TOKENS, TOKEN_PAIRS } from '../src/palette.
 import { THEME_CSS } from '../src/styles.mjs';
 import { installColorLayer, installStyles } from '../src/runtime.mjs';
 import { build } from '../tools/build.mjs';
-import { meetsMinimum } from '../tools/verify.mjs';
+import { meetsMinimum, verifyMarkdownSelectors } from '../tools/verify.mjs';
 const text = name => readFile(new URL('../' + name, import.meta.url), 'utf8');
 test('DSH version gate follows semver prerelease rules', () => {
   const range = '>=0.2.3-alpha.3';
@@ -202,6 +202,19 @@ test('styles target the DSH dark marker and verified semantic hooks', () => {
   assert.ok(!THEME_CSS.includes(':root[data-theme='));
   assert.ok(!/#[\da-f]{6}/i.test(THEME_CSS), 'CSS must consume source tokens');
   for (const line of THEME_CSS.split('\n').filter(line => line.includes('{'))) assert.ok(line.startsWith('body[data-ds-dark-theme]'));
+});
+
+test('Markdown contract checks reject the previously shipped hash-suffix selectors', () => {
+  const renderer = 'var MarkdownText_module_css_default={"markdown":`build_markdown`,"fileMention":`build_fileMention`};';
+  assert.deepEqual(verifyMarkdownSelectors(renderer), { markdown: 'build_markdown', fileMention: 'build_fileMention' });
+  // Reproduce the installed 1.2.3 artifact, not just the already-fixed source.
+  const stale = THEME_CSS.replaceAll('[class$="_markdown"]', '[class^="_markdown_"]')
+    .replaceAll('[class*="_markdown "]', '[class*=" _markdown_"]');
+  assert.throws(() => verifyMarkdownSelectors(renderer, stale), /Theme selector does not cover emitted Markdown class/);
+  const staleMention = THEME_CSS.replaceAll('[class$="_fileMention"]', '[class^="_fileMention_"]');
+  assert.throws(() => verifyMarkdownSelectors(renderer, staleMention), /Theme selector does not cover emitted Markdown class/);
+  assert.throws(() => verifyMarkdownSelectors(renderer.replace('build_markdown', '_markdown_build')), /class naming contract changed/);
+  assert.throws(() => verifyMarkdownSelectors(''), /Missing Markdown CSS-module class mapping/);
 });
 
 test('fine-grained source roles remain preserved without fake Highlight.js selectors', () => {

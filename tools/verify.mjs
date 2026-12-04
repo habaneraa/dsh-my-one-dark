@@ -37,6 +37,24 @@ export function meetsMinimum(version, range) {
   return true;
 }
 
+// Marker presence alone cannot prove that our attribute selectors match the
+// emitted classes: DSH 0.2.3 moved the build hash before the semantic name.
+export function verifyMarkdownSelectors(renderer, css = THEME_CSS) {
+  const mapping = /\bMarkdownText_module_css_default\s*=\s*\{([^}]+)\}/.exec(renderer)?.[1];
+  if (!mapping) throw new Error('Missing Markdown CSS-module class mapping');
+  const classes = {};
+  for (const role of ['markdown', 'fileMention']) {
+    const className = new RegExp('"' + role + '":\\s*[`"]([^`"]+)[`"]').exec(mapping)?.[1];
+    const suffix = '_' + role;
+    if (!className?.endsWith(suffix)) throw new Error('Markdown class naming contract changed: ' + role);
+    for (const selector of [`[class$="${suffix}"]`, `[class*="${suffix} "]`]) {
+      if (!css.includes(selector)) throw new Error('Theme selector does not cover emitted Markdown class: ' + selector);
+    }
+    classes[role] = className;
+  }
+  return classes;
+}
+
 export async function verify({ archive } = {}) {
   await build({ check: true });
   const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
@@ -100,7 +118,9 @@ export async function verify({ archive } = {}) {
     const assets = archive.directory ? (await readdir(join(archive.path, assetDir.replace(/^dsh\//, '')))).map(name => assetDir + name) : (await listAsarEntries(archive.path)).filter(path => path.startsWith(assetDir));
     const stylesheet = assets.find(path => /\/index-[^/]+\.css$/.test(path));
     if (!stylesheet) throw new Error('Missing DSH Web renderer stylesheet');
-    const rendererCss = await readHost(stylesheet) + await client('primitives');
+    const primitives = await client('primitives');
+    report.markdownClasses = verifyMarkdownSelectors(primitives);
+    const rendererCss = await readHost(stylesheet) + primitives;
     if (!/\.[\w-]+_markdown blockquote\{[^}]*border-left:[^;{}]*var\(--dsw-alias-label-caption\)/.test(rendererCss)) {
       throw new Error('Markdown quote border consumer changed');
     }
@@ -126,7 +146,7 @@ export async function verify({ archive } = {}) {
     report.nativeTokenCheck = 'passed';
     report.highlighterExtensionCheck = 'passed';
     report.highlighterConsumerEvidence = generator;
-    report.selectorCheck = 'workspace, skill, Markdown quotes, code block, reference chips and native primary button consumers passed';
+    report.selectorCheck = 'workspace, skill, emitted Markdown class suffixes, quotes, code block, reference chips and native primary button consumers passed';
   }
   await mkdir(resolve(root, 'dist'), { recursive: true });
   await writeFile(resolve(root, 'dist/verification.json'), JSON.stringify(report, null, 2) + '\n');
