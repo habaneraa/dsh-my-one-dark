@@ -1,5 +1,5 @@
 /** One Dark Pro Darker workbench and TextMate colors, mapped to DSH roles. */
-export const PACKAGE_ID = '@local/dsh-onedark-pro-darker';
+export const PACKAGE_ID = '@habaneraa/dsh-my-one-dark';
 export const PALETTE = Object.freeze({
   surface: '#23272e', chrome: '#1e2227', input: '#1d1f23', bubble: '#2c313c',
   accent: '#61afef', ink: '#abb2bf', mutedInk: '#9da5b4',

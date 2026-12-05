@@ -32,7 +32,7 @@ export async function pack() {
   }
   blocks.push(Buffer.alloc(1024));
   const bytes = gzipSync(Buffer.concat(blocks), { level: 9 });
-  const filename = `local-dsh-onedark-pro-darker-${pkg.version}.tgz`;
+  const filename = `${pkg.name.replace(/^@/, '').replace(/\//g, '-')}-${pkg.version}.tgz`;
   await mkdir(join(root, 'dist'), { recursive: true });
   await writeFile(join(root, 'dist', filename), bytes);
   const result = { filename, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'), files };

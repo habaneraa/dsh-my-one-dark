@@ -27,6 +27,8 @@ $archive = (Get-Content -Raw .\dist\package-contents.json | ConvertFrom-Json).fi
 
 安装位置不同时调整 CLI 路径。同名包只保留一个来源，不要手改 profile 或创建目录链接；更换来源后按管理器提示重启。
 
+从旧包名 `@local/dsh-onedark-pro-darker` 迁移时，先在插件页卸载旧包，再安装 `@habaneraa/dsh-my-one-dark`，并按管理器提示重启。
+
 ## 更新何时生效
 
 - **目录安装：**修改源码后按开发文档完成构建，再重载插件或重启 Desktop，使其读取新的客户端入口。不保证自动热更新。
@@ -38,7 +40,7 @@ $archive = (Get-Content -Raw .\dist\package-contents.json | ConvertFrom-Json).fi
 在插件页停用会释放主题自己的颜色覆盖和样式，不改变字体、字号或深浅色偏好。卸载也可退出 Desktop 后执行：
 
 ```powershell
-& $dsh plugin --profile desktop remove @local/dsh-onedark-pro-darker
+& $dsh plugin --profile desktop remove @habaneraa/dsh-my-one-dark
 ```
 
 需要回滚时停用本主题，再启用原外观插件；有残留时完整重启。安装来源变更作用于整个 profile。
