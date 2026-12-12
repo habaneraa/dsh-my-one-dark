@@ -1,6 +1,6 @@
 {
   "name": "@habaneraa/dsh-my-one-dark",
-  "version": "1.2.4",
+  "version": "1.3.0",
   "type": "module",
   "description": "A port of One Dark Pro Darker for DeepSeek Harness.",
   "license": "MIT",
@@ -24,7 +24,7 @@
     "locale/en.json", "locale/zh.json", "README.md", "CHANGELOG.md", "LICENSE", "THIRD-PARTY-NOTICES.md",
     "docs/installation.md", "docs/development.md", "docs/design-mapping.md", "docs/qa.md"
   ],
-  "engines": { "dsh": ">=0.2.3-alpha.3" },
+  "engines": { "dsh": ">=0.3.0-rc.1" },
   "scripts": {
     "build": "node tools/build.mjs",
     "test": "node tests/theme.test.mjs",

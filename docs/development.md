@@ -7,7 +7,7 @@ npm run build   # 从 src/ 重新生成 Host 和 Client 入口
 npm run check   # 检查生成产物、语法与测试，不改源码或 profile
 ```
 
-本地发布要求 DSH `>=0.2.3-alpha.3`。用实际安装执行发布检查，例如 npm 安装目录：
+本地发布要求 DSH `>=0.3.0-rc.1`。用实际安装执行发布检查，例如 npm 安装目录：
 
 ```bash
 npm run release:check -- --dsh-dir "$(npm root -g)/@deepseek-ai/dsh"

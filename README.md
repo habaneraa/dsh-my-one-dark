@@ -1,6 +1,6 @@
 # One Dark Pro Darker for DSH
 
-[One Dark Pro Darker](https://github.com/Binaryify/OneDark-Pro) 经典主题在 DeepSeek Harness 上的移植，要求 DSH `>=0.2.3-alpha.3`。覆盖深色界面、Markdown 和语法高亮，不改变字体或外观偏好。
+[One Dark Pro Darker](https://github.com/Binaryify/OneDark-Pro) 经典主题在 DeepSeek Harness 上的移植，要求 DSH `>=0.3.0-rc.1`。覆盖深色界面、Markdown 和语法高亮，不改变字体或外观偏好。
 
 ## 安装
 
