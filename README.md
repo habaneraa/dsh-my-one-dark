@@ -2,6 +2,10 @@
 
 [One Dark Pro Darker](https://github.com/Binaryify/OneDark-Pro) 经典主题在 DeepSeek Harness 上的移植。覆盖深色界面、Markdown 和语法高亮，保留原有字体和外观偏好。
 
+## 效果展示
+
+![One Dark Pro Darker 主题效果](./docs/theme-preview.png)
+
 ## 安装
 
 在插件管理界面选择添加插件，输入 `@habaneraa/dsh-my-one-dark` 并安装，启用后切换到深色外观
