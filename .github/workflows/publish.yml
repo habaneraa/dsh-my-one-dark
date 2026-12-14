@@ -21,20 +21,30 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-      - name: Check stable release tag
+      - name: Check stable release tag and version increment
         if: github.event_name == 'release'
         run: |
           version=$(node -p "require('./package.json').version")
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$GITHUB_REF_NAME" == "v$version" ]]
-      - name: Install minimum supported DSH for verification
+          [[ "$GITHUB_REF_NAME" == "v$version" ]]
+          package=$(node -p "require('./package.json').name")
+          latest=$(npm view "$package@latest" version)
+          [[ "$latest" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          IFS=. read -r major minor patch <<< "$latest"
+          case "$version" in
+            "$major.$minor.$((patch+1))"|"$major.$((minor+1)).0"|"$((major+1)).0.0") ;;
+            *) echo "Expected the next patch, minor or major after $latest; got $version"; exit 1 ;;
+          esac
+      - name: Verify earliest published DSH in the supported alpha series
         run: |
-          minimum=$(node -p "require('./package.json').engines.dsh.slice(2)")
-          npm install --global --ignore-scripts "@deepseek-ai/dsh@$minimum"
-      - name: Verify and pack
-        run: npm run release:check -- --dsh-dir "$(npm root -g)/@deepseek-ai/dsh"
+          npm install --global --ignore-scripts @deepseek-ai/dsh@0.2.3-alpha.1
+          npm run verify -- --dsh-dir "$(npm root -g)/@deepseek-ai/dsh"
+      - name: Verify DSH 0.3 and pack
+        run: |
+          npm install --global --ignore-scripts @deepseek-ai/dsh@0.3.0-rc.1
+          npm run release:check -- --dsh-dir "$(npm root -g)/@deepseek-ai/dsh"
       - name: Preview package without publishing
         if: github.event_name == 'workflow_dispatch'
-        run: npm publish ./dist/*.tgz --access public --dry-run --provenance=false
+        run: npm publish ./dist/*.tgz --access public --dry-run --offline --provenance=false
       - name: Publish via npm trusted publishing
         if: github.event_name == 'release'
         run: npm publish ./dist/*.tgz --access public

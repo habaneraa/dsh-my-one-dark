@@ -40,14 +40,18 @@ export function meetsMinimum(version, range) {
   return true;
 }
 
+// Older Web builds inline the CSS module with unquoted keys in the minified entry.
+const inlineMarkdown = /\{([^{}]*\bfileMention:"[^"]+"[^{}]*\bmarkdown:"[^"]+"[^{}]*)\}/;
+
 // Marker presence alone cannot prove that our attribute selectors match the
 // emitted classes: DSH 0.2.3 moved the build hash before the semantic name.
 export function verifyMarkdownSelectors(renderer, css = THEME_CSS) {
-  const mapping = /\bMarkdownText_module_css_default\s*=\s*\{([^}]+)\}/.exec(renderer)?.[1];
+  const mapping = /\bMarkdownText_module_css_default\s*=\s*\{([^}]+)\}/.exec(renderer)?.[1]
+    ?? inlineMarkdown.exec(renderer)?.[1];
   if (!mapping) throw new Error('Missing Markdown CSS-module class mapping');
   const classes = {};
   for (const role of ['markdown', 'fileMention']) {
-    const className = new RegExp('"' + role + '":\\s*[`"]([^`"]+)[`"]').exec(mapping)?.[1];
+    const className = new RegExp('(?:^|,)\\s*"?' + role + '"?:\\s*[`"]([^`"]+)[`"]').exec(mapping)?.[1];
     const suffix = '_' + role;
     if (!className?.endsWith(suffix)) throw new Error('Markdown class naming contract changed: ' + role);
     for (const selector of [`[class$="${suffix}"]`, `[class*="${suffix} "]`]) {
@@ -121,7 +125,11 @@ export async function verify({ archive } = {}) {
     const assets = archive.directory ? (await readdir(join(archive.path, assetDir.replace(/^dsh\//, '')))).map(name => assetDir + name) : (await listAsarEntries(archive.path)).filter(path => path.startsWith(assetDir));
     const stylesheet = assets.find(path => /\/index-[^/]+\.css$/.test(path));
     if (!stylesheet) throw new Error('Missing DSH Web renderer stylesheet');
-    const primitives = await client('primitives');
+    const entry = assets.find(path => /\/index-[^/]+\.js$/.test(path));
+    if (!entry) throw new Error('Missing DSH Web renderer entry');
+    const web = await readHost(entry);
+    const primitivesPath = inlineMarkdown.test(web) ? entry : base + 'dsh-client-ui-primitives/lib/client.js';
+    const primitives = primitivesPath === entry ? web : await readHost(primitivesPath);
     report.markdownClasses = verifyMarkdownSelectors(primitives);
     const rendererCss = await readHost(stylesheet) + primitives;
     if (!/\.[\w-]+_markdown blockquote\{[^}]*border-left:[^;{}]*var\(--dsw-alias-label-caption\)/.test(rendererCss)) {
@@ -131,14 +139,11 @@ export async function verify({ archive } = {}) {
         !/\.[\w-]+_primary:hover:not\(:disabled\)\{[^}]*background:var\(--dsw-alias-button-primary-hover\)/.test(rendererCss)) {
       throw new Error('Native button fill/hover contract changed');
     }
-    const entry = assets.find(path => /\/index-[^/]+\.js$/.test(path));
-    if (!entry) throw new Error('Missing DSH Web renderer entry');
     for (const marker of ['_markdown', '_fileMention', 'md-code-block', 'data-code-block-banner', 'data-code-block-content', 'data-ref-chip']) {
       if (!rendererCss.includes(marker)) throw new Error('Missing DSH renderer marker: ' + marker);
     }
     const provesDiff = source => source.includes('markup.inserted') && source.includes('markup.deleted') &&
       Object.keys(HIGHLIGHTER_EXTENSIONS).every(name => source.includes(name.slice('--shiki-'.length)));
-    const primitivesPath = base + 'dsh-client-ui-primitives/lib/client.js';
     let generator = provesDiff(rendererCss) ? primitivesPath : undefined;
     for (const path of assets.filter(path => /\/vendor-[^/]+\.js$/.test(path))) {
       const source = await readHost(path);
