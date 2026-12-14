@@ -9,16 +9,18 @@ import { installColorLayer, installStyles } from '../src/runtime.mjs';
 import { build } from '../tools/build.mjs';
 import { meetsMinimum, parseArchiveArg, verifyMarkdownSelectors } from '../tools/verify.mjs';
 const text = name => readFile(new URL('../' + name, import.meta.url), 'utf8');
-test('manifest accepts DSH 0.3.0-rc.1 and later releases including prereleases', async () => {
+test('manifest accepts DSH 0.2.3-alpha and later releases including prereleases', async () => {
   const range = JSON.parse(await text('package.json')).engines.dsh;
-  assert.equal(range, '>=0.3.0-rc.1');
+  assert.equal(range, '>=0.2.3-alpha');
   for (const version of [
+    '0.2.3-alpha', '0.2.3-alpha.1', '0.2.3-alpha.3', '0.2.3-beta', '0.2.3',
+    '0.2.99', '0.3.0-alpha.1', '0.3.0-beta', '0.3.0-rc', '0.3.0-rc.0',
     '0.3.0-rc.1', '0.3.0-rc.1.0', '0.3.0-rc.2', '0.3.0-rc.10',
     '0.3.0-rc.beta', '0.3.0', '0.3.0+build', '0.3.1-alpha.1',
     '0.3.1', '0.4.0-beta.1', '0.4.0', '1.0.0-alpha', '1.0.0', '2.0.0',
   ]) assert.ok(meetsMinimum(version, range), version);
   for (const version of [
-    '0.2.3-alpha.3', '0.2.99', '0.3.0-alpha.1', '0.3.0-beta', '0.3.0-rc', '0.3.0-rc.0',
+    '0.2.2', '0.2.3-0', '0.2.3-a',
   ]) assert.ok(!meetsMinimum(version, range), version);
   assert.ok(!meetsMinimum('0.2.3-rc.1', '>=0.2.3'));
   assert.ok(meetsMinimum('0.2.4-alpha.1', '>=0.2.3'));
@@ -232,6 +234,9 @@ test('styles target the DSH dark marker and verified semantic hooks', () => {
 test('Markdown contract checks reject the previously shipped hash-suffix selectors', () => {
   const renderer = 'var MarkdownText_module_css_default={"markdown":`build_markdown`,"fileMention":`build_fileMention`};';
   assert.deepEqual(verifyMarkdownSelectors(renderer), { markdown: 'build_markdown', fileMention: 'build_fileMention' });
+  const inline = 'Nt={compact:"abc_compact",fileMention:"abc_fileMention",image:"abc_image",markdown:"abc_markdown"}';
+  assert.deepEqual(verifyMarkdownSelectors(inline), { markdown: 'abc_markdown', fileMention: 'abc_fileMention' });
+  assert.throws(() => verifyMarkdownSelectors(inline.replace('abc_markdown', '_markdown_abc')), /class naming contract changed/);
   // Reproduce the installed 1.2.3 artifact, not just the already-fixed source.
   const stale = THEME_CSS.replaceAll('[class$="_markdown"]', '[class^="_markdown_"]')
     .replaceAll('[class*="_markdown "]', '[class*=" _markdown_"]');

@@ -30,7 +30,7 @@ This project ports the workbench and TextMate colors of [One Dark Pro Darker](ht
 
 ## DSH conventions
 
-The bundle manifest, lazy client-factory format, and theme service calls target DSH `>=0.3.0-rc.1`. DSH is not modified or redistributed with this plugin. Compatibility with a given release must be verified against its actual installation; this attribution is not evidence of a completed host or visual check.
+The bundle manifest, lazy client-factory format, and theme service calls target DSH `>=0.2.3-alpha`. DSH is not modified or redistributed with this plugin. Compatibility with a given release must be verified against its actual installation; this attribution is not evidence of a completed host or visual check.
 
 ## Community appearance reference
 
