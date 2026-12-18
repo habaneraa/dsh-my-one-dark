@@ -2,7 +2,7 @@ import { readFile, mkdir, writeFile, stat, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve, join } from 'node:path';
 import { createHash } from 'node:crypto';
-import { NATIVE_TOKENS, HIGHLIGHTER_EXTENSIONS, PALETTE } from '../src/palette.mjs';
+import { NATIVE_TOKENS, HIGHLIGHTER_EXTENSIONS, PALETTE, SESSION_COLORS } from '../src/palette.mjs';
 import { THEME_CSS } from '../src/styles.mjs';
 import { readAsarEntry, listAsarEntries } from './asar.mjs';
 import { build, root } from './build.mjs';
@@ -69,10 +69,10 @@ export async function verify({ archive } = {}) {
     package: pkg.name, version: pkg.version,
     validation: archive ? 'source and installed DSH contract checks; not a live or visual test' : 'source-only checks; no DSH host inspected',
     targetDshVersion: pkg.engines.dsh,
-    sourceColors: Object.keys(PALETTE).length, nativeTokens: Object.keys(NATIVE_TOKENS).length,
+    sourceColors: Object.keys(PALETTE).length, sidebarStateColors: Object.keys(SESSION_COLORS).length, nativeTokens: Object.keys(NATIVE_TOKENS).length,
     highlighterExtensions: Object.keys(HIGHLIGHTER_EXTENSIONS).length,
     fontAndPreferenceWrites: false,
-    nativeTokenCheck: 'not-run', highlighterExtensionCheck: 'not-run', selectorCheck: 'not-run', regionSurfaceCheck: 'not-run', settingsSurfaceCheck: 'not-run',
+    nativeTokenCheck: 'not-run', highlighterExtensionCheck: 'not-run', selectorCheck: 'not-run', regionSurfaceCheck: 'not-run', settingsSurfaceCheck: 'not-run', sidebarCheck: 'not-run',
     browserVerification: 'not-performed', profileInstallation: 'not-performed', referenceSha256: {},
   };
   const referenceName = 'one-dark-pro-darker.json';
@@ -83,7 +83,11 @@ export async function verify({ archive } = {}) {
   const referenceColors = new Set([...Object.values(colors), ...Object.values(scopes)]);
   for (const [role, value] of Object.entries(PALETTE)) if (!referenceColors.has(value)) throw new Error('Unattributed palette color: ' + role);
   const used = [...THEME_CSS.matchAll(/var\((--odpd-[\w-]+)\)/g)].map(m => m[1]);
-  for (const name of used) if (!Object.keys(PALETTE).some(role => '--odpd-' + role.replace(/[A-Z]/g, c => '-' + c.toLowerCase()) === name)) throw new Error('Undefined custom variable: ' + name);
+  const customNames = new Set([
+    ...Object.keys(PALETTE).map(role => '--odpd-' + role.replace(/[A-Z]/g, c => '-' + c.toLowerCase())),
+    ...Object.keys(SESSION_COLORS).map(role => '--odpd-session-' + role.replace(/[A-Z]/g, c => '-' + c.toLowerCase())),
+  ]);
+  for (const name of used) if (!customNames.has(name)) throw new Error('Undefined custom variable: ' + name);
   if (archive) {
     if (!await stat(archive.path).then(s => archive.directory ? s.isDirectory() : s.isFile(), () => false)) throw new Error('Expected an existing DSH installation: ' + archive.path);
     const readHost = path => archive.directory ? readFile(join(archive.path, path.replace(/^dsh\//, '')), 'utf8') : readAsarEntry(archive.path, path);
@@ -103,6 +107,10 @@ export async function verify({ archive } = {}) {
     const workspace = await client('workspace');
     const skill = await client('skill');
     for (const marker of ['data-row-key', 'aria-selected', 'searchResultRow', 'searchResultTitle']) if (!workspace.includes(marker)) throw new Error('Missing workspace selector marker: ' + marker);
+    const sidebar = await client('sidebar');
+    for (const marker of ['sidebar.session.action', 'sidebar.footer.action', 'data-slot', 'newSessionRow']) if (!sidebar.includes(marker)) throw new Error('Missing sidebar selector marker: ' + marker);
+    for (const marker of ['_menuOpen', '_newSessionContent', '_footArea']) if (!workspace.includes(marker) && !sidebar.includes(marker)) throw new Error('Missing sidebar class fragment: ' + marker);
+    report.sidebarCheck = 'sidebar action seats, session-row state and footer hooks passed';
     for (const marker of ['data-tool', 'skill']) if (!skill.includes(marker)) throw new Error('Missing skill marker: ' + marker);
     const layout = await client('layout');
     const conversation = await client('conversation');
@@ -116,6 +124,10 @@ export async function verify({ archive } = {}) {
     if (!/_panel\{[^}]*pointer-events:none[^}]*position:absolute/.test(right) || !/"data-sidebar-right-open":\s*expanded\s*\|\|\s*void 0/.test(right)) throw new Error('Right panel retained-wrapper lifecycle changed; review surface scoping');
     report.regionSurfaceCheck = 'Windows frame, composer card, conversation header and retained right dock passed';
     const settings = await client('settings-general');
+    const renderer = await client('renderer');
+    if (!renderer.includes('entriesOfSlot(') || !settings.includes('create:()=>shellInstance') || !settings.includes('shellInstance.actions.open()')) {
+      throw new Error('Review the shared sidebar.settings store and open action');
+    }
     if (!/"data-shortcut-modal":\s*`settings`/.test(settings)) throw new Error('Settings modal hook changed; review the panel surface rule');
     if (!/_navCell\.[\w-]+_active\{[^}]*background:var\(--dsw-specific-sidebar-nav-item-active\)/.test(settings)) throw new Error('Settings selection token could not be verified');
     if (!/_navCell:hover\{[^}]*background-color:var\(--dsw-alias-interactive-bg-hover\)/.test(settings)) throw new Error('Settings hover token could not be verified');

@@ -15,6 +15,14 @@ export const PALETTE = Object.freeze({
   mention: '#61afef', link: '#61afef', marker: '#e5c07b',
 });
 
+/** Sidebar session-state colors from the interface spec, outside the upstream color table. */
+export const SESSION_COLORS = Object.freeze({
+  hover: '#292e36', hoverText: '#d7dae0',
+  selected: '#263b50', selectedText: '#61afef',
+  selectedHover: '#2c465f', selectedHoverText: '#80c2fa',
+  menuOpen: '#303844', menuOpenText: '#d7dae0', menuBorder: '#587896',
+});
+
 /** Native mappings: recessed chrome/widgets and inputs follow upstream workbench roles. */
 export const NATIVE_TOKENS = Object.freeze({
   '--dsw-alias-bg-base': PALETTE.surface,
@@ -80,13 +88,16 @@ export const NATIVE_TOKENS = Object.freeze({
 export const CUSTOM_TOKENS = Object.freeze(Object.fromEntries(
   Object.entries(PALETTE).map(([role, value]) => ['--odpd-' + role.replace(/[A-Z]/g, c => '-' + c.toLowerCase()), value]),
 ));
+export const SESSION_TOKENS = Object.freeze(Object.fromEntries(
+  Object.entries(SESSION_COLORS).map(([role, value]) => ['--odpd-session-' + role.replace(/[A-Z]/g, c => '-' + c.toLowerCase()), value]),
+));
 // The bundled Shiki theme generator emits these, but ui-theme does not declare defaults.
 // Kept separate so host-declaration validation cannot falsely certify renderer-only names.
 export const HIGHLIGHTER_EXTENSIONS = Object.freeze({
   '--shiki-token-inserted': PALETTE.diffAdded,
   '--shiki-token-deleted': PALETTE.diffRemoved,
 });
-export const DARK_TOKENS = Object.freeze({ ...NATIVE_TOKENS, ...HIGHLIGHTER_EXTENSIONS, ...CUSTOM_TOKENS });
+export const DARK_TOKENS = Object.freeze({ ...NATIVE_TOKENS, ...HIGHLIGHTER_EXTENSIONS, ...CUSTOM_TOKENS, ...SESSION_TOKENS });
 /** The layer exists only in dark mode; pair shape is mandatory in ThemeRuntime. */
 export const TOKEN_PAIRS = Object.freeze(Object.fromEntries(
   Object.entries(DARK_TOKENS).map(([name, value]) => [name, Object.freeze({ light: value, dark: value })]),

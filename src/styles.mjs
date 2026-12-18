@@ -1,5 +1,7 @@
 // Use data hooks where possible, and CSS-module
 // semantic class fragments only where the host provides no data hook.
+import { SIDEBAR_CSS } from './sidebar-styles.mjs';
+
 export const MARKDOWN = 'div:is([class$="_markdown"], [class*="_markdown "])';
 const DARK = 'body[data-ds-dark-theme]';
 const md = DARK + ' ' + MARKDOWN;
@@ -23,10 +25,6 @@ export const THEME_CSS = [
   // #1e2227, while list selection is #2c313a; without this split the selected nav row and
   // the panel share one fill and the focus box reads as a repeated background.
   rule(`${DARK} [data-shortcut-modal="settings"]`, 'background-color: var(--odpd-chrome);'),
-  rule(`${DARK} [data-row-key^="session:"][aria-selected="true"]`, 'background-color: var(--odpd-selected-thread) !important;'),
-  rule(`${DARK} [data-row-key^="session:"][aria-selected="true"] > [class*="_title"]`, 'color: var(--odpd-selected-thread-text) !important;'),
-  rule(`${DARK} [role="treeitem"][aria-selected="true"][class*="_searchResultRow"]`, 'background-color: var(--odpd-selected-thread) !important;'),
-  rule(`${DARK} [role="treeitem"][aria-selected="true"] [class*="_searchResultTitle"]`, 'color: var(--odpd-selected-thread-text) !important;'),
   rule(`${md} :is(h1, h2, h3, h4, h5, h6)`, 'color: var(--odpd-heading) !important;'),
   // TextMate's quiet quote ink is too low-contrast for rendered paragraphs.
   rule(`${md} blockquote`, 'color: var(--odpd-muted-ink); background-color: var(--odpd-quote-background); border-left-color: var(--odpd-quote-border);'),
@@ -46,4 +44,4 @@ export const THEME_CSS = [
   rule(`${DARK} :is([data-ref-chip="file"], [data-ref-chip="folder"])`, 'color: var(--odpd-mention) !important;'),
   rule(`${DARK} [data-ref-chip="skill"]`, 'color: var(--odpd-skill) !important;'),
   // Fine-grained Highlight.js selectors are intentionally NOT copied: DSH emits Shiki categories.
-].join('\n') + '\n';
+].join('\n') + '\n' + SIDEBAR_CSS;

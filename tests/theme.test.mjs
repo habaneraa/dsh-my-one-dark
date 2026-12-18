@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { posix, resolve } from 'node:path';
 import vm from 'node:vm';
-import { PACKAGE_ID, PALETTE, NATIVE_TOKENS, TOKEN_PAIRS } from '../src/palette.mjs';
+import { PACKAGE_ID, PALETTE, NATIVE_TOKENS, TOKEN_PAIRS, SESSION_COLORS, SESSION_TOKENS } from '../src/palette.mjs';
 import { THEME_CSS } from '../src/styles.mjs';
+import { SIDEBAR_CSS } from '../src/sidebar-styles.mjs';
 import { installColorLayer, installStyles } from '../src/runtime.mjs';
+import { registerSidebar } from '../src/sidebar.mjs';
 import { build } from '../tools/build.mjs';
 import { meetsMinimum, parseArchiveArg, verifyMarkdownSelectors } from '../tools/verify.mjs';
 const text = name => readFile(new URL('../' + name, import.meta.url), 'utf8');
@@ -413,13 +415,77 @@ test('stylesheet installation rejects a document without a head', () => {
   assert.throws(() => installStyles(undefined, PACKAGE_ID, THEME_CSS), /document\.head is unavailable/);
 });
 
+test('sidebar session-state colors follow the interface spec through the owned token layer', () => {
+  assert.deepEqual(SESSION_COLORS, {
+    hover: '#292e36', hoverText: '#d7dae0',
+    selected: '#263b50', selectedText: '#61afef',
+    selectedHover: '#2c465f', selectedHoverText: '#80c2fa',
+    menuOpen: '#303844', menuOpenText: '#d7dae0', menuBorder: '#587896',
+  });
+  assert.equal(SESSION_TOKENS['--odpd-session-hover'], '#292e36');
+  assert.equal(TOKEN_PAIRS['--odpd-session-selected'].dark, '#263b50');
+  for (const name of Object.keys(SESSION_TOKENS)) assert.ok(name in TOKEN_PAIRS, name);
+});
+
+test('sidebar stylesheet carries the compact session states and stays dark-scoped', () => {
+  assert.ok(SIDEBAR_CSS.includes('[data-row-key^="session:"] { height: 27px; border-radius: var(--dsw-radius-md);'));
+  assert.ok(!SIDEBAR_CSS.includes('border-radius: 5px'), 'no ad-hoc radius outside the host scale');
+  for (const name of ['hover', 'selected', 'selected-hover', 'selected-hover-text', 'menu-open', 'menu-border']) {
+    assert.ok(SIDEBAR_CSS.includes(`--odpd-session-${name}`), name);
+  }
+  assert.ok(SIDEBAR_CSS.includes('box-shadow: inset 0 0 0 1px var(--odpd-session-menu-border)'));
+  assert.ok(SIDEBAR_CSS.includes('data:image/svg+xml'));
+  assert.ok(SIDEBAR_CSS.includes('height: 48px'));
+  assert.ok(SIDEBAR_CSS.includes('[class*="_newSessionRow"] { margin: 0; }'));
+  assert.ok(SIDEBAR_CSS.includes('grid-template-rows: 2px max-content 2px max-content'));
+  assert.ok(!SIDEBAR_CSS.includes('::after'), 'no clipped custom tooltip');
+  assert.ok(!/#[\da-f]{6}/i.test(SIDEBAR_CSS), 'CSS must consume source tokens');
+  for (const line of SIDEBAR_CSS.split('\n').filter(line => line.includes('{'))) assert.ok(line.startsWith('body[data-ds-dark-theme]'), line);
+  assert.ok(THEME_CSS.includes(SIDEBAR_CSS), 'sidebar layer is part of the installed stylesheet');
+});
+
+test('sidebar registration contributes a localized footer settings entry', () => {
+  const registered = []; const locales = [];
+  let settings;
+  const ctx = {
+    effect(fn) { return fn(); },
+    locale: { register(ns, dicts) { locales.push([ns, dicts]); return () => {}; } },
+    slots: {
+      entriesOfSlot(key) { assert.equal(key, 'sidebar.settings'); return settings ? [settings] : []; },
+      inject(key, callback) { assert.equal(key, 'sidebar.footer.action'); return callback(); },
+      register(options, component) { registered.push([options, component]); return () => {}; },
+    },
+  };
+  const React = { createElement(...args) { return args; } };
+  registerSidebar(ctx, React);
+  assert.equal(registered.length, 1);
+  assert.equal(registered[0][0].name, 'sidebar.footer.action');
+  assert.equal(registered[0][0].locale, locales[0][0]);
+  assert.equal(locales[0][1].zh.settings, '设置');
+  const button = registered[0][1]({ wide: true, t: key => key });
+  assert.equal(button[0], 'button');
+  assert.equal(button[1].className, 'odpd-sidebar-settings');
+  assert.equal(button[1]['data-odpd-wide'], 'true');
+  assert.equal(button[1]['aria-label'], 'settings');
+  assert.equal(button[1]['aria-haspopup'], 'dialog');
+  const opened = [];
+  const entry = id => ({ store: { create: () => ({ actions: { open: () => opened.push(id) } }) } });
+  button[1].onClick(); // The shell has not mounted yet.
+  settings = entry('first');
+  button[1].onClick();
+  settings = entry('replacement');
+  button[1].onClick();
+  assert.deepEqual(opened, ['first', 'replacement']);
+});
+
 test('generated Client mounts lazily and releases its own dark layer and stylesheet', async () => {
   let loaded;
   const context = vm.createContext({ queueMicrotask, window: { __ModuleLoader__: { load(value) { loaded = value; } } } });
   vm.runInContext(await text('client.js'), context);
   assert.equal(loaded.id, PACKAGE_ID);
-  const plugin = loaded.factory(); // No document available before apply.
-  assert.deepEqual(Array.from(plugin.inject), ['theme']);
+  const React = { createElement(...args) { return args; } };
+  const plugin = loaded.factory(id => { assert.equal(id, 'react'); return React; }); // No document available before apply.
+  assert.deepEqual(Array.from(plugin.inject), ['theme', 'slots', 'locale']);
 
   const styles = new Set();
   const node = { setAttribute(name, value) { this[name] = value; }, remove() { styles.delete(this); } };
@@ -427,6 +493,11 @@ test('generated Client mounts lazily and releases its own dark layer and stylesh
   const ctx = harness();
   const disposers = [];
   ctx.effect = effect => disposers.push(effect());
+  ctx.locale = { register: () => () => {} };
+  ctx.slots = {
+    inject(key, callback) { assert.equal(key, 'sidebar.footer.action'); return callback(); },
+    register(options, component) { assert.equal(options.name, 'sidebar.footer.action'); assert.equal(typeof component, 'function'); return () => {}; },
+  };
   plugin.apply(ctx);
   assert.deepEqual([...styles], [node]);
   assert.equal(node.textContent, THEME_CSS);
