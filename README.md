@@ -14,7 +14,7 @@
 
 **npm 发布包：** [@habaneraa/dsh-my-one-dark](https://www.npmjs.com/package/@habaneraa/dsh-my-one-dark)。内含预构建的主题入口、图标和中英文资源，安装时无需编译。
 
-**兼容性：** 插件 `1.4.0` 支持 DSH `>=0.2.3-alpha`。
+**兼容性：** 插件 `1.5.0` 支持 DSH `>=0.2.3-alpha`。同一份主题适配 DSH 0.3 和 0.4 的文件预览。CodeMirror 语法颜色由宿主提供，详见[验证范围](./docs/qa.md#文件预览)。
 
 **Web 命令行：**
 

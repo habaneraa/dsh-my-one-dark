@@ -21,6 +21,8 @@ export const THEME_CSS = [
   // Dedicated document-preview surfaces keep their separate alias; iframe content is independent.
   rule(`${DARK} [data-rightbar-col]`, 'background-color: var(--odpd-chrome);'),
   rule(`${DARK} [data-sidebar-right-panel]`, '--dsw-alias-bg-base: var(--odpd-chrome);'),
+  // CodeMirror is transparent; its gutter reads bg-base from the surrounding dock.
+  rule(`${DARK} [data-code-viewer]`, '--dsw-alias-bg-base: var(--dsw-alias-bg-document-preview); background-color: var(--dsw-alias-bg-base);'),
   // The settings modal fills its own panel from layer-2. Upstream gives widgets/sidebars
   // #1e2227, while list selection is #2c313a; without this split the selected nav row and
   // the panel share one fill and the focus box reads as a repeated background.

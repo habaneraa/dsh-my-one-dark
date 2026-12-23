@@ -23,6 +23,7 @@
 | 通用主按钮 / 悬停 | `#61afef` / `#589bd2`（近似） | 主按钮默认填色沿用 DSH `brand-primary`；悬停向正文背景插值，发送/停止按钮仍用宿主独立的 `button-info` 配色 |
 | Markdown 引用文字 / 底色 / 左线 | `#9da5b4` / `#2e3440` / `#4b5362` | 用上游 `textBlockQuote` 底色与边线表现语义，避免编辑器引用语法色 `#5c6370` 在聊天中难读 |
 | 代码块底色 / 边框 | `#2c313c` / `#3e4452` | 边框为 1px 适配；不复用到全局 `border-l1` 至 `border-l4`，由 DSH 保留各级边线强度 |
+| CodeMirror 文件预览 / 行号栏 | `#23272e` | 在 `[data-code-viewer]` 内将 `bg-base` 绑定到 `bg-document-preview`，避免行号栏继承停靠面板底色。语法高亮沿用宿主，选区、搜索和 Diff 使用宿主主题变量 |
 | 新增 / 删除语法和 diff | `#98c379` / `#e06c75` | diff 背景应为半透明或暗色，不用实心前景色 |
 
 设置面板由 `ui-settings-general` 绘制，使用 layer-2；主题只为面板本身设置更深的背景，不改通用悬停 token。键盘焦点继续由 DSH 绘制，使用主题的 `state-business-primary` 强调色。右侧停靠面板关闭时，宿主仍保留其绝对定位外壳；主题只在外壳重绑定背景 token，不直接绘制它，避免遮挡聊天。

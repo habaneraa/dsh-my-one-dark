@@ -19,7 +19,7 @@ test('manifest accepts DSH 0.2.3-alpha and later releases including prereleases'
     '0.2.99', '0.3.0-alpha.1', '0.3.0-beta', '0.3.0-rc', '0.3.0-rc.0',
     '0.3.0-rc.1', '0.3.0-rc.1.0', '0.3.0-rc.2', '0.3.0-rc.10',
     '0.3.0-rc.beta', '0.3.0', '0.3.0+build', '0.3.1-alpha.1',
-    '0.3.1', '0.4.0-beta.1', '0.4.0', '1.0.0-alpha', '1.0.0', '2.0.0',
+    '0.3.1', '0.4.0-alpha.1', '0.4.0-beta.1', '0.4.0', '1.0.0-alpha', '1.0.0', '2.0.0',
   ]) assert.ok(meetsMinimum(version, range), version);
   for (const version of [
     '0.2.2', '0.2.3-0', '0.2.3-a',
@@ -168,6 +168,13 @@ test('region backgrounds use verified hooks, scoped to dark mode without hashed 
   assert.ok(THEME_CSS.includes('body[data-ds-dark-theme] [data-rightbar-col] { background-color: var(--odpd-chrome); }'));
   assert.ok(!/BynINW|Dc7zOa|RlGAzG/.test(THEME_CSS), 'must not depend on build hashes');
   assert.ok(!/body\[data-ds-dark-theme\] header \{/.test(THEME_CSS), 'must not recolor arbitrary tool/Markdown headers');
+});
+
+test('code viewer and gutter share the document surface while Markdown keeps its code color', () => {
+  assert.equal(NATIVE_TOKENS['--dsw-alias-bg-document-preview'], PALETTE.surface);
+  assert.ok(THEME_CSS.includes('body[data-ds-dark-theme] [data-code-viewer] { --dsw-alias-bg-base: var(--dsw-alias-bg-document-preview); background-color: var(--dsw-alias-bg-base); }'));
+  assert.ok(THEME_CSS.includes('.md-code-block { background-color: var(--odpd-code-background)'));
+  assert.ok(!THEME_CSS.includes('.cm-'), 'leave editor internals to the host');
 });
 
 test('settings modal surface stays distinct from the selected nav row', () => {

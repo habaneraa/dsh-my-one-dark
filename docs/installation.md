@@ -8,7 +8,7 @@
 npm view @habaneraa/dsh-my-one-dark@latest version engines.dsh --registry=https://registry.npmjs.org
 ```
 
-插件 `1.4.0` 支持 DSH `>=0.2.3-alpha`（与 `1.3.1` 相同）。如需测试本地源码，可在仓库根目录执行以下命令（Web profile）：
+插件 `1.5.0` 支持 DSH `>=0.2.3-alpha`。如需测试本地源码，可在仓库根目录执行以下命令（Web profile）：
 
 ```bash
 dsh plugin --profile web add "$PWD"
